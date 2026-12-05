@@ -488,6 +488,22 @@ footer p { margin: 0 0 8px; max-width: 920px; line-height: 1.6; text-wrap: prett
 @media (max-width: 1100px) { .vgrid, .agrid, .agal { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .vhero { grid-template-columns: minmax(0, 1fr); } .vgrid, .agrid, .agal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 @media (max-width: 520px) { .vgrid, .agrid { grid-template-columns: minmax(0, 1fr); } .vfilter > span { width: 100%; } .vhero { padding: 10px; } }
+/* 12. 5. 저녁: 보도자료 두 기사 나란히 */
+.press-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.press-cols .news { max-width: none; margin: 0; padding: clamp(18px, 2.4vw, 30px); border-top: 5px solid var(--t-press); }
+.press-cols .news h3 { font-size: clamp(22px, 2.3vw, 27px); text-wrap: balance; }
+.press-cols .news figure img { aspect-ratio: 4 / 3; object-fit: cover; }
+.press-cols .body p { font-size: 16px; line-height: 1.8; }
+.press-cols .photos button:first-child img { aspect-ratio: auto; }
+.more { margin-top: 4px; }
+.more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14.5px; color: var(--t-press); border: 1px solid var(--t-press); border-radius: 999px; padding: 7px 16px; margin-bottom: 14px; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary span:last-child, .more[open] > summary span:first-child { display: none; }
+.more[open] > summary span:last-child { display: inline; }
+.press-about { max-width: none; margin: 22px 0 0; }
+.press-about .about { margin-top: 0; border-top: 0; padding-top: 0; }
+.press-about .about .scr { grid-template-columns: repeat(2, minmax(0, 260px)); }
+@media (max-width: 900px) { .press-cols { grid-template-columns: minmax(0, 1fr); } }
 /* 시범 활용 탭(경남 부기 선도교사단 결과 기록). 자료실 index.html과 pilot/index.html에 같이 들어감. 모든 규칙은 .pl 안에서만 */
 .pl { --pl-orange: #B9572A; --pl-hl: #F7DE8E; --pl-tint: #E7F1EC; --pl-c: var(--t-pilot, var(--green)); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pl { --pl-orange: #EE9466; --pl-hl: rgba(217, 182, 90, .38); --pl-tint: #1C2E28; } }
@@ -553,18 +569,23 @@ details:not([open]) > summary .pl-fold::after { transform: translateY(-2px) rota
 .pl-use p { font-size: 14.5px; color: var(--muted); margin: 0; }
 .pl-who { display: inline-block; align-self: flex-start; margin-top: auto; padding-top: 12px; font-size: 12.5px; color: var(--gold); font-weight: 700; }
 
-/* 후기 */
-.pl-quotes { columns: 2 340px; column-gap: 16px; }
-.pl-q { break-inside: avoid; margin: 0 0 16px; padding: 20px 20px 16px; position: relative; }
-.pl-q::before { content: "“"; position: absolute; top: -6px; left: 14px; font-family: var(--display); font-size: 54px; line-height: 1; color: var(--pl-c); opacity: .35; }
-.pl-q blockquote { margin: 0; font-family: var(--display); font-size: 17px; line-height: 1.8; }
+/* 후기(12. 5. 저녁: 탭 맨 앞으로, 대표 후기 크게, 카드 머리에 학교·학년) */
+.pl-heroq { margin: 0 0 22px; padding: 30px 34px 26px; border-radius: 18px; background: var(--pl-tint); border: 1px solid var(--line); border-left: 8px solid var(--pl-c); position: relative; }
+.pl-heroq::before { content: "“"; position: absolute; top: -18px; left: 22px; font-family: var(--display); font-size: 110px; line-height: 1; color: var(--pl-c); opacity: .22; }
+.pl-heroq blockquote { margin: 0; font-family: var(--display); font-size: clamp(24px, 3.2vw, 36px); font-weight: 700; line-height: 1.45; text-wrap: balance; position: relative; }
+.pl-heroq figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); }
+.pl-heroq figcaption b { color: var(--pl-c); }
+.pl-quotes { columns: 3 300px; column-gap: 18px; }
+.pl-q { break-inside: avoid; margin: 0 0 18px; padding: 0 0 18px; position: relative; display: flex; flex-direction: column; overflow: hidden; border-top: 4px solid var(--pl-c); }
+.pl-q blockquote { margin: 0; padding: 4px 20px 0; font-family: var(--display); font-size: 18px; line-height: 1.75; text-wrap: pretty; word-break: keep-all; }
 .pl-q blockquote p { margin: 0; }
 .pl-q blockquote p + p { margin-top: 12px; }
 .pl-first { padding-top: 4px; }
-.pl-q figcaption { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
-.pl-q figcaption b { color: var(--ink); }
-.pl-q.kakao { background: var(--goldsoft); border-color: transparent; }
-.pl-q.kakao::after { content: "단체방"; position: absolute; top: 12px; right: 14px; font-size: 11.5px; font-weight: 700; color: var(--gold); }
+.pl-q figcaption { order: -1; margin: 0 0 8px; padding: 10px 20px; font-size: 14px; color: var(--muted); background: var(--pl-tint); line-height: 1.5; }
+.pl-q figcaption b { color: var(--pl-c); font-size: 15px; }
+.pl-q.kakao { background: var(--goldsoft); border-color: var(--gold); border-top-color: var(--gold); }
+.pl-q.kakao figcaption { background: transparent; }
+.pl-q.kakao figcaption b { color: var(--gold); }
 
 /* 받은 의견, 고친 화면 */
 .pl-tl { list-style: none; margin: 0 0 0 8px; padding: 0; border-left: 2px solid var(--line); }
@@ -601,6 +622,7 @@ details:not([open]) > summary .pl-fold::after { transform: translateY(-2px) rota
 }
 @media (max-width: 560px) {
   .pl-banner { height: 76px; }
+  .pl-heroq { padding: 22px 20px 18px; }
   .pl-photos { grid-template-columns: minmax(0, 1fr); }
   .pl-sh > img { width: 56px; height: 56px; }
   .pl-next { grid-template-columns: minmax(0, 1fr); }
@@ -718,59 +740,17 @@ details:not([open]) > summary .pl-fold::after { transform: translateY(-2px) rota
 
   <div class="pl-banner" aria-hidden="true"><img src="../img/wall.webp" alt="" width="900" height="482"></div>
 
-  <details class="pl-sec pl-first" open>
-    <summary class="pl-sh">
-      <img src="img/i-act-scene.webp" alt="" width="168" height="168">
-      <div><h3>교실 사진</h3></div>
-      <span class="pl-fold" aria-hidden="true"></span>
-    </summary>
-    <div class="pl-photos">
-      <figure class="pl-photo">
-        <img src="img/p2-together.webp" alt="6학년 학생들이 노트북으로 각자 부기 책을 펼쳐 읽는 모습" width="1400" height="1050" loading="lazy">
-        <figcaption><b>석산초등학교 6학년</b>각자 노트북으로 고른 책을 읽는 중입니다. 이 반에서는 ‘숲 산책’ 캐릭터 고르기가 인기였습니다.</figcaption>
-      </figure>
-      <figure class="pl-photo">
-        <img src="img/p1-screen.webp" alt="노트북 화면에 부기 첫 화면이 열려 있는 모습" width="1400" height="1050" loading="lazy">
-        <figcaption><b>석산초등학교 4학년</b>아침 활동 시간, 학생 노트북에 부기를 띄웠습니다.</figcaption>
-      </figure>
-      <figure class="pl-photo">
-        <img src="img/p3-floor.webp" alt="5학년 학생 셋이 교실 바닥에 누워 태블릿으로 책을 읽는 모습" width="1400" height="1050" loading="lazy">
-        <figcaption><b>거학초등학교 5학년</b>점심시간에 교실 바닥에 누워 태블릿으로 책을 읽습니다. 다음 날부터는 아침 독서 시간에도 부기를 쓰기로 했습니다.</figcaption>
-      </figure>
-      <figure class="pl-photo">
-        <img src="img/p4-grade1.webp" alt="1학년 학생이 태블릿에서 그림책을 고르는 모습" width="1400" height="1050" loading="lazy">
-        <figcaption><b>내동초등학교 1학년</b>국어 1학년 2학기 5단원에 제목만 실린 전래동화와 이솝 우화를 부기에서 찾아 읽었습니다.</figcaption>
-      </figure>
-    </div>
-  </details>
-
-  <details class="pl-sec" open>
-    <summary class="pl-sh">
-      <img src="img/i-bookie-teacher.webp" alt="" width="180" height="254">
-      <div><h3>사용한 시기</h3><p>반마다 쓰는 시간이 달랐습니다. 후기에 가장 자주 나온 때는 <u class="ul">아침 독서 시간</u>입니다.</p></div>
-      <span class="pl-fold" aria-hidden="true"></span>
-    </summary>
-    <div class="pl-uses">
-      <div class="box pl-use"><img src="img/i-act-scene.webp" alt="" width="168" height="168"><h4>아침 독서 시간</h4><p>TV에 책 한 권을 띄워 다 같이 읽기도 하고, 노트북으로 각자 고른 책을 읽기도 했습니다.</p><span class="pl-who">석산초 3·4·5·6학년, 칠서초 5학년, 거학초 5학년</span></div>
-      <div class="box pl-use"><img src="img/i-act-oneline.webp" alt="" width="168" height="168"><h4>국어 독서 단원</h4><p>교과서에 제목만 나오는 책을 부기에서 열어 읽었습니다. 미뤄 둔 독서 단원을 부기로 진행한 반도 있었습니다.</p><span class="pl-who">내동초 1학년, 석산초 4학년</span></div>
-      <div class="box pl-use"><img src="img/i-act-persona-talk.webp" alt="" width="168" height="168"><h4>온책읽기</h4><p>반 전체가 같은 동화를 펴고 돌아가며 소리 내어 읽었습니다. 책을 따로 구입하지 않아도 됩니다.</p><span class="pl-who">2·3·6학년 여러 반</span></div>
-      <div class="box pl-use"><img src="img/i-act-stars.webp" alt="" width="168" height="168"><h4>점심, 쉬는 시간</h4><p>캐릭터를 꾸미고 싶어서 쉬는 시간에도 책을 여는 아이들이 있었습니다.</p><span class="pl-who">석산초 4학년, 거학초 5학년</span></div>
-      <div class="box pl-use"><img src="img/i-act-letter.webp" alt="" width="168" height="168"><h4>영어, 다문화 수업</h4><p>한국어 본문 옆에 영어, 베트남어, 러시아어 번역을 나란히 띄워 읽었습니다.</p><span class="pl-who">웅천초, 다문화 학급</span></div>
-      <div class="box pl-use"><img src="img/i-act-draw.webp" alt="" width="168" height="168"><h4>동아리, 행사 날</h4><p>전래동화 컬러링부는 영상을 보고 색칠하던 활동을 책을 읽고 기억에 남는 장면을 그리는 활동으로 바꿨습니다. 육상 대회로 아이들이 많이 빠진 날에는 남은 학생들과 부기로 수업한 반도 있었습니다.</p><span class="pl-who">내동초 1학년, 백동초</span></div>
-    </div>
-  </details>
-
-  <details class="pl-sec" open>
+  <details class="pl-sec pl-first pl-voice" open>
     <summary class="pl-sh">
       <img src="img/i-act-bubble.webp" alt="" width="168" height="168">
-      <div><h3>선생님 후기</h3></div>
+      <div><h3>선생님 후기</h3><p>6개 학교 선도교사단 선생님이 수업 뒤에 보낸 글 12건입니다. 표시한 문장은 후기 속 핵심입니다.</p></div>
       <span class="pl-fold" aria-hidden="true"></span>
     </summary>
+    <figure class="pl-heroq">
+      <blockquote>“부기 덕분에 아침활동 시간이 <mark>고요에 빠졌습니다</mark>~”</blockquote>
+      <figcaption><b>3학년 담임</b> · 단체방, 10. 29.</figcaption>
+    </figure>
     <div class="pl-quotes">
-      <figure class="box pl-q kakao">
-        <blockquote><p>“부기 덕분에 아침활동 시간이 <mark>고요에 빠졌습니다</mark>~”</p></blockquote>
-        <figcaption><b>3학년 담임</b> · 단체방, 10. 29.</figcaption>
-      </figure>
       <figure class="box pl-q">
         <blockquote><p>“아이들이 항상 읽을 책이 없고 두꺼운 책 두께에 부담감을 느꼈는데, 부기를 활용하니 <mark>책을 더 많이 읽게 된 것 같아요.</mark> 캐릭터 꾸미기를 너무 좋아해서 <mark>쉬는 시간에도 계속 읽고 있네요.</mark>”</p></blockquote>
         <figcaption><b>석산초 4학년 김○미 선생님</b> · 10. 2.</figcaption>
@@ -818,6 +798,50 @@ details:not([open]) > summary .pl-fold::after { transform: translateY(-2px) rota
       </figure>
     </div>
   </details>
+
+  <details class="pl-sec" open>
+    <summary class="pl-sh">
+      <img src="img/i-act-scene.webp" alt="" width="168" height="168">
+      <div><h3>교실 사진</h3></div>
+      <span class="pl-fold" aria-hidden="true"></span>
+    </summary>
+    <div class="pl-photos">
+      <figure class="pl-photo">
+        <img src="img/p2-together.webp" alt="6학년 학생들이 노트북으로 각자 부기 책을 펼쳐 읽는 모습" width="1400" height="1050" loading="lazy">
+        <figcaption><b>석산초등학교 6학년</b>각자 노트북으로 고른 책을 읽는 중입니다. 이 반에서는 ‘숲 산책’ 캐릭터 고르기가 인기였습니다.</figcaption>
+      </figure>
+      <figure class="pl-photo">
+        <img src="img/p1-screen.webp" alt="노트북 화면에 부기 첫 화면이 열려 있는 모습" width="1400" height="1050" loading="lazy">
+        <figcaption><b>석산초등학교 4학년</b>아침 활동 시간, 학생 노트북에 부기를 띄웠습니다.</figcaption>
+      </figure>
+      <figure class="pl-photo">
+        <img src="img/p3-floor.webp" alt="5학년 학생 셋이 교실 바닥에 누워 태블릿으로 책을 읽는 모습" width="1400" height="1050" loading="lazy">
+        <figcaption><b>거학초등학교 5학년</b>점심시간에 교실 바닥에 누워 태블릿으로 책을 읽습니다. 다음 날부터는 아침 독서 시간에도 부기를 쓰기로 했습니다.</figcaption>
+      </figure>
+      <figure class="pl-photo">
+        <img src="img/p4-grade1.webp" alt="1학년 학생이 태블릿에서 그림책을 고르는 모습" width="1400" height="1050" loading="lazy">
+        <figcaption><b>내동초등학교 1학년</b>국어 1학년 2학기 5단원에 제목만 실린 전래동화와 이솝 우화를 부기에서 찾아 읽었습니다.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <details class="pl-sec" open>
+    <summary class="pl-sh">
+      <img src="img/i-bookie-teacher.webp" alt="" width="180" height="254">
+      <div><h3>사용한 시기</h3><p>반마다 쓰는 시간이 달랐습니다. 후기에 가장 자주 나온 때는 <u class="ul">아침 독서 시간</u>입니다.</p></div>
+      <span class="pl-fold" aria-hidden="true"></span>
+    </summary>
+    <div class="pl-uses">
+      <div class="box pl-use"><img src="img/i-act-scene.webp" alt="" width="168" height="168"><h4>아침 독서 시간</h4><p>TV에 책 한 권을 띄워 다 같이 읽기도 하고, 노트북으로 각자 고른 책을 읽기도 했습니다.</p><span class="pl-who">석산초 3·4·5·6학년, 칠서초 5학년, 거학초 5학년</span></div>
+      <div class="box pl-use"><img src="img/i-act-oneline.webp" alt="" width="168" height="168"><h4>국어 독서 단원</h4><p>교과서에 제목만 나오는 책을 부기에서 열어 읽었습니다. 미뤄 둔 독서 단원을 부기로 진행한 반도 있었습니다.</p><span class="pl-who">내동초 1학년, 석산초 4학년</span></div>
+      <div class="box pl-use"><img src="img/i-act-persona-talk.webp" alt="" width="168" height="168"><h4>온책읽기</h4><p>반 전체가 같은 동화를 펴고 돌아가며 소리 내어 읽었습니다. 책을 따로 구입하지 않아도 됩니다.</p><span class="pl-who">2·3·6학년 여러 반</span></div>
+      <div class="box pl-use"><img src="img/i-act-stars.webp" alt="" width="168" height="168"><h4>점심, 쉬는 시간</h4><p>캐릭터를 꾸미고 싶어서 쉬는 시간에도 책을 여는 아이들이 있었습니다.</p><span class="pl-who">석산초 4학년, 거학초 5학년</span></div>
+      <div class="box pl-use"><img src="img/i-act-letter.webp" alt="" width="168" height="168"><h4>영어, 다문화 수업</h4><p>한국어 본문 옆에 영어, 베트남어, 러시아어 번역을 나란히 띄워 읽었습니다.</p><span class="pl-who">웅천초, 다문화 학급</span></div>
+      <div class="box pl-use"><img src="img/i-act-draw.webp" alt="" width="168" height="168"><h4>동아리, 행사 날</h4><p>전래동화 컬러링부는 영상을 보고 색칠하던 활동을 책을 읽고 기억에 남는 장면을 그리는 활동으로 바꿨습니다. 육상 대회로 아이들이 많이 빠진 날에는 남은 학생들과 부기로 수업한 반도 있었습니다.</p><span class="pl-who">내동초 1학년, 백동초</span></div>
+    </div>
+  </details>
+
+  
 
   <details class="pl-sec">
     <summary class="pl-sh">

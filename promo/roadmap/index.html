@@ -488,6 +488,22 @@ footer p { margin: 0 0 8px; max-width: 920px; line-height: 1.6; text-wrap: prett
 @media (max-width: 1100px) { .vgrid, .agrid, .agal { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .vhero { grid-template-columns: minmax(0, 1fr); } .vgrid, .agrid, .agal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 @media (max-width: 520px) { .vgrid, .agrid { grid-template-columns: minmax(0, 1fr); } .vfilter > span { width: 100%; } .vhero { padding: 10px; } }
+/* 12. 5. 저녁: 보도자료 두 기사 나란히 */
+.press-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.press-cols .news { max-width: none; margin: 0; padding: clamp(18px, 2.4vw, 30px); border-top: 5px solid var(--t-press); }
+.press-cols .news h3 { font-size: clamp(22px, 2.3vw, 27px); text-wrap: balance; }
+.press-cols .news figure img { aspect-ratio: 4 / 3; object-fit: cover; }
+.press-cols .body p { font-size: 16px; line-height: 1.8; }
+.press-cols .photos button:first-child img { aspect-ratio: auto; }
+.more { margin-top: 4px; }
+.more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14.5px; color: var(--t-press); border: 1px solid var(--t-press); border-radius: 999px; padding: 7px 16px; margin-bottom: 14px; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary span:last-child, .more[open] > summary span:first-child { display: none; }
+.more[open] > summary span:last-child { display: inline; }
+.press-about { max-width: none; margin: 22px 0 0; }
+.press-about .about { margin-top: 0; border-top: 0; padding-top: 0; }
+.press-about .about .scr { grid-template-columns: repeat(2, minmax(0, 260px)); }
+@media (max-width: 900px) { .press-cols { grid-template-columns: minmax(0, 1fr); } }
 /* 시범 활용 탭(경남 부기 선도교사단 결과 기록). 자료실 index.html과 pilot/index.html에 같이 들어감. 모든 규칙은 .pl 안에서만 */
 .pl { --pl-orange: #B9572A; --pl-hl: #F7DE8E; --pl-tint: #E7F1EC; --pl-c: var(--t-pilot, var(--green)); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pl { --pl-orange: #EE9466; --pl-hl: rgba(217, 182, 90, .38); --pl-tint: #1C2E28; } }
@@ -553,18 +569,23 @@ details:not([open]) > summary .pl-fold::after { transform: translateY(-2px) rota
 .pl-use p { font-size: 14.5px; color: var(--muted); margin: 0; }
 .pl-who { display: inline-block; align-self: flex-start; margin-top: auto; padding-top: 12px; font-size: 12.5px; color: var(--gold); font-weight: 700; }
 
-/* 후기 */
-.pl-quotes { columns: 2 340px; column-gap: 16px; }
-.pl-q { break-inside: avoid; margin: 0 0 16px; padding: 20px 20px 16px; position: relative; }
-.pl-q::before { content: "“"; position: absolute; top: -6px; left: 14px; font-family: var(--display); font-size: 54px; line-height: 1; color: var(--pl-c); opacity: .35; }
-.pl-q blockquote { margin: 0; font-family: var(--display); font-size: 17px; line-height: 1.8; }
+/* 후기(12. 5. 저녁: 탭 맨 앞으로, 대표 후기 크게, 카드 머리에 학교·학년) */
+.pl-heroq { margin: 0 0 22px; padding: 30px 34px 26px; border-radius: 18px; background: var(--pl-tint); border: 1px solid var(--line); border-left: 8px solid var(--pl-c); position: relative; }
+.pl-heroq::before { content: "“"; position: absolute; top: -18px; left: 22px; font-family: var(--display); font-size: 110px; line-height: 1; color: var(--pl-c); opacity: .22; }
+.pl-heroq blockquote { margin: 0; font-family: var(--display); font-size: clamp(24px, 3.2vw, 36px); font-weight: 700; line-height: 1.45; text-wrap: balance; position: relative; }
+.pl-heroq figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); }
+.pl-heroq figcaption b { color: var(--pl-c); }
+.pl-quotes { columns: 3 300px; column-gap: 18px; }
+.pl-q { break-inside: avoid; margin: 0 0 18px; padding: 0 0 18px; position: relative; display: flex; flex-direction: column; overflow: hidden; border-top: 4px solid var(--pl-c); }
+.pl-q blockquote { margin: 0; padding: 4px 20px 0; font-family: var(--display); font-size: 18px; line-height: 1.75; text-wrap: pretty; word-break: keep-all; }
 .pl-q blockquote p { margin: 0; }
 .pl-q blockquote p + p { margin-top: 12px; }
 .pl-first { padding-top: 4px; }
-.pl-q figcaption { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
-.pl-q figcaption b { color: var(--ink); }
-.pl-q.kakao { background: var(--goldsoft); border-color: transparent; }
-.pl-q.kakao::after { content: "단체방"; position: absolute; top: 12px; right: 14px; font-size: 11.5px; font-weight: 700; color: var(--gold); }
+.pl-q figcaption { order: -1; margin: 0 0 8px; padding: 10px 20px; font-size: 14px; color: var(--muted); background: var(--pl-tint); line-height: 1.5; }
+.pl-q figcaption b { color: var(--pl-c); font-size: 15px; }
+.pl-q.kakao { background: var(--goldsoft); border-color: var(--gold); border-top-color: var(--gold); }
+.pl-q.kakao figcaption { background: transparent; }
+.pl-q.kakao figcaption b { color: var(--gold); }
 
 /* 받은 의견, 고친 화면 */
 .pl-tl { list-style: none; margin: 0 0 0 8px; padding: 0; border-left: 2px solid var(--line); }
@@ -601,6 +622,7 @@ details:not([open]) > summary .pl-fold::after { transform: translateY(-2px) rota
 }
 @media (max-width: 560px) {
   .pl-banner { height: 76px; }
+  .pl-heroq { padding: 22px 20px 18px; }
   .pl-photos { grid-template-columns: minmax(0, 1fr); }
   .pl-sh > img { width: 56px; height: 56px; }
   .pl-next { grid-template-columns: minmax(0, 1fr); }
