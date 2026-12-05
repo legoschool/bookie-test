@@ -8,14 +8,17 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
+/* 제목 글꼴: 여기어때 잘난체(굵은 큰 제목), 잘난체 고딕(작은 제목). build.py가 쓰인 글자만 떼어 fonts/에 넣는다(12. 6.) */
+@font-face { font-family: 'Jalnan'; font-weight: 400; font-display: swap; src: url('../fonts/jalnan.woff2') format('woff2'), url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.2/JalnanOTF00.woff') format('woff'); }
+@font-face { font-family: 'JalnanGothic'; font-weight: 400; font-display: swap; src: url('../fonts/jalnangothic.woff2') format('woff2'), url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_231029@1.1/JalnanGothic.woff') format('woff'); }
 /* 배치: 머리(로고, 제목) 아래 여섯 갈래 탭 띠를 고정하고, 누른 갈래만 아래에 보여 줌. 갈래 안의 작은 갈래도 같은 방식 */
 :root {
   --paper: #F6F4EC; --sheet: #FFFEF9; --ink: #1E3326; --muted: #5E6B60; --line: #E2DCCB; --shade: #EDE8DA;
   --green: #2D6B45; --gold: #A87717; --goldsoft: #F3E7C3; --stagebg: #E9E4D6;
   --t-web: #2D6B45; --t-video: #B9572A; --t-prop: #34688F; --t-book: #9A6A14; --t-act: #7D4E93; --t-press: #A33A36; --t-pilot: #1F7468; --t-bm: #8A5A12; --t-road: #4A4F9C;
-  --display: 'Gowun Batang', 'Noto Serif KR', serif;
+  --display: 'JalnanGothic', 'Noto Sans KR', sans-serif; --title: 'Jalnan', 'JalnanGothic', 'Noto Sans KR', sans-serif;
   --body: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   color-scheme: light;
 }
@@ -34,7 +37,7 @@ img { max-width: 100%; display: block; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
 .wrap { max-width: 1240px; margin: 0 auto; padding-left: max(clamp(16px, 3.6vw, 40px), env(safe-area-inset-left, 0px)); padding-right: max(clamp(16px, 3.6vw, 40px), env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; font-synthesis: none; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
 /* 마지막 줄에 낱말 하나만 남지 않게(11.22. 외톨이 줄 지침) */
 p, li, dd, figcaption, td, blockquote, .desc, .line { text-wrap: pretty; }
 h4, .cap { text-wrap: balance; }
@@ -48,7 +51,7 @@ h4, .cap { text-wrap: balance; }
 .logo-dark { display: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo-light { display: none; } :root:not([data-theme="light"]) .logo-dark { display: block; } }
 :root[data-theme="dark"] .logo-light { display: none; } :root[data-theme="dark"] .logo-dark { display: block; }
-.brand h1 { font-size: clamp(26px, 3.6vw, 38px); line-height: 1.2; }
+.brand h1 { font-size: clamp(26px, 3.6vw, 38px); line-height: 1.2; font-family: var(--title); }
 .brand h1 small { display: block; font-family: var(--body); font-size: 15px; font-weight: 600; color: var(--green); letter-spacing: 0; margin-top: 4px; line-height: 1.5; font-variant-numeric: tabular-nums; }
 @media (max-width: 600px) { .brand h1 small { font-size: 13px; } }
 .top .kids { height: 92px; width: auto; flex: none; }
@@ -71,7 +74,7 @@ h4, .cap { text-wrap: balance; }
 main { padding-block: 26px 70px; }
 .panel[hidden] { display: none; }
 .phead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 18px; }
-.phead h2 { font-size: clamp(24px, 3vw, 31px); }
+.phead h2 { font-size: clamp(24px, 3vw, 31px); font-family: var(--title); }
 .phead .n { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 .date { color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
 .box { background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; }
@@ -427,7 +430,7 @@ footer p { margin: 0 0 8px; max-width: 920px; line-height: 1.6; text-wrap: prett
 .vfilter .chip[aria-pressed="true"] { background: var(--a); border-color: var(--a); color: var(--paper); }
 .vgroup { margin-bottom: 26px; }
 .vg-head { display: flex; align-items: baseline; gap: 10px; margin: 0 2px 12px; border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
-.vg-head h3 { font-size: 20px; }
+.vg-head h3 { font-size: 21px; font-family: var(--title); }
 .vg-head span { color: var(--muted); font-size: 14px; }
 .vg-head { flex-wrap: wrap; }
 .vg-head p { margin: 0 0 0 auto; color: var(--muted); font-size: 14.5px; text-wrap: pretty; }
