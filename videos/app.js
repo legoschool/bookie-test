@@ -29,7 +29,7 @@ draw();
 const player=$('#player'),jury=$('#jury');
 const cuts=['전체 안내','가입과 PIN','이미 가입','처음 가입'];
 const cutTimes=[230,82,32,50];
-const cutPaths=['classroom/mentor.mp4','../promo/video/howto-teacher.mp4?v=261213story','theater/PinOnly.mp4','theater/JoinOnly.mp4'];
+const cutPaths=[idx.mentor.src,'../promo/video/howto-teacher.mp4?v=261213book','theater/PinOnly.mp4?v=261213book','theater/JoinOnly.mp4?v=261213book'];
 function chapters(x,ci){
  const k=x.key;
  if(k==='mentor'){
@@ -49,7 +49,7 @@ function play(key,ci=0){
  history.replaceState(null,'',hash);
  $('#plTitle').textContent=ci?['', '회원가입과 PIN','이미 가입한 선생님 · PIN 등록','처음 가입하는 선생님 · 이메일 가입'][ci]:x.title;
  const v=document.createElement('video');v.className='h';v.autoplay=true;v.playsInline=true;v.controls=true;v.preload='metadata';v.title=x.title;v.poster=x.cover;
- v.src=isT?cutPaths[ci]:'classroom/'+key+'.mp4';
+ v.src=isT && ci ? cutPaths[ci] : (x.src || 'classroom/'+key+'.mp4');
  $('#plStage').replaceChildren(v);
  $('#plDown').href=v.src;$('#plDown').download='부기_'+(ci?cuts[ci]:x.title)+'.mp4';
  const book={prince:'행복한 왕자',anne:'빨간 머리 앤'}[key]||'토끼와 거북이';
