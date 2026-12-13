@@ -118,3 +118,18 @@ button{font:inherit}
 .pl-stage{color:white}
 @media(max-width:680px){.grid,#sec-new .grid,#sec-main .grid,#sec-howto .grid,#sec-who .grid{grid-template-columns:1fr}
 .sec{padding-top:32px}.sec h2{margin-bottom:15px}.wrap:not(.hero-in){padding:0 17px}.hd-in{padding:0 15px}.card h3{font-size:18px}}
+
+#jury[hidden]{display:none}
+#jury{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:10px;background:#fff1ce;border-radius:15px;padding:14px;color:#283431;font-weight:700}
+#jury button,.read{background:#154a3e;color:white;padding:10px 17px;font-weight:bold;cursor:pointer;border:0;border-radius:12px}
+#jury button:last-child{background:#f7deb0;color:#633722}
+.pl-acts{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pl-box{overscroll-behavior:contain}
+.hero-art img{object-fit:contain;mask-image:linear-gradient(90deg,transparent,black 12%,black 96%,transparent)}
+#sec-new .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#sec-forest .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero h1{font-size:clamp(39px,4vw,55px)}
+.hd nav{font-size:13px;gap:14px}
+@media(max-width:1030px){.hd nav{display:none}.hd-go{margin-left:auto}}
+@media(max-width:800px){.hero-art img{object-fit:cover;mask-image:linear-gradient(#000 64%,transparent)}.hero-tx{margin-top:-20px}.hero-cta{gap:13px}.hero h1{font-size:38px}.intro{font-size:15px}.btn{padding:12px 16px}.pl-acts a{font-size:13px;padding:10px}}
+@media(max-width:680px){#sec-forest .grid,#sec-new .grid{grid-template-columns:1fr}#jury{font-size:14px}#jury strong{width:100%;text-align:center}.hero .ghost{font-size:13px}}
