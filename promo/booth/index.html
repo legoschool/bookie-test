@@ -898,7 +898,7 @@ footer{background:var(--forest);color:var(--paper);margin-inline:calc(-1*max(16p
 </table>
 </div>
 <div class="total-line">
-<span class="words" id="words">일금 일천육백일십구만이천 원정(부가세 포함)</span>
+<span class="words" id="words">총 견적 금액(부가세 포함)</span>
 <span class="num" id="headTotal">16,192,000원</span>
 </div>
 <div class="est-wrap">
@@ -1099,7 +1099,7 @@ footer{background:var(--forest);color:var(--paper);margin-inline:calc(-1*max(16p
     $("grand").textContent=won(grand);
     $("grandLabel").textContent=vatOn?"합계(부가세 포함)":"합계(부가세 별도)";
     $("headTotal").textContent=won(grand)+"원";
-    $("words").textContent="일금 "+korean(grand)+" 원정"+(vatOn?"(부가세 포함)":"(부가세 별도)");
+    $("words").textContent="총 견적 금액"+(vatOn?"(부가세 포함)":"(부가세 별도)");
     $("changed").hidden=JSON.stringify(rows)===JSON.stringify(BASE);
     // 효과 절의 1인당 비용도 견적과 함께 바뀜(공급가액 ÷ 3,000명 ~ 2,000명, 백 원 단위)
     const ph=$("perHead"); if(ph) ph.textContent="약 "+won(Math.round(sub/3000/100)*100)+"~"+won(Math.round(sub/2000/100)*100)+"원";

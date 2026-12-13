@@ -26,12 +26,17 @@ $('#filters').onclick=e=>{
  for(const el of $('#filters').children)el.setAttribute('aria-pressed',String(el===b));draw();
 };
 draw();
+if (new URLSearchParams(location.search).get('series')==='read') {
+ const num=categories.indexOf('한 장면 독서');
+ if(num>0)document.querySelector('#filters [data-filter="'+num+'"]').click();
+}
 const player=$('#player'),jury=$('#jury');
 const cuts=['전체 안내','가입과 PIN','이미 가입','처음 가입'];
 const cutTimes=[230,82,32,50];
 const cutPaths=[idx.mentor.src,'../promo/video/howto-teacher.mp4?v=261213page','theater/PinOnly.mp4?v=261213page','theater/JoinOnly.mp4?v=261213page'];
 function chapters(x,ci){
  const k=x.key;
+ if(k==='mainfilm')return [[0,'다섯 고비'],[97.792,'학생의 독서'],[150.875,'교사의 수업'],[263.917,'시범 사용 기록']];
  if(k==='mentor'){
  if(ci===2)return [[0,'설정'],[12.9,'아래로 이동'],[17.6,'PIN 입력']];
  if(ci===3)return [[0,'부기 앱'],[11.7,'회원가입'],[29.35,'PIN 입력']];
@@ -52,12 +57,17 @@ function play(key,ci=0){
  v.src=isT && ci ? cutPaths[ci] : (x.src || 'classroom/'+key+'.mp4');
  $('#plStage').replaceChildren(v);
  $('#plDown').href=v.src;$('#plDown').download='부기_'+(ci?cuts[ci]:x.title)+'.mp4';
- const book={prince:'행복한 왕자',anne:'빨간 머리 앤'}[key]||'토끼와 거북이';
+ const book={swallow:'행복한 왕자',prince:'행복한 왕자',anne:'빨간 머리 앤'}[key]||'토끼와 거북이';
  let read=$('#read');read.textContent=book+' 읽기 ↗';read.href='https://bookie.io.kr/seojae?read='+encodeURIComponent(book);
  if(['mentor','teacher','prepare','trace','admin','question','words','reasons','year'].includes(key)){read.textContent='교사 화면 열기 ↗';read.href='https://bookie.io.kr/teacher/'}
- if(['student','litguide','workshop'].includes(key)){read.textContent='부기 시작하기 ↗';read.href='https://bookie.io.kr/?intro=skip'}
+ if(['mainfilm','umbrella','nextline','student','litguide','workshop'].includes(key)){read.textContent='부기 시작하기 ↗';read.href='https://bookie.io.kr/?intro=skip'}
  $('#plOpts').replaceChildren();jury.hidden=true;jury.replaceChildren();
  const opt=$('#plOpts');
+ v.loop=true;
+ const repeat=document.createElement('button');repeat.type='button';repeat.className='act';
+ const switchRepeat=()=>{repeat.setAttribute('aria-pressed',String(v.loop));repeat.textContent=v.loop?'한 편 반복 켜짐':'한 편 반복 꺼짐'};
+ repeat.onclick=()=>{v.loop=!v.loop;switchRepeat()};switchRepeat();opt.append(repeat);
+ 
  if(isT){
  let bar=document.createElement('div');bar.className='seg guide';cuts.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML=s+'<br>'+time(cutTimes[i]);b.setAttribute('aria-pressed',String(i===ci));b.onclick=()=>play(key,i);bar.append(b)});opt.append(bar);
  }
@@ -77,7 +87,7 @@ function play(key,ci=0){
  };
  v.addEventListener('timeupdate',()=>{if(!v.isConnected||v.ended)return;if(v.currentTime>34||v.currentTime<21)jury.hidden=true});
  v.onplay=()=>{if(!v.paused&&jury.querySelector('button'))jury.hidden=true};
- v.onended=()=>{if(!v.isConnected)return;jury.hidden=false;jury.textContent=key==='trial'?'거북이는 왜 도전했을까요? 2쪽에서 근거를 찾아 짝에게 말해 보세요.':'다음 영상';const next=all[(all.indexOf(x)+1)%all.length];let b=document.createElement('button');b.textContent=next.title+' ▶';b.onclick=()=>play(next.key);jury.append(b)};
+ v.onended=()=>{if(!v.isConnected)return;jury.hidden=false;jury.textContent=x.question|| (key==='trial'?'거북이는 왜 도전했을까요? 2쪽에서 근거를 찾아 짝에게 말해 보세요.':'다음 영상');const next=all[(all.indexOf(x)+1)%all.length];let b=document.createElement('button');b.textContent=next.title+' ▶';b.onclick=()=>play(next.key);jury.append(b)};
  if(!player.open)player.showModal();
  player.querySelector('.pl-box').scrollTop=0;
  $('#copy').textContent='링크 복사';
