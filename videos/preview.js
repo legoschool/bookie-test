@@ -8,8 +8,8 @@
   const network = navigator.connection;
   const quiet = () => reduce.matches || !!network?.saveData || /^(slow-)?2g$/.test(network?.effectiveType || '');
   const blocked = () => document.hidden || panel?.hidden || !!$('dialog[open],#loopPlayer:not([hidden])');
-  const cards = '.vplay[data-v],.older-play[data-v],#sections .card[data-w],.hero-art[data-w]';
-  const surface = card => card.matches('.hero-art') ? card : card.querySelector('.th,.older-shot,.shot');
+  const cards = '.vplay[data-v],.older-play[data-v],#sections .card[data-w]';
+  const surface = card => card.querySelector('.th,.older-shot,.shot');
   const root = panel || $('#sections');
   if (!root || !('IntersectionObserver' in window)) return;
 
@@ -153,18 +153,6 @@
     if (e.target.closest(cards)) cancelPreview(false);
   },true);
 
-  // Show one silent scene after the first pair of blinks in the film library.
-  const art = $('.hero-art[data-w="mainfilm"]');
-  if (art) {
-    const hero=art.closest('.hero');
-    const reduced=()=>hero.classList.contains('story-still');
-    new MutationObserver(()=>{if(reduced())release(art)}).observe(hero,{attributes:true,attributeFilter:['class']});
-    setTimeout(()=>{
-      if(reduced()||quiet()||active||pending||seen.has(art)||blocked())return;
-      const r=art.getBoundingClientRect();
-      if(r.top>=0&&r.bottom<=innerHeight)cue(art);
-    },3000);
-  }
   // On touch screens preview only the most central card after scrolling settles.
   // Each thumbnail is previewed at most once, not every time a row drifts by.
   let idle;
@@ -172,7 +160,7 @@
     clearTimeout(idle);
     const current=active?.card || pending;
     if (current && !eligible(current)) cancelPreview();
-    if (!touch.matches || blocked() || quiet()) return;
+    if (!touch.matches || blocked() || quiet() || document.querySelector('.hero[data-feature-active]')) return;
     idle=setTimeout(()=>{
       if (blocked() || quiet() || active || pending || (main && (!main.paused || visible))) return;
       let best=null,distance=innerHeight*.27;

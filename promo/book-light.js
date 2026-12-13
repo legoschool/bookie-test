@@ -89,10 +89,7 @@
   }
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const key = 'bookie:story-motion';
-  let choice;
-  try { choice = localStorage.getItem(key); } catch {}
-  let enabled = !reduce.matches && choice!=='off';
+  let choice, enabled = !reduce.matches;
   let ready=false, visible=true, running=false, lids=[];
   const modal = () => document.querySelector('#loopPlayer:not([hidden]),dialog[open]');
   const timers = [0,0], frames = [0,0];
@@ -141,7 +138,6 @@
     enabled=!enabled;
     choice=enabled?'on':'off';
     hero.classList.toggle('story-chosen',enabled);
-    try {localStorage.setItem(key,enabled?'on':'off');} catch {}
     sync();
   });
   reduce.addEventListener?.('change',()=>{enabled=!reduce.matches && choice!=='off';sync()});

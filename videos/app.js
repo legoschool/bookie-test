@@ -57,6 +57,10 @@ function play(key,ci=0){
  const v=document.createElement('video');v.className='h';v.autoplay=true;v.playsInline=true;v.controls=true;v.preload='metadata';v.title=x.title;v.poster=x.cover;
  v.src=isT && ci ? cutPaths[ci] : (x.src || 'classroom/'+key+'.mp4');
  $('#plStage').replaceChildren(v);
+ if(key==='mainfilm' && !player.open){
+   const source=$('#frontFilm');
+   if(source?.currentTime>0)v.currentTime=source.currentTime;
+ }
  $('#plDown').href=v.src;$('#plDown').download='부기_'+(ci?cuts[ci]:x.title)+'.mp4';
  const book={swallow:'행복한 왕자',prince:'행복한 왕자',anne:'빨간 머리 앤'}[key]||'토끼와 거북이';
  let read=$('#read');read.textContent=book+' 읽기 ↗';read.href='https://bookie.io.kr/seojae?read='+encodeURIComponent(book);
@@ -106,7 +110,10 @@ document.addEventListener('click',e=>{
 });
 $('#plClose').onclick=()=>player.close();
 player.addEventListener('click',e=>{if(e.target===player)player.close()});
-player.onclose=()=>{if(player.open)return;$('#plStage').replaceChildren();if(location.hash.startsWith('#w='))history.replaceState(null,'',location.pathname+location.search)};
+player.onclose=()=>{if(player.open)return;
+ const v=$('#plStage video'),first=$('#frontFilm');
+ if(first?.readyState>=1 && v?.readyState>=1 && v.src.includes('/mainfilm.mp4'))first.currentTime=v.currentTime;
+ $('#plStage').replaceChildren();if(location.hash.startsWith('#w='))history.replaceState(null,'',location.pathname+location.search)};
 function fromHash(){
  const q=new URLSearchParams(location.hash.slice(1));
  if(q.get('w'))play(q.get('w'),+q.get('c')||0);

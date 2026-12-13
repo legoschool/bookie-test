@@ -64,13 +64,13 @@
    const active=seen&&!document.hidden&&!reduce.matches&&!hero.classList.contains('story-still')&&
      !$('#p-web').hidden&&!$('dialog[open],#loopPlayer:not([hidden])')&&!navigator.connection?.saveData;
    deck.classList.toggle('is-reading',active);
-   if(active){film.muted=true;film.play().catch(()=>{});}
+   if(active && !hero.hasAttribute('data-feature-active')){film.muted=true;film.play().catch(()=>{});}
    else film.pause();
  };
  new IntersectionObserver(([entry])=>{seen=entry.isIntersecting;sync()},{rootMargin:'-48px 0px 0px'}).observe(deck);
  const observer=new MutationObserver(sync);
  for (const item of document.querySelectorAll('header.hero,#p-web,dialog,#loopPlayer'))
-   observer.observe(item,{attributes:true,attributeFilter:['hidden','open','class']});
+   observer.observe(item,{attributes:true,attributeFilter:['hidden','open','class','data-feature-active']});
  document.addEventListener('visibilitychange',sync);
  reduce.addEventListener?.('change',sync);
 })();
