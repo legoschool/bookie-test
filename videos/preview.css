@@ -1,0 +1,30 @@
+#p-video .vstage {position:relative;isolation:isolate}
+#p-video #vpSound {
+  position:absolute;right:clamp(9px,2vw,17px);top:clamp(9px,2vw,17px);z-index:3;
+  display:flex;gap:6px;align-items:center;justify-content:center;min-height:38px;
+  border:1px solid #ffdda0;border-radius:999px;padding:6px 14px;
+  background:#153d32f5;color:#fff8e7;cursor:pointer;font:700 14px/1.3 var(--body);
+  box-shadow:0 3px 14px #122c2236;touch-action:manipulation
+}
+#p-video #vpSound[hidden] {display:none}
+#p-video #vpSound svg {color:#ffd173}
+#p-video #vpSound:hover,#p-video #vpSound:focus-visible {background:#174c38;outline:2px solid #efb34a;outline-offset:2px}
+.bk-preview {
+  position:absolute;inset:0;z-index:4;display:block;overflow:hidden;
+  pointer-events:none;isolation:isolate;opacity:0;transition:opacity .15s ease;
+  background:#102e25;color:#fff9e8
+}
+.bk-preview.is-playing {opacity:1}
+.bk-preview video {width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+.bk-preview::before {
+  content:'미리보기';position:absolute;z-index:1;top:6px;left:6px;
+  background:#123629e8;border:1px solid #ffe1ad77;color:#fff9e4;
+  font:700 11px/1.3 'Noto Sans KR',sans-serif;letter-spacing:0;
+  border-radius:99px;padding:3px 8px
+}
+.bk-preview::after {
+  content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;
+  background:#f7bf5b;transform-origin:left;transform:scaleX(var(--played,0))
+}
+.older-shot .bk-preview::before {display:none}
+@media (prefers-reduced-motion:reduce) {.bk-preview{transition:none}}
