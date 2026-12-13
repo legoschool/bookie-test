@@ -43,7 +43,7 @@ function chapters(x,ci){
  return (special[k]||[]).map(([i,s])=>[x.script[i][0],s]);
 }
 function play(key,ci=0){
- key=alias[key]||key;const x=idx[key];if(!x)return;
+ key=Object.hasOwn(alias,key)?alias[key]:key;if(!Object.hasOwn(idx,key))return;const x=idx[key];
  const isT=key==='mentor';ci=isT&&cuts[ci]?ci:0;
  const hash='#w='+(isT?'howto-teacher':key)+(ci?'&c='+ci:'');
  history.replaceState(null,'',hash);
@@ -83,9 +83,24 @@ function play(key,ci=0){
  $('#copy').textContent='링크 복사';
  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#copy').textContent='복사 완료'}catch{window.prompt('이 영상 주소를 복사하세요',location.href)}};
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)play(b.dataset.w)});
+document.addEventListener('click',e=>{
+ const link=e.target.closest('#nav a[href*="#w="]');
+ if(link){
+  if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  play(new URLSearchParams(link.hash.slice(1)).get('w'));
+  return;
+ }
+ const b=e.target.closest('[data-w]');if(b)play(b.dataset.w);
+});
 $('#plClose').onclick=()=>player.close();
 player.addEventListener('click',e=>{if(e.target===player)player.close()});
-player.onclose=()=>{$('#plStage').replaceChildren();history.replaceState(null,'',location.pathname+location.search)};
-const q=new URLSearchParams(location.hash.slice(1));if(q.get('w'))play(q.get('w'),+q.get('c')||0);
+player.onclose=()=>{if(player.open)return;$('#plStage').replaceChildren();if(location.hash.startsWith('#w='))history.replaceState(null,'',location.pathname+location.search)};
+function fromHash(){
+ const q=new URLSearchParams(location.hash.slice(1));
+ if(q.get('w'))play(q.get('w'),+q.get('c')||0);
+ else if(player.open)player.close();
+}
+window.addEventListener('hashchange',fromHash);
+fromHash();
 })();
