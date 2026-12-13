@@ -6,28 +6,47 @@
   const RN = { h: '가로', v: '세로' };
   const POST = 'assets/posters/';
   const PLAY = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  const films = [
+    ['one','한 권을 읽고, 서로를 듣다','OneBook',54,5],
+    ['words','도움은 살며시, 이야기는 끝까지','Words',60,3],
+    ['languages','다른 언어로 읽는 같은 이야기','Languages',51,1]
+  ].map(([key,title,file,dur,scene])=>({key,title,cuts:[{dur,files:{h:{qr:{url:file+'.mp4'}}},poster:{h:'../scene'+scene+'.webp'}}]}));
+  const native = {'book-tokki':['book-tokki',59], 'book-prince':['book-prince',56], 'book-anne':['book-anne',57],
+    teacher:['teachers-30',30],parent:['parents-30',33],'howto-teacher':['howto-teacher',30],'howto-student':['howto-student',31],
+    'short-word':['short-word',15],'short-heart':['short-heart',15],'short-motion':['short-motion',34],'short-clay':['short-clay',29],
+    question:['q-2m',134],intro:['promo-60s',58]};
+  const covers={'book-tokki':'01','book-prince':'05','book-anne':'09'};
+  const descriptions={words:'어휘력 진단과 읽기 도움',languages:'한국어와 베트남어 나란히 보기',teacher:'교실에서 시작하는 독서 수업',parent:'집에서 이어가는 책 이야기', 'howto-teacher':'선생님을 위한 사용법','howto-student':'학생을 위한 사용법'};
+  for(const group of D.sections)for(const w of group.works){
+    if(!native[w.key])continue;
+    const [file,dur]=native[w.key];
+    w.web={url:'../promo/video/'+file+'.mp4',dur};
+    if(w.key==='question')w.cuts[0].label='2분 14초';
+  }
+  D.sections[0].title='부기 소개';
+  D.sections.unshift({id:'new',title:'읽다가 궁금할 때',works:films.slice(1)});
   const WORKS = {};
   D.sections.forEach(s => s.works.forEach(w => { WORKS[w.key] = w; }));
   const mmss = t => { t = Math.round(t); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
 
-  // 첫 화면 오른쪽: 세로 영상 포스터 세 장
-  const vpost = k => { const w = WORKS[k]; const c = w && w.cuts.find(x => x.poster.v); return c ? POST + c.poster.v : null; };
-  $('#heroArt').innerHTML = ['book-tokki', 'question', 'parent'].map(vpost).filter(Boolean).map(s => `<img src="${s}" alt="">`).join('');
+  WORKS.one=films[0];
+  $('.hero-art').onclick=()=>open('one');
   $('#nav').innerHTML = D.sections.map(s => `<a href="#sec-${s.id}">${esc(s.title)}</a>`).join('');
 
   // ── 카드: 포스터와 제목 ──
   function shot(w, big) {
     const c = w.cuts[0], p = c.poster;
-    const dur = w.cuts.length > 1 ? w.cuts.map(x => x.label).join(' · ') : mmss(c.dur);
+    const dur = w.cuts.length > 1 ? w.cuts.map(x => x.label).join(' · ') : mmss(w.web?.dur || c.dur);
     const play = `<span class="play">${PLAY}</span><span class="dur">${dur}</span>`;
+    if(covers[w.key]) return `<div class="shot cover"><img src="../promo/booth/img/app/cover-${covers[w.key]}.webp" alt="" loading="lazy">${play}</div>`;
     if (p.h) return `<div class="shot"><img src="${POST}${p.h}" alt="" loading="${big ? 'eager' : 'lazy'}">${play}</div>`;
     return `<div class="shot tall"><img class="bg" src="${POST}${p.v}" alt="" loading="lazy"><img class="fg" src="${POST}${p.v}" alt="" loading="lazy">${play}</div>`;
   }
-  const card = (w, feat) => `<button class="card${feat ? ' feat' : ''}" type="button" data-w="${w.key}" aria-label="${esc(w.title)} 재생">${shot(w, feat)}<h3>${esc(w.title)}</h3></button>`;
+  const card = (w, feat) => `<button class="card${feat ? ' feat' : ''}" type="button" data-w="${w.key}" aria-label="${esc(w.title)} 재생">${shot(w, feat)}<h3>${esc(w.title)}</h3>${descriptions[w.key]?'<p>'+descriptions[w.key]+'</p>':''}</button>`;
   $('#sections').innerHTML = D.sections.map((s, si) => `
     <section class="sec" id="sec-${s.id}"><div class="wrap">
       <h2>${esc(s.title)}</h2>
-      <div class="grid">${s.works.map((w, wi) => card(w, si === 0 && wi === 0)).join('')}</div>
+      <div class="grid">${s.works.map((w, wi) => card(w, false)).join('')}</div>
     </div></section>`).join('');
   document.addEventListener('click', e => { const b = e.target.closest('.card'); if (b) open(b.dataset.w); });
 
@@ -47,12 +66,25 @@
   function render() {
     const { w, ci, r, e } = st, c = w.cuts[ci], f = c.files[r][e];
     $('#plTitle').textContent = w.title;
-    $('#plStage').innerHTML = `<iframe class="${r}" src="https://drive.google.com/file/d/${f.id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(w.title)} 영상"></iframe>`;
+    const url=f.url || (ci===0 && ((r==='h' && e==='qr') || (r==='v' && !c.files.h)) && w.web?.url);
+    const stage=$('#plStage');
+    const original = f.id ? 'https://drive.google.com/file/d/'+f.id+'/preview' : '';
+    if(url){
+      const video=document.createElement('video');
+      video.controls=true;video.playsInline=true;video.autoplay=true;
+      video.className=r;video.src=url;video.title=w.title;
+      video.onerror=()=>{if(original)stage.innerHTML=`<iframe class="h" src="${original}" title="${esc(w.title)}" allowfullscreen></iframe>`;else stage.textContent='아래 내려받기로 영상을 열어 주세요.'};
+      stage.replaceChildren(video);
+    } else stage.innerHTML = `<iframe class="${r}" src="https://drive.google.com/file/d/${f.id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(w.title)} 영상"></iframe>`;
     let o = '';
     if (w.cuts.length > 1) o += seg(w.cuts.map((x, i) => [String(i), x.label]), String(ci), 'c');
     if (Object.keys(c.files).length > 1) o += seg(['h', 'v'].map(x => [x, RN[x]]), r, 'r');
     $('#plOpts').innerHTML = o;
-    $('#plDown').href = `https://drive.google.com/uc?export=download&id=${f.id}`;
+    if(url) $('#plDown').download=w.title+'.mp4';else $('#plDown').removeAttribute('download');
+    if(w.web && original){
+      const old=document.createElement('a'); old.href=original;old.target='_blank';old.rel='noopener';old.className='act';old.textContent='이전 버전 열기';$('#plOpts').append(old);
+    }
+    $('#plDown').href = url || `https://drive.google.com/uc?export=download&id=${f.id}`;
     history.replaceState(null, '', '#' + new URLSearchParams({ w: w.key, c: String(ci), r, e }).toString());
   }
   function open(key, ci = 0, r = 'h', e = 'qr') {
@@ -68,7 +100,7 @@
   $('#plClose').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', ev => { if (ev.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { $('#plStage').innerHTML = ''; history.replaceState(null, '', location.pathname + location.search); });
-  $('#heroPlay').addEventListener('click', () => open(D.sections[0].works[0].key));
+  $('#heroPlay').addEventListener('click', () => open('one'));
 
   // 주소에 #w=... 가 있으면 그 영상을 바로 연다
   const q = new URLSearchParams(location.hash.slice(1));
