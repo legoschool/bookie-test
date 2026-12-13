@@ -16,17 +16,23 @@
     ['proud','자랑 하나 해 봐!','Proud',23,1],
     ['race','같은 말, 다른 소리','Race',24,2]
   ].map(([key,title,file,dur,n])=>({key,title,cuts:[{dur,files:{h:{qr:{url:'theater/'+file+'.mp4'}}},poster:{h:'../../theater/p'+n+'.webp'}}]}));
-  const lengths={"short-clay": 38, "promo-60s": 67, "q-2m": 142, "teachers-30": 39, "book-prince": 64, "book-anne": 65, "howto-teacher": 39, "short-word": 24, "parents-30": 42, "short-heart": 23, "book-tokki": 67, "short-motion": 43, "howto-student": 39};
+  const lengths={"short-clay": 38, "promo-60s": 67, "q-2m": 142, "teachers-30": 39, "book-prince": 64, "book-anne": 65, "howto-teacher": 180, "short-word": 24, "parents-30": 42, "short-heart": 23, "book-tokki": 67, "short-motion": 43, "howto-student": 39};
   const native = {'book-tokki':['book-tokki',59], 'book-prince':['book-prince',56], 'book-anne':['book-anne',57],
     teacher:['teachers-30',30],parent:['parents-30',33],'howto-teacher':['howto-teacher',30],'howto-student':['howto-student',31],
     'short-word':['short-word',15],'short-heart':['short-heart',15],'short-motion':['short-motion',34],'short-clay':['short-clay',29],
     question:['q-2m',134],intro:['promo-60s',58]};
   const covers={'book-tokki':'01','book-prince':'05','book-anne':'09'};
-  const descriptions={proud:'토끼와 함께 ‘자랑하다’의 뜻을 찾아봐요.',race:'한국어와 베트남어에서 같은 문장을 찾아봐요.',one:'같은 책을 읽은 친구의 마음',words:'어휘력 진단과 읽기 도움',languages:'한국어와 베트남어 나란히 보기',teacher:'교실에서 시작하는 독서 수업',parent:'집에서 이어가는 책 이야기', 'howto-teacher':'선생님을 위한 사용법','howto-student':'학생을 위한 사용법'};
+  const descriptions={proud:'토끼와 함께 ‘자랑하다’의 뜻을 찾아봐요.',race:'한국어와 베트남어에서 같은 문장을 찾아봐요.',one:'같은 책을 읽은 친구의 마음',words:'어휘력 진단과 읽기 도움',languages:'한국어와 베트남어 나란히 보기',teacher:'교실에서 시작하는 독서 수업',parent:'집에서 이어가는 책 이야기', 'howto-teacher':'회원가입 · PIN 넣기 · 학급과 수업 관리','howto-student':'학생을 위한 사용법'};
   for(const group of D.sections)for(const w of group.works){
     if(!native[w.key])continue;
     const [file,dur]=native[w.key];
     w.web={url:'theater/'+file+'.mp4?v=qr2',dur:lengths[file]};
+    if(w.key==='howto-teacher'){
+      w.title='교사 사용법 · 회원가입과 PIN';
+      w.web.url='theater/howto-teacher.mp4?v=261213pin';
+      w.cuts=[{label:'전체 안내',dur:180,files:{h:{qr:{url:w.web.url}}}},
+        {label:'가입과 PIN만',dur:71,files:{h:{qr:{url:'../promo/video/howto-teacher.mp4?v=261213pin'}}}}];
+    }
     if(w.key==='question')w.cuts[0].label=Math.floor(lengths[file]/60)+'분 '+lengths[file]%60+'초';
   }
   D.sections[0].title='부기 소개';
@@ -45,6 +51,7 @@
     const c = w.cuts[0], p = c.poster;
     const dur = w.cuts.length > 1 ? w.cuts.map(x => x.label).join(' · ') : mmss(w.web?.dur || c.dur);
     const play = `<span class="play">${PLAY}</span><span class="dur">${dur}</span>`;
+    if(w.key==='howto-teacher')return '<div class="shot"><img src="../promo/video/guide-teacher.jpg?v=261213pin" alt="">'+play.replace(dur,'3:00')+'</div>';
     if(covers[w.key]) return `<div class="shot cover"><img src="../promo/booth/img/app/cover-${covers[w.key]}.webp" alt="" loading="lazy">${play}</div>`;
     if (p.h) return `<div class="shot"><img src="${POST}${p.h}" alt="" loading="${big ? 'eager' : 'lazy'}">${play}</div>`;
     return `<div class="shot tall"><img class="bg" src="${POST}${p.v}" alt="" loading="lazy"><img class="fg" src="${POST}${p.v}" alt="" loading="lazy">${play}</div>`;
@@ -114,7 +121,22 @@
     if (w.cuts.length > 1) o += seg(w.cuts.map((x, i) => [String(i), x.label]), String(ci), 'c');
     if (Object.keys(c.files).length > 1) o += seg(['h', 'v'].map(x => [x, RN[x]]), r, 'r');
     $('#plOpts').innerHTML = o;
-    if(url) $('#plDown').download=w.title+'.mp4';else $('#plDown').removeAttribute('download');
+    if(w.key==='howto-teacher'){
+      $('#read').textContent='부기 교사 로그인 ↗';
+      $('#read').href='https://bookie.io.kr/teacher/';
+      const chapters=[[0,'가입 후 PIN'],[20.25,'회원가입'],[48.55,'가입 중 PIN']];
+      if(!ci)chapters.push([59.2,'구글 가입'],[83.2,'학급 관리'],[111.35,'진단'],[122.35,'수업 준비'],[152.5,'독후활동'],[163.8,'기록']);
+      const list=document.createElement('div');
+      list.style.cssText='display:flex;flex-wrap:wrap;gap:6px;width:100%';
+      for(const [at,label] of chapters){
+        const b=document.createElement('button');b.className='act';b.type='button';
+        b.style.cssText='font-size:13px;padding:5px 9px;cursor:pointer';b.textContent=mmss(Math.floor(at))+' '+label;
+        b.onclick=()=>{const v=stage.querySelector('video');if(v){v.currentTime=at;v.play().catch(()=>{})}};
+        list.append(b);
+      }
+      $('#plOpts').append(list);
+    }
+    if(url) $('#plDown').download=w.title+(w.key==='howto-teacher'&&ci?'_요약':'')+'.mp4';else $('#plDown').removeAttribute('download');
     if(w.web && original && url){
       const old=document.createElement('a'); old.href=original;old.target='_blank';old.rel='noopener';old.className='act';old.textContent='이전 버전 열기';$('#plOpts').append(old);
     }
