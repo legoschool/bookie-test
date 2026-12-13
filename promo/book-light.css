@@ -1,0 +1,95 @@
+/* The book stays planted. Motion is confined to the eyes, light and ink. */
+.hero [data-story-art] {isolation:isolate}
+.hero .story-lid, .hero .book-gleam, .hero .book-fireflies {
+  display:block;position:absolute;pointer-events:none;user-select:none
+}
+.hero .story-lid {z-index:1}
+.hero-kids {position:relative;width:clamp(265px,30.8vw,438px);align-self:end;margin-bottom:10px}
+.hero-kids img {display:block;width:100%;height:auto}
+.hero-kids::before,.hero-kids::after {content:"";position:absolute;pointer-events:none;z-index:-1}
+.hero-kids::before {
+  inset:-28% -44% -9%;background:radial-gradient(ellipse closest-side,#ffdc8552,#ffde8921 51%,transparent);
+  animation:book-breathe 8s ease-in-out infinite alternate;
+}
+.hero-kids::after {
+  bottom:-1.4%;left:6%;width:90%;height:6%;
+  background:radial-gradient(ellipse closest-side,#0c2019c7,transparent);
+}
+@keyframes book-breathe {
+  from {opacity:.49;transform:translate(-4%,3%) scale(.95)}
+  to {opacity:1;transform:translate(5%,-4%) scale(1.08)}
+}
+.hero .book-gleam {z-index:2;inset:0;width:100%;height:100%;overflow:visible}
+.book-gleam path {stroke-linecap:round;fill:none;stroke:#ffe197;stroke-width:3.5;stroke-dasharray:7 93;
+  stroke-dashoffset:8;opacity:0;animation:book-gilt 8.9s ease-in-out .22s infinite;
+  filter:drop-shadow(0 0 4px #ffb638)}
+@keyframes book-gilt {
+  0% {stroke-dashoffset:8;opacity:0}
+  5% {opacity:1}
+  45% {stroke-dashoffset:-100;opacity:0}
+  100% {stroke-dashoffset:-100;opacity:0}
+}
+.hero .book-fireflies {inset:0;z-index:-1}
+.book-fireflies i {
+  position:absolute;display:block;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;
+  opacity:.7;color:#ffe5a6;filter:drop-shadow(0 0 6px #ffcc63b8);
+  animation:story-light var(--time) ease-in-out var(--delay) infinite;
+}
+.book-fireflies i::before {content:"";position:absolute;inset:0;background:currentColor;border-radius:100%}
+.book-fireflies i:nth-child(odd)::before{
+  border-radius:0;
+  clip-path:polygon(50% 0%,59% 32%,67% 42%,95% 50%,67% 58%,59% 68%,50% 100%,41% 68%,34% 58%,5% 50%,34% 42%,41% 32%);
+}
+@keyframes story-light {
+  0% {opacity:0;transform:translate(-2px,7px) scale(.42) rotate(-12deg)}
+  25% {opacity:.97;transform:translate(2px,0) scale(1) rotate(0)}
+  55% {opacity:.62;transform:translate(5px,-6px) scale(.82) rotate(9deg)}
+  89%,100% {opacity:0;transform:translate(1px,-15px) scale(.4) rotate(20deg)}
+}
+.hero h1 .story-word {display:inline-block;position:relative;white-space:nowrap}
+.story-word svg {position:absolute;pointer-events:none;left:-1%;bottom:-.09em;width:104%;height:.21em;overflow:visible}
+.story-word path {fill:currentColor;clip-path:inset(0 0 0 0);animation:story-stroke .69s cubic-bezier(.37,.12,.35,1) .5s both}
+@keyframes story-stroke {from{clip-path:inset(0 100% 0 0)}}
+.hero .story-toggle {
+  flex:none;display:inline-grid;place-items:center;vertical-align:middle;box-sizing:border-box;
+  width:35px;height:35px;border:1px solid #fff3ce54;border-radius:50%;
+  color:#ffefbe;background:#0f2e216b;cursor:pointer;padding:0;
+}
+.hero .story-toggle[hidden], .hero:not(.story-still) .show-play, .hero.story-still .show-pause {display:none}
+.hero .story-toggle:hover,.hero .story-toggle:focus-visible {background:#ffffff20;border-color:#f2c66b}
+.hero .story-toggle svg {width:17px;height:17px;display:block}
+.hero .label .story-toggle {margin-left:12px}
+.hero.story-still .hero-bg,.hero.story-still .hero-txt > *, .hero.story-still .hero-kids,
+.hero.story-still .hero-kids::before,.hero.story-still .book-fireflies i,
+.hero.story-still .story-word path,.hero.story-still .book-gleam path {animation:none!important}
+.hero.story-still .hero-kids::before {opacity:.65}
+.hero.story-away .hero-bg,.hero.story-away .hero-kids::before,
+.hero.story-away .book-fireflies i,.hero.story-away .book-gleam path {animation-play-state:paused}
+@media(max-width:860px) {
+ .hero-kids {width:clamp(204px,32vw,273px);align-self:center;margin-bottom:0}
+}
+@media(max-width:640px) {
+ .hero-kids {position:absolute;top:8px;right:max(12px,env(safe-area-inset-right));width:clamp(95px,34vw,154px)}
+ .hero-in .hero-bar {gap:9px}
+ .hero-in .hero-txt {padding-top:clamp(22px,calc(30vw - 72px),66px)}
+ .hero .hero-txt h1 {font-size:clamp(27px,8.65vw,39px)}
+ .hero .hero-bar .story-toggle {width:32px;height:32px}
+ .hero .hero-bar .story-toggle svg {width:15px;height:15px}
+ .hero .hero-txt .hero-sub {margin-top:17px}
+ .hero .book-fireflies i {min-width:2px}
+ .hero .book-fireflies i:nth-child(odd) {min-width:7px}
+ .hero .book-fireflies i:nth-child(n+6) {display:none}
+}
+@media(max-width:370px){
+ .hero-in .hero-bar {gap:6px}
+ .hero-kids {width:30.3vw}
+ .hero-in .hero-txt .hero-kick {font-size:12.5px}
+ .site-hero .line {margin:6px 0 12px;font-size:14px}
+ .box.site-hero h3 {font-size:clamp(18px,5.75vw,21px);white-space:nowrap}
+ .hero-bar .hero-name {font-size:15px;padding:7px 8px 6px}
+ .hero-bar .home img {height:38px}
+ .hero-in .hero-txt {padding-top:calc(30vw - 66px)}
+}
+@media(prefers-reduced-motion:reduce) {
+ .hero:not(.story-chosen) *, .hero:not(.story-chosen) *::before, .hero:not(.story-chosen) *::after {animation:none!important}
+}

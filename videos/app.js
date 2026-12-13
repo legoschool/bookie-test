@@ -11,7 +11,7 @@ function draw(){
  const q=$('#find').value.trim().toLowerCase();
  let n=0;
  $('#sections').innerHTML=groups.map((g,i)=>{
- const list=all.filter(x=>x.group===g&&(!group||group===g)&&(!q||[x.title,x.topic,x.blurb,...x.script.map(l=>l[1])].join(' ').toLowerCase().includes(q)));
+ const list=all.filter(x=>x.group===g&&(!group||group===g)&&(!q||[x.title,x.topic,x.group,x.blurb,...x.script.map(l=>l[1])].join(' ').toLowerCase().includes(q)));
  n+=list.length;
  return !list.length?'':'<section class="sec" id="part'+i+'"><div class="wrap"><h2>'+g+' <small>'+list.length+'편</small></h2><div class="grid">'+list.map(x=>'<button type="button" class="card" data-w="'+x.key+'"><div class="shot"><img src="'+x.cover+'" alt="" loading="lazy"><span class="play">'+icon+'</span><span class="dur">'+time(x.dur)+'</span></div><h3>'+x.title+'</h3><p>'+x.topic+'</p></button>').join('')+'</div></div></section>';
  }).join('');
@@ -26,8 +26,9 @@ $('#filters').onclick=e=>{
  for(const el of $('#filters').children)el.setAttribute('aria-pressed',String(el===b));draw();
 };
 draw();
-if (new URLSearchParams(location.search).get('series')==='read') {
- const num=categories.indexOf('한 장면 독서');
+const series = new URLSearchParams(location.search).get('series');
+if (series==='read'||series==='short') {
+ const num=categories.indexOf(series==='read'?'한 장면 독서':'부기 숏폼');
  if(num>0)document.querySelector('#filters [data-filter="'+num+'"]').click();
 }
 const player=$('#player'),jury=$('#jury');

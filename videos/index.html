@@ -49,6 +49,8 @@
 .explore .seven { margin:16px 0 0; }
 @media(max-width:460px){.seven a{font-size:13px}.seven a:first-child{padding:8px 12px}}
 </style>
+<link rel="stylesheet" href="../promo/book-light.css?v=booklight1">
+<script src="../promo/book-light.js?v=booklight1" defer></script>
 </head>
 <body>
 
@@ -64,7 +66,7 @@
   <section class="hero">
     <div class="wrap hero-in">
       <div class="hero-tx">
-        <p class="label">부기 대표 영상　 /　 4분 55초</p>
+        <p class="label">부기 대표 영상　 /　 4분 55초<button class="story-toggle" type="button" aria-label="첫 화면 움직임 멈추기" hidden><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path class="show-pause" d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/><path class="show-play" d="M6 3l11 7-11 7z"/></svg></button></p>
         <h1>한 권에서 시작한<br><em>우리 반 이야기</em></h1>
         <p class="intro">“곰이 진짜 말을 했을까?”<br>같은 책을 읽은 두 아이가 뒷이야기를 쓰기 시작했습니다.</p>
         <div class="hero-cta">
@@ -72,10 +74,10 @@
           <button type="button" class="ghost" data-w="mentor">교사 가입 · PIN 안내 →</button>
         </div>
       </div>
-      <button class="hero-art" data-w="mainfilm" type="button" aria-label="대표 영상 보기"><img src="classroom/mainfilm.jpg?v=261213shelf" fetchpriority="high" alt="부기 독서수업, 한 권에서 시작한 우리 반 이야기"></button>
+      <button class="hero-art" data-story-art="poster" data-w="mainfilm" type="button" aria-label="대표 영상 보기"><img src="classroom/mainfilm.jpg?v=261213shelf" fetchpriority="high" alt="부기 독서수업, 한 권에서 시작한 우리 반 이야기"><svg class="book-gleam" aria-hidden="true" viewBox="0 0 1920 1080"><path transform="translate(953 110) scale(1.175)" pathLength="100" d="M295 316 Q296 310 302 310 L463 304 Q473 304 473 315 L476 586 Q476 592 466 592 L304 597 Q295 597 295 588 Z"/></svg></button>
     </div>
   </section>
-  <div id="library" class="wrap explore"><div class="bar"><h2>부기 상영관　<span id="count">41편</span></h2><input id="find" type="search" aria-label="제목 또는 대사 검색" placeholder="제목이나 대사로 검색"></div><div id="filters" aria-label="갈래 고르기"></div>
+  <div id="library" class="wrap explore"><div class="bar"><h2>부기 상영관　<span id="count">41편</span></h2><input id="find" type="search" aria-label="제목, 갈래 또는 대사 검색" placeholder="제목, 갈래, 대사 검색"></div><div id="filters" aria-label="갈래 고르기"></div>
   <span class="seven"><a href="classroom/Bookie_Seven.mp4?v=261213page" target="_blank" rel="noopener" class="seven-watch" aria-label="대표 영상 7편 이어 보기, 새 탭">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3v18l15-9z"/></svg>대표 7편 이어 보기</a>
 <a href="classroom/Bookie_Seven.mp4?v=261213page" class="seven-save" download="부기_대표영상_7편.mp4">7편 모음 저장</a></span><div class="quick"><span>바로 보기</span><button data-w="trial">배심원으로 참여하기</button><button data-w="student">학생 로그인</button><button data-w="prepare">첫 수업 준비</button></div></div>
@@ -105,6 +107,6 @@
   </div>
 </dialog>
 
-<script src="classroom/catalog.js?v=261213shelf"></script>
-<script src="app.js?v=261213shelf"></script>
+<script src="classroom/catalog.js?v=booklight1"></script>
+<script src="app.js?v=booklight1"></script>
 </body></html>
