@@ -29,7 +29,7 @@ draw();
 const player=$('#player'),jury=$('#jury');
 const cuts=['전체 안내','가입과 PIN','이미 가입','처음 가입'];
 const cutTimes=[230,82,32,50];
-const cutPaths=[idx.mentor.src,'../promo/video/howto-teacher.mp4?v=261213book','theater/PinOnly.mp4?v=261213book','theater/JoinOnly.mp4?v=261213book'];
+const cutPaths=[idx.mentor.src,'../promo/video/howto-teacher.mp4?v=261213hd','theater/PinOnly.mp4?v=261213hd','theater/JoinOnly.mp4?v=261213hd'];
 function chapters(x,ci){
  const k=x.key;
  if(k==='mentor'){
