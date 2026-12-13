@@ -26,7 +26,7 @@
   for(const group of D.sections)for(const w of group.works){
     if(!native[w.key])continue;
     const [file,dur]=native[w.key];
-    w.web={url:'theater/'+file+'.mp4',dur:lengths[file]};
+    w.web={url:'theater/'+file+'.mp4?v=qr2',dur:lengths[file]};
     if(w.key==='question')w.cuts[0].label=Math.floor(lengths[file]/60)+'분 '+lengths[file]%60+'초';
   }
   D.sections[0].title='부기 소개';
