@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 반 부기 체험관 | 부기 독서 수업</title>
+<meta name="description" content="부기 서재에서 책을 읽고 학생의 독후 활동, 선생님의 수업 설계, 기관 관리자의 독서 현황 화면을 직접 체험하세요.">
+<meta name="theme-color" content="#13392c">
+<meta property="og:title" content="우리 반 부기 체험관"><meta property="og:description" content="학생, 선생님, 기관 관리자 화면에서 부기 독서 수업을 체험하세요.">
+<meta property="og:image" content="https://legoschool.github.io/bookie-test/videos/classroom/mainfilm.jpg">
+<link rel="icon" href="../img/wordmark.png">
+<link rel="stylesheet" href="../book-light.css?v=booklight1">
+<script src="../book-light.js?v=261214story" defer></script>
+<style>
+@font-face{font-family:Book;src:url(../fonts/experience.woff2?v=261215) format("woff2");font-display:swap}
+:root{--pine:#143e30;--line:#e4ddcf;--cream:#fffcf4;--gold:#ffcb69;--face:Book,"Malgun Gothic",sans-serif;color:#19392e;background:#f7f4eb;font:16px/1.55 "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.026em}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}body{word-break:keep-all}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid #db8926;outline-offset:3px}h1,h2,b{font-family:var(--face);font-weight:400;line-height:1.35}
+.wrap{width:min(1110px,92%);margin:auto}
+.hero{background:linear-gradient(105deg,#103426f7,#153527be),url('../img/hero-wall.webp') center 48%/cover;color:var(--cream);overflow:hidden}
+nav,nav a,.welcome,.heading,.item,aside,.tail,.extra{display:flex;align-items:center}
+nav{gap:20px;padding-top:17px}nav img{width:50px;height:44px;object-fit:contain}nav a{gap:8px;font-size:15px;font-weight:700}
+nav a:first-child{gap:14px}nav a:nth-child(2){margin-left:auto;color:#ffedbf}
+nav .login{background:#fff7df;color:#153d30;padding:10px 17px;border-radius:28px}nav .login:hover{background:var(--gold)}
+svg{flex:none;width:21px;height:21px;display:block}nav svg{width:16px;height:16px}
+.welcome{justify-content:space-between;gap:16px;position:relative;min-height:185px;padding:19px 0 40px}
+h1{font-size:clamp(36px,4.3vw,54px);letter-spacing:-.035em}h1 span{color:var(--gold)}
+.welcome p{margin-top:7px;font-size:clamp(16px,1.6vw,19px);line-height:1.68;color:#fff6dc}
+.welcome .hero-kids{align-self:center;width:clamp(155px,17vw,200px);margin:-10px 8% -23px 0}
+.welcome .hero-kids img{width:100%}
+main{padding-bottom:26px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:21px;padding-top:23px}
+section,aside{background:#fffefa;border:1px solid #ddd7c8;border-radius:18px;box-shadow:0 6px 20px #34351609}
+section{padding:20px 25px 15px;--tint:#f9edda;--tone:#91491a}
+section.teacher{--tint:#e7f0e6;--tone:#246446}
+.heading{gap:12px;margin:0 0 11px}h2{font-size:25px;letter-spacing:-.025em}
+.seal,.ic{display:grid;place-items:center;flex:none;color:var(--tone);background:var(--tint);border-radius:11px;width:42px;height:42px}
+.seal{background:var(--tone);color:white}.seal svg{width:25px;height:25px}
+.item{gap:14px;min-height:81px;padding:12px 2px;border-top:1px solid var(--line);position:relative;transition:color .2s}
+.item b,aside b{font-size:18px;display:block}.item small,aside small{display:block;font-size:15px;font-weight:500;color:#4f5e52;margin-top:3px;line-height:1.55}
+.item>svg,aside>svg{margin-left:auto;color:#648376;transition:transform .2s}
+.item:hover b,aside:hover b{color:var(--tone);text-decoration:underline;text-underline-offset:4px}.item:hover>svg,aside:hover>svg{transform:translate(2px,-2px)}
+.tale{background:linear-gradient(120deg,#fff2d2,#f9ebc7);border:1px solid #ebd6a6;border-radius:12px;margin:9px 0 0;min-height:133px;padding:14px 17px;gap:18px}
+.tale img{width:73px;aspect-ratio:3/4;height:auto;box-shadow:-3px 1px #d3b379,-5px 3px #345543,0 5px 11px #34230924;border-radius:2px 6px 6px 2px;transform:rotate(-4deg);margin-left:4px}
+.tale em{color:#89511c;font:700 14px/1.5 "Malgun Gothic",sans-serif;font-style:normal;display:block;margin-bottom:5px}
+.tale b{font-size:21px}.tale>svg{color:#87551d}
+aside{--tint:#e7efef;--tone:#335967;margin-top:17px}
+aside a{display:flex;align-items:center;gap:14px;width:100%;padding:17px 26px}
+aside a>svg{margin-left:auto;color:#506b65}
+.tail{gap:18px;justify-content:space-between;margin:16px 2px 0;color:#5c675d;font-size:14px}
+.extra{gap:18px;flex:none;font-size:15px;color:#164831;font-weight:750;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.roles{gap:13px}section{padding:16px 15px 11px}.item{gap:10px}.item small{font-size:14.5px}.tale{padding:13px;gap:15px}.tale img{width:60px}.welcome .hero-kids{margin-right:3%}.tail{align-items:flex-start;flex-direction:column;gap:10px}.ic{width:36px;height:36px}}
+@media(max-width:740px){
+ nav{gap:12px;padding-top:11px}nav img{width:41px;height:38px}nav a{font-size:14px}nav a:first-child{gap:7px}
+ .welcome{min-height:0;padding:18px 0 24px;gap:0}.welcome p{font-size:15px}.welcome .hero-kids{margin:0;width:26%;flex:none}
+ .roles{grid-template-columns:1fr;padding-top:14px;gap:14px}h2{font-size:21px}.heading{margin-bottom:10px;gap:9px}.seal{width:36px;height:36px}
+ .item{min-height:69px}.item b,aside b{font-size:17px}.tale{min-height:112px;margin:5px 0}.tale em{font-size:13px;margin-bottom:1px}
+ aside{margin-top:14px}aside a{padding:14px;gap:10px}aside small{font-size:14.5px}
+ .tail{font-size:13.5px}.extra{font-size:14px}
+}
+@media(max-width:530px){h1{font-size:clamp(22px,6.5vw,33px)}nav a{font-size:13px}nav .login{padding:8px 11px}nav a:nth-child(2){display:none}nav a:first-child{margin-right:auto}.hero .story-toggle{height:30px;width:30px}.welcome p{font-size:14px;max-width:17em}.welcome .hero-kids{width:27%}.item small{font-size:14px}.item{padding:11px 0}.tale{padding:11px 10px}.tale img{width:53px}.ic{width:32px;height:34px}.ic svg{width:18px}.extra{gap:12px;flex-wrap:wrap}}
+@media(max-width:740px){.welcome>div:first-child{max-width:71%}.hero .welcome .hero-kids{position:relative;inset:auto;flex:0 0 27%;min-width:0}.welcome p{text-wrap:balance}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav aria-label="부기 바로 가기">
+<a href="../"><img src="../img/logo-light.png" alt="부기">홍보 자료실</a>
+<a href="../apply/#trial">학급 체험 문의</a><a class="login" href="https://bookie.io.kr/teacher/" target="_blank" rel="noopener">부기 시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 18 6M7 6h11v11"/></svg></a>
+<button class="story-toggle" type="button" aria-label="첫 화면 움직임 멈추기" hidden><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path class="show-pause" d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/><path class="show-play" d="M6 3l11 7-11 7z"/></svg></button>
+</nav>
+<div class="welcome"><div><h1>우리 반 <span>부기 체험관</span></h1><p>학생이 되어 책을 읽고, 선생님이 되어 수업을 만들어 보세요.</p></div><div class="hero-kids" data-story-art="pair" aria-hidden="true"><img src="../img/hero-kids.webp" fetchpriority="high" alt="" width="720" height="637"><span class="book-fireflies"><i style="--x:46%;--y:25%;--w:4.4%;--time:5.8s;--delay:-1.1s"></i><i style="--x:53%;--y:15%;--w:1.2%;--time:5s;--delay:-2.7s"></i><i style="--x:5%;--y:11%;--w:3.7%;--time:6.9s;--delay:-3.8s"></i><i style="--x:-4%;--y:36%;--w:1.3%;--time:7.7s;--delay:-1.55s"></i><i style="--x:100%;--y:12%;--w:4.5%;--time:5.4s;--delay:-2s"></i><i style="--x:103%;--y:50%;--w:1.4%;--time:5.8s;--delay:-3.5s"></i><i style="--x:97%;--y:66%;--w:3.6%;--time:6.6s;--delay:-1.27s"></i><i style="--x:21%;--y:-4%;--w:1.2%;--time:6.2s;--delay:-1.6s"></i><i style="--x:45%;--y:0%;--w:2.3%;--time:6.9s;--delay:-4.5s"></i><i style="--x:92%;--y:-5%;--w:1.1%;--time:5.35s;--delay:-1.9s"></i><i style="--x:-7%;--y:70%;--w:3.1%;--time:6.25s;--delay:-0.33s"></i><i style="--x:10%;--y:83%;--w:1.2%;--time:7.7s;--delay:-2.5s"></i></span><svg class="book-gleam" aria-hidden="true" viewBox="0 0 720 637"><path transform="" pathLength="100" d="M295 316 Q296 310 302 310 L463 304 Q473 304 473 315 L476 586 Q476 592 466 592 L304 597 Q295 597 295 588 Z"/></svg></div></div></div>
+</div></header>
+<main class="wrap">
+<div class="roles">
+<section><div class="heading"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C8 3 5 3 2 4v15c3-1 6-1 10 1 4-2 7-2 10-1V4c-4-1-7-1-10 2v14"/></svg></span><h2>학생으로 체험하기</h2></div>
+<a class="item" href="https://bookie.io.kr/seojae" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h4v16H3zM9 4h4v16H9zM15 6l4-1 3 14-4 1zM3 15h4M9 9h4"/></svg></span><span><b>학년별 서재</b><small>읽고 싶은 책을 골라 표지를 눌러 보세요.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 18 6M7 6h11v11"/></svg></a><a class="item" href="https://bookie.io.kr/teacher/?showcase=student&amp;try=1#/student/mission" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1-5L17 3l4 4L8 20zM14 6l4 4M3 21h18"/></svg></span><span><b>독후 활동</b><small>『은혜 갚은 까치』를 읽고 마음에 남은 장면을 골라요.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 18 6M7 6h11v11"/></svg></a>
+<a class="item tale" href="story.html"><img alt="" src="cover.jpg" width="73" height="97"><span><em>그림책으로 체험하기</em><b>곰과 두 친구</b><small>퀴즈를 풀고 내가 쓴 뒷이야기를 PDF로 간직해요.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+</section>
+<section class="teacher"><div class="heading"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4M8 21h8M7 9h5m-5 4h3m5-1 1 1 2-3"/></svg></span><h2>선생님으로 체험하기</h2></div>
+<a class="item" href="https://bookie.io.kr/teacher/?showcase=teacher&amp;embed=1#/teacher/vocab" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19 7 5l5 14M4 14h6M15 12h6m-3-3v6"/></svg></span><span><b>어휘력 진단</b><small>아이들이 어려워한 낱말을 확인합니다.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 18 6M7 6h11v11"/></svg></a><a class="item" href="https://bookie.io.kr/teacher/?showcase=teacher&amp;embed=1#/teacher/resources" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v15H4zM8 2v4m8-4v4M4 9h16M8 13h3m-3 3h7"/></svg></span><span><b>수업 만들기</b><small>책과 수업 방식을 고르고 차시별 활동을 구성합니다.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 18 6M7 6h11v11"/></svg></a><a class="item" href="https://bookie.io.kr/teacher/?showcase=teacher&amp;embed=1#/teacher/activity/new" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v17h16V4h-5M9 2h6v5H9zM8 13l3 3 5-6"/></svg></span><span><b>독후 활동 내주기</b><small>활동을 고르고 학생에게 보일 화면을 확인합니다.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 18 6M7 6h11v11"/></svg></a><a class="item" href="https://bookie.io.kr/teacher/?showcase=teacher&amp;embed=1#/teacher/growth" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-5M10 20V9m6 11v-7m5 7V5M3 10l6-6 6 5 6-6m-5 0h5v5"/></svg></span><span><b>우리 반 성장</b><small>학급과 학생별 독서 기록을 비교합니다.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 18 6M7 6h11v11"/></svg></a>
+</section>
+</div>
+<aside><a href="https://bookie.io.kr/admin-demo" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20M4 21V9l8-5 8 5v12M9 21v-7h6v7M12 4V1h4M12 10v1"/></svg></span><span><b>기관 관리자로 체험하기</b><small>예시 학교와 학급을 골라 독서 현황을 살펴봅니다.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 18 6M7 6h11v11"/></svg></a></aside>
+<div class="tail"><p>학생과 교사 체험은 예시 학급에서 진행합니다. 우리 반 계정은 ‘부기 시작하기’에서 로그인하세요.</p><div class="extra"><a href="../#bm">학교 이용료</a><a href="../apply/#trial">학급 체험 문의</a><a href="../">자료실로</a></div></div>
+</main>
+</body></html>

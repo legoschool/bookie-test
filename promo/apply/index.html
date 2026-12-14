@@ -27,17 +27,42 @@ nav a:hover,nav a:focus-visible{box-shadow:0 0 0 3px #d9a43b}
 </style>
 <link rel="stylesheet" href="../library.css?v=261214b">
 <script defer src="../library.js?v=261214b"></script>
+<style>
+#trial{scroll-margin-top:5rem}
+#trial .trial-label{display:block;color:#f8d28b;font-size:15px;font-weight:750;margin:0 0 7px}
+#trial h1{font-size:clamp(22px,5.5vw,30px)}
+#trial ul{list-style:disc;padding:14px 8px 14px 1.45em;margin:15px 0 17px;border-block:1px solid #ffffff35}
+#trial li+li{margin-top:5px}
+#trial li::marker{color:#f8d28b}
+#trial p{margin:10px 0}
+#trial p small{display:block;font-size:15px;line-height:1.6;color:#f1f6e9}
+#trial nav{margin-top:16px}
+#trial nav a{min-width:0;overflow-wrap:anywhere}
+#trial nav a+a{background:#305e47}
+#trial .trial-link{background:none;color:#f9db93;text-decoration:underline;font-size:15px;display:inline-block;margin-top:16px}
+main>section h2{font-size:clamp(20px,4.6vw,26px)}
+@media(max-width:370px){#trial nav a{font-size:15px;padding-inline:8px}}
+</style>
 </head>
 <body><main>
 <header><b>부기 독서 수업 플랫폼</b><a href="../#web">홍보 자료실</a></header>
 <section id="trial">
-<h1>6개월 무료 체험과 학교 견적 문의</h1>
-<p>담임 선생님 한 분이 한 학급에서 6개월 동안 무료로 이용할 수 있습니다. 학급 체험, 학교장터 견적과 선도교사단 모집 일정은 부기 운영팀에 문의하세요.</p>
-<nav aria-label="부기 운영팀 연락처"><a href="tel:0557158854"><small>전화</small>055-715-8854</a><a href="mailto:msecm@msecm.co.kr?subject=부기%20체험과%20견적%20문의"><small>이메일</small>msecm@msecm.co.kr</a></nav>
+  <span class="trial-label">부기 운영팀에 직접 문의</span>
+  <h1>한 학급에서 6개월 무료 체험</h1>
+  <p>담임 선생님 한 분이 맡은 한 학급에서 부기를 무료로 쓸 수 있습니다.</p>
+  <ul>
+    <li><b>독후 활동 3종</b>과 교사용 자료 3종</li>
+    <li>AI 수업 설계와 수정은 <b>합쳐서 하루 3회</b></li>
+    <li>어휘력 진단 1회와 학급 전시장</li>
+  </ul>
+  <p>학교 계약을 맺으면 독후 활동 11종을 쓸 수 있습니다. 책 속 인물과 나누는 AI 대화는 무료 학급 체험에 포함되지 않습니다.</p>
+  <p><small>학급 체험, 학교장터 견적, 선도교사단 모집 일정은 부기 운영팀에 문의하세요.</small></p>
+  <nav aria-label="부기 운영팀 연락처"><a href="tel:0557158854"><small>전화</small>055-715-8854</a><a href="mailto:msecm@msecm.co.kr?subject=부기%20체험과%20견적%20문의"><small>이메일</small>msecm@msecm.co.kr</a></nav>
+  <a class="trial-link" href="../#bm">학교 이용료와 기능 비교</a>
 </section>
-<section>
-<h2>에듀집에서 학급 체험 신청</h2>
-<p>에듀집에 로그인하고 부기 제품 화면에서 ‘체험 신청’을 누르세요. 계정 수와 이용 기간은 신청 후 학급별로 협의합니다.</p>
-<nav aria-label="학급 체험 신청"><a href="https://edzip.kr/product-detail/6adee27c0f7be2cb69017ba2">에듀집 부기 제품 열기</a></nav>
+<section id="edzip">
+  <h2>에듀집에서 학급 체험 신청</h2>
+  <p>에듀집에 로그인한 뒤 부기 제품 화면에서 ‘체험 신청’을 누르세요. <strong>에듀집으로 신청한 학급</strong>은 계정 수와 이용 기간을 신청 후 따로 협의합니다.</p>
+  <nav aria-label="에듀집 학급 체험 신청"><a href="https://edzip.kr/product-detail/6adee27c0f7be2cb69017ba2">에듀집에서 신청하기</a></nav>
 </section>
 </main><div class="shelf-end"><div class="shelf-endrow"><a href="../" class="shelf-brand"><img src="../img/logo-light.png" width="52" height="45" alt="부기"> 홍보 자료실</a><div><a href="../apply/#trial">학급 체험 문의</a><a href="tel:0557158854">055-715-8854</a><a href="mailto:msecm@msecm.co.kr">msecm@msecm.co.kr</a></div></div><nav class="shelf-map" aria-label="자료실 하단 메뉴"><a href="../#web" data-open="web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>누리집</span></a><a href="../#book" data-open="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg><span>소개 책자</span></a><a href="../#video" data-open="video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg><span>영상</span></a><a href="../#prop" data-open="prop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 9h3"/></svg><span>제안서</span></a><a href="../#press" data-open="press"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg><span>보도자료</span></a><a href="../#pilot" data-open="pilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4h14v12H10l-4 4v-4H5z"/><path d="M9 8.5h6M9 11.5h4"/></svg><span>시범 활용</span></a><a href="../#bm" data-open="bm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5a7.5 7.5 0 1 1-6.9 4.6"/><path d="M4.6 4.8v4.6h4.6"/><path d="M9 13.5h6M12 10.5v6"/></svg><span>이용료</span></a><a href="../#road" data-open="road"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21V4"/><path d="M5 4.5h11l-2.2 4 2.2 4H5"/><path d="M9 21h10"/></svg><span>로드맵</span></a><a href="../#act" data-open="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.5" cy="17.5" r="2.8"/><circle cx="17.5" cy="17.5" r="2.8"/><path d="M8.6 15.6 18 4M15.4 15.6 6 4"/></svg><span>활동 자료</span></a></nav></div></body></html>

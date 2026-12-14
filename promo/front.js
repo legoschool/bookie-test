@@ -131,15 +131,12 @@
     visible(Math.max(0,Math.min(innerHeight,pos.bottom)-Math.max(0,pos.top))/pos.height);
   }
   draw();track();
-  for(const link of document.querySelectorAll('.jump-list a:not([data-open])')){
+  for(const link of document.querySelectorAll('.jump-list a[href^="#"]:not([data-open]),a[data-shelf-jump][href^="#"]')){
     link.addEventListener('click',event=>{
       const target=document.getElementById(link.hash.slice(1));
-      if(!target||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+      if(!target||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||typeof shelfHistory==='undefined')return;
       event.preventDefault();
-      history.replaceState(null,'',link.hash);
-      target.setAttribute('tabindex','-1');
-      target.focus({preventScroll:true});
-      target.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});
+      shelfHistory.jump(target);
     });
   }
 })();

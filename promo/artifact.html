@@ -5,14 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>부기 홍보 자료실</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="robots" content="noindex"><meta name="description" content="부기 체험관에서 학생 독후 활동과 교사 수업 설계, 기관별 독서 현황을 직접 살펴보고 소개 책자와 수업 영상을 확인하세요."><meta property="og:title" content="부기 홍보 자료실 | 독서 수업 체험과 학교 이용 안내"><meta property="og:description" content="부기 체험관에서 학생 독후 활동과 교사 수업 설계, 기관별 독서 현황을 직접 살펴보고 소개 책자와 수업 영상을 확인하세요."><meta property="og:image" content="https://legoschool.github.io/bookie-test/videos/classroom/mainfilm.jpg"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+
+
+
+
 <style>
 /* 제목 글꼴: 여기어때 잘난체(굵은 큰 제목), 잘난체 고딕(작은 제목). build.py가 쓰인 글자만 떼어 fonts/에 넣는다(12. 6.) */
 @font-face { font-family: 'Jalnan'; font-weight: 400; font-display: swap; src: url('fonts/jalnan.woff2') format('woff2'), url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.2/JalnanOTF00.woff') format('woff'); }
-@font-face { font-family: 'JalnanGothic'; font-weight: 400; font-display: swap; src: url('fonts/jalnangothic-front.woff2') format('woff2'), url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_231029@1.1/JalnanGothic.woff') format('woff'); }
+@font-face { font-family: 'JalnanGothic'; font-weight: 400; font-display: swap; src: url('fonts/experience.woff2?v=261215') format('woff2'), url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_231029@1.1/JalnanGothic.woff') format('woff'); }
 /* 배치: 머리(로고, 제목) 아래 여섯 갈래 탭 띠를 고정하고, 누른 갈래만 아래에 보여 줌. 갈래 안의 작은 갈래도 같은 방식 */
 :root {
   --paper: #F6F4EC; --sheet: #FFFEF9; --ink: #1E3326; --muted: #5E6B60; --line: #E2DCCB; --shade: #EDE8DA;
@@ -1313,16 +1316,37 @@ details:not([open]) > summary .pl-fold::after { transform: translateY(-2px) rota
 @media(prefers-reduced-motion:reduce){#p-web .feat-shots button{transition:none}}
 </style>
 <link rel="stylesheet" href="front.css?v=261214story">
-<script defer src="front.js?v=261214story"></script>
-</head>
+<script defer src="front.js?v=261215room"></script>
+<style>
+#p-bm .fee-ask #fee-help{margin:10px 0 4px;line-height:1.6;color:var(--ink)}
+#p-bm #fee-clear{background:none;border:0;color:var(--green);text-underline-offset:4px;text-decoration:underline;padding:6px 0;font-weight:700;cursor:pointer}
+#p-bm #fee-manual summary{font-size:15px}
+#p-bm #fee-band{padding-inline:8px;font-size:16px}
+#p-bm .fee-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 14px}
+#p-bm .fee-files button{border:1px solid #fff9;border-radius:10px;color:#fffaf0;background:#fff1;font:700 15px/1.35 var(--body);letter-spacing:-.03em;padding:10px 4px;cursor:pointer;min-height:44px}
+#p-bm .fee-files small{font-size:12px;color:#f8d28b}
+#p-bm .fee-files button:disabled{opacity:.5;cursor:not-allowed}
+#p-bm .fee-files button:not(:disabled):is(:hover,:focus-visible){background:#fff2}
+#p-bm #fee-text{width:100%;box-sizing:border-box;resize:vertical;color:#173628;background:#fffef9;border:0;border-radius:9px;padding:10px;line-height:1.65;font-size:16px;margin:0 0 12px}
+#p-bm #fee-status{margin:-4px 0 12px;line-height:1.5;color:#ffe0a2;font-size:14px}
+#p-bm #fee-status:empty{display:none}
+#p-bm .fee-trial{background:var(--sheet);border:1px solid var(--line);border-left:5px solid var(--wheat);border-radius:15px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 14px}
+#p-bm .fee-trial div{flex:1 1 490px}
+#p-bm .fee-trial strong{color:var(--green);font-size:18px}
+#p-bm .fee-trial p{font-size:15px;line-height:1.65;margin:5px 0 0}
+#p-bm .fee-trial a{background:var(--pine);color:white;padding:11px 15px;text-decoration:none;font-size:15px;line-height:1.45;border-radius:10px;font-weight:700}
+@media(max-width:460px){#p-bm .fee-trial{padding:15px}#p-bm .fee-trial a{width:100%;text-align:center}}
+@media(max-width:370px){#p-bm .fee-files button{font-size:14px}#p-bm #fee-band{padding-inline:2px}}
+</style>
+<link rel="stylesheet" href="study.css?v=261215room"><script src="study.js?v=261215room" defer></script></head>
 <body>
-<header class="hero" id="top"><div class="hero-bg" aria-hidden="true"></div><div class="wrap hero-in"><div class="hero-bar"><a class="home" href="./" aria-label="자료실 첫 화면"><img src="img/logo-light.png" alt="부기" width="233" height="204"></a><span class="hero-name">홍보 자료실</span><button class="story-toggle" type="button" aria-label="첫 화면 움직임 멈추기" hidden><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path class="show-pause" d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/><path class="show-play" d="M6 3l11 7-11 7z"/></svg></button><nav class="shelf-quick" aria-label="도입 문의"><a href="#bm" data-open="bm">학교 이용료</a><a href="apply/#trial">무료 체험 문의 ↗</a></nav></div><div class="front-copy">
-<p class="hero-kick">부기 독서수업 <span class="grade">· 초등 1~6학년 </span><span>·</span> 명작 300권</p><h1><span class="lit-line">책과 이야기하며</span><br><span class="lit-line">스스로 생각하는</span> <em class="story-word">아이로<svg viewBox="0 0 180 12" aria-hidden="true"><path d="M1 8Q67 -3 158 3Q183 5 178 7Q105 3 15 10Q0 12 1 8Z"/></svg></em></h1>
+<header class="hero" id="top"><div class="hero-bg" aria-hidden="true"></div><div class="wrap hero-in"><div class="hero-bar"><a class="home" href="./index.html" aria-label="자료실 첫 화면"><img src="img/logo-light.png" alt="부기" width="233" height="204"></a><span class="hero-name">홍보 자료실</span><button class="story-toggle" type="button" aria-label="첫 화면 움직임 멈추기" hidden><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path class="show-pause" d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/><path class="show-play" d="M6 3l11 7-11 7z"/></svg></button><nav class="shelf-quick" aria-label="부기 이용과 문의"><a class="app-link" href="https://bookie.io.kr/teacher/" target="_blank" rel="noopener">부기 시작하기 ↗</a><a href="#bm" data-open="bm">학교 이용료</a><a href="apply/#trial">학급 체험 문의 ↗</a></nav></div><div class="front-copy">
+<p class="hero-kick">부기 독서수업 <span class="grade">· 초등 1~6학년 </span><span>·</span> 명작 337권</p><h1><span class="lit-line">책과 이야기하며</span><br><span class="lit-line">스스로 생각하는</span> <em class="story-word">아이로<svg viewBox="0 0 180 12" aria-hidden="true"><path d="M1 8Q67 -3 158 3Q183 5 178 7Q105 3 15 10Q0 12 1 8Z"/></svg></em></h1>
 <div class="front-story"><div class="front-excerpt">
 <p class="front-question">“곰이 진짜 말을 했을까?”</p>
-<p class="hero-sub">책 속 인물에게 묻고, 친구와 생각을 나눕니다.<br> 다음 이야기는 아이들이 직접 씁니다.</p>
+<p class="hero-sub">같은 책을 읽어도 생각은 저마다 달라요.<br> 친구와 이야기를 나누고 뒷이야기를 써 보세요.</p>
 <button type="button" id="popOpen" class="front-workshop">이야기 공방 둘러보기 <span aria-hidden="true">›</span></button>
-</div><div class="hero-kids" data-story-art="pair" aria-hidden="true"><img src="img/hero-kids.webp" fetchpriority="high" alt="" width="720" height="637"><span class="book-fireflies"><i style="--x:46%;--y:25%;--w:4.4%;--time:5.8s;--delay:-1.1s"></i><i style="--x:53%;--y:15%;--w:1.2%;--time:5s;--delay:-2.7s"></i><i style="--x:5%;--y:11%;--w:3.7%;--time:6.9s;--delay:-3.8s"></i><i style="--x:-4%;--y:36%;--w:1.3%;--time:7.7s;--delay:-1.55s"></i><i style="--x:100%;--y:12%;--w:4.5%;--time:5.4s;--delay:-2s"></i><i style="--x:103%;--y:50%;--w:1.4%;--time:5.8s;--delay:-3.5s"></i><i style="--x:97%;--y:66%;--w:3.6%;--time:6.6s;--delay:-1.27s"></i><i style="--x:21%;--y:-4%;--w:1.2%;--time:6.2s;--delay:-1.6s"></i><i style="--x:45%;--y:0%;--w:2.3%;--time:6.9s;--delay:-4.5s"></i><i style="--x:92%;--y:-5%;--w:1.1%;--time:5.35s;--delay:-1.9s"></i><i style="--x:-7%;--y:70%;--w:3.1%;--time:6.25s;--delay:-0.33s"></i><i style="--x:10%;--y:83%;--w:1.2%;--time:7.7s;--delay:-2.5s"></i></span><svg class="book-gleam" aria-hidden="true" viewBox="0 0 720 637"><path transform="" pathLength="100" d="M295 316 Q296 310 302 310 L463 304 Q473 304 473 315 L476 586 Q476 592 466 592 L304 597 Q295 597 295 588 Z"/></svg></div></div></div><section class="front-cinema" aria-label="대표 영상 자동 반복 재생">
+</div><div class="hero-kids" data-story-art="pair" aria-hidden="true"><img src="img/hero-kids.webp" fetchpriority="high" alt="" width="720" height="637"><span class="book-fireflies"><i style="--x:46%;--y:25%;--w:4.4%;--time:5.8s;--delay:-1.1s"></i><i style="--x:53%;--y:15%;--w:1.2%;--time:5s;--delay:-2.7s"></i><i style="--x:5%;--y:11%;--w:3.7%;--time:6.9s;--delay:-3.8s"></i><i style="--x:-4%;--y:36%;--w:1.3%;--time:7.7s;--delay:-1.55s"></i><i style="--x:100%;--y:12%;--w:4.5%;--time:5.4s;--delay:-2s"></i><i style="--x:103%;--y:50%;--w:1.4%;--time:5.8s;--delay:-3.5s"></i><i style="--x:97%;--y:66%;--w:3.6%;--time:6.6s;--delay:-1.27s"></i><i style="--x:21%;--y:-4%;--w:1.2%;--time:6.2s;--delay:-1.6s"></i><i style="--x:45%;--y:0%;--w:2.3%;--time:6.9s;--delay:-4.5s"></i><i style="--x:92%;--y:-5%;--w:1.1%;--time:5.35s;--delay:-1.9s"></i><i style="--x:-7%;--y:70%;--w:3.1%;--time:6.25s;--delay:-0.33s"></i><i style="--x:10%;--y:83%;--w:1.2%;--time:7.7s;--delay:-2.5s"></i></span><svg class="book-gleam" aria-hidden="true" viewBox="0 0 720 637"><path transform="" pathLength="100" d="M295 316 Q296 310 302 310 L463 304 Q473 304 473 315 L476 586 Q476 592 466 592 L304 597 Q295 597 295 588 Z"/></svg></div></div><div class="lab-start"><a class="lab-door" href="experience/"><img src="experience/cover.jpg" width="45" height="60" alt=""><span><b>부기 체험하기</b><small>학생 · 교사 · 기관 관리자</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="lab-trial" href="apply/#trial">학급 체험<br>문의하기</a></div></div><section class="front-cinema" aria-label="대표 영상 자동 반복 재생">
  <div class="front-ribbon"><span>대표 영상</span><strong>한 권에서 시작한 우리 반 이야기</strong><span class="front-repeat"><svg fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h13l-3-3m3 3-3 3M20 13v2a3 3 0 0 1-3 3H4l3 3m-3-3 3-3"/></svg>반복</span></div>
  <div class="front-frame"><div class="front-canvas"><img width="1920" height="1080" fetchpriority="high" src="../videos/classroom/mainfilm.jpg?v=261213shelf" alt=""><video id="frontFilm" muted playsinline loop preload="none" poster="../videos/classroom/mainfilm.jpg?v=261213shelf" data-film="../videos/classroom/mainfilm.mp4?v=261213shelf" aria-label="한 권에서 시작한 우리 반 이야기" width="1920" height="1080"></video></div>
  <button type="button" id="frontCover" aria-label="대표 영상 재생" hidden><svg fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7Z"/></svg><span>재생</span></button></div>
@@ -1335,20 +1359,38 @@ details:not([open]) > summary .pl-fold::after { transform: translateY(-2px) rota
  </div>
  </section><div class="hero-act"><button type="button" class="hbtn main" id="heroFilm" aria-controls="loopPlayer" aria-haspopup="dialog" title="대표 영상 한 편을 전체 화면으로 반복 재생"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>대표 영상 보기</button><button type="button" data-loop-start title="48편을 전체 화면으로 이어서 반복 재생" id="heroLoop" aria-controls="loopPlayer" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h13m-4-4 4 4-4 4m4 3v2a3 3 0 0 1-3 3H4m4 4-4-4 4-4"/></svg><span>연속 재생하기</span></button><button type="button" class="hbtn" id="heroBook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg>소개 책자 보기</button></div></div></header>
 <nav class="tabs" aria-label="자료 종류">
-  <div class="wrap"><a class="navhome" href="./" aria-label="자료실 첫 화면" tabindex="0"><img class="logo-light" src="img/wordmark.png" alt="부기" width="227" height="150"><img class="logo-dark" src="img/logo-light.png" alt="부기" width="233" height="204"></a><div class="tablist" role="tablist" aria-label="자료 종류"><button type="button" class="tab t-web" role="tab" data-tab="web" aria-selected="true" aria-controls="p-web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><b>누리집</b><span>4곳</span></button><button type="button" class="tab t-book" role="tab" data-tab="book" aria-selected="false" aria-controls="p-book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg><b>소개 책자</b><span>42쪽</span></button><button type="button" class="tab t-video" role="tab" data-tab="video" aria-selected="false" aria-controls="p-video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg><b>영상</b><span>41편</span></button><button type="button" class="tab t-prop" role="tab" data-tab="prop" aria-selected="false" aria-controls="p-prop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 9h3"/></svg><b>제안서</b><span>4건</span></button><button type="button" class="tab t-press" role="tab" data-tab="press" aria-selected="false" aria-controls="p-press"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg><b>보도자료</b><span>2개 학교</span></button><button type="button" class="tab t-pilot" role="tab" data-tab="pilot" aria-selected="false" aria-controls="p-pilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4h14v12H10l-4 4v-4H5z"/><path d="M9 8.5h6M9 11.5h4"/></svg><b>시범 활용</b><span>교사단 후기</span></button><button type="button" class="tab t-bm" role="tab" data-tab="bm" aria-selected="false" aria-controls="p-bm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5a7.5 7.5 0 1 1-6.9 4.6"/><path d="M4.6 4.8v4.6h4.6"/><path d="M9 13.5h6M12 10.5v6"/></svg><b>이용료</b><span>무료·유료</span></button><button type="button" class="tab t-road" role="tab" data-tab="road" aria-selected="false" aria-controls="p-road"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21V4"/><path d="M5 4.5h11l-2.2 4 2.2 4H5"/><path d="M9 21h10"/></svg><b>로드맵</b><span>2027. 4. 적용</span></button><button type="button" class="tab t-act" role="tab" data-tab="act" aria-selected="false" aria-controls="p-act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.5" cy="17.5" r="2.8"/><circle cx="17.5" cy="17.5" r="2.8"/><path d="M8.6 15.6 18 4M15.4 15.6 6 4"/></svg><b>활동 자료</b><span>9종</span></button></div><button id="show-menu" type="button" aria-expanded="false" aria-controls="shelf-list" aria-label="전체 메뉴"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" data-loop-start id="navLoop" aria-label="연속 재생하기" aria-controls="loopPlayer" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h13m-4-4 4 4-4 4m4 3v2a3 3 0 0 1-3 3H4m4 4-4-4 4-4"/></svg><span>연속 재생하기</span></button></div>
+  <div class="wrap"><a class="navhome" href="./index.html" aria-label="자료실 첫 화면" tabindex="0"><img class="logo-light" src="img/wordmark.png" alt="부기" width="227" height="150"><img class="logo-dark" src="img/logo-light.png" alt="부기" width="233" height="204"></a><div class="tablist" role="tablist" aria-label="자료 종류"><button type="button" class="tab t-web" role="tab" data-tab="web" aria-selected="true" aria-controls="p-web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><b>누리집</b><span>4곳</span></button><button type="button" class="tab t-book" role="tab" data-tab="book" aria-selected="false" aria-controls="p-book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg><b>소개 책자</b><span>42쪽</span></button><button type="button" class="tab t-video" role="tab" data-tab="video" aria-selected="false" aria-controls="p-video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg><b>영상</b><span>48편</span></button><button type="button" class="tab t-prop" role="tab" data-tab="prop" aria-selected="false" aria-controls="p-prop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 9h3"/></svg><b>제안서</b><span>4건</span></button><button type="button" class="tab t-press" role="tab" data-tab="press" aria-selected="false" aria-controls="p-press"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg><b>보도자료</b><span>2개 학교</span></button><button type="button" class="tab t-pilot" role="tab" data-tab="pilot" aria-selected="false" aria-controls="p-pilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4h14v12H10l-4 4v-4H5z"/><path d="M9 8.5h6M9 11.5h4"/></svg><b>시범 활용</b><span>교사단 후기</span></button><button type="button" class="tab t-bm" role="tab" data-tab="bm" aria-selected="false" aria-controls="p-bm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5a7.5 7.5 0 1 1-6.9 4.6"/><path d="M4.6 4.8v4.6h4.6"/><path d="M9 13.5h6M12 10.5v6"/></svg><b>이용료</b><span>무료·유료</span></button><button type="button" class="tab t-road" role="tab" data-tab="road" aria-selected="false" aria-controls="p-road"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21V4"/><path d="M5 4.5h11l-2.2 4 2.2 4H5"/><path d="M9 21h10"/></svg><b>로드맵</b><span>2027. 4. 적용</span></button><button type="button" class="tab t-act" role="tab" data-tab="act" aria-selected="false" aria-controls="p-act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.5" cy="17.5" r="2.8"/><circle cx="17.5" cy="17.5" r="2.8"/><path d="M8.6 15.6 18 4M15.4 15.6 6 4"/></svg><b>활동 자료</b><span>9종</span></button></div><button id="show-menu" type="button" aria-expanded="false" aria-controls="shelf-list" aria-label="전체 메뉴"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" data-loop-start id="navLoop" aria-label="연속 재생하기" aria-controls="loopPlayer" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h13m-4-4 4 4-4 4m4 3v2a3 3 0 0 1-3 3H4m4 4-4-4 4-4"/></svg><span>연속 재생하기</span></button></div>
 <div id="shelf-list" hidden><nav class="shelf-map" aria-label="전체 메뉴"><a href="#web" data-open="web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>누리집</span></a><a href="#book" data-open="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg><span>소개 책자</span></a><a href="#video" data-open="video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg><span>영상</span></a><a href="#prop" data-open="prop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 9h3"/></svg><span>제안서</span></a><a href="#press" data-open="press"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg><span>보도자료</span></a><a href="#pilot" data-open="pilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4h14v12H10l-4 4v-4H5z"/><path d="M9 8.5h6M9 11.5h4"/></svg><span>시범 활용</span></a><a href="#bm" data-open="bm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5a7.5 7.5 0 1 1-6.9 4.6"/><path d="M4.6 4.8v4.6h4.6"/><path d="M9 13.5h6M12 10.5v6"/></svg><span>이용료</span></a><a href="#road" data-open="road"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21V4"/><path d="M5 4.5h11l-2.2 4 2.2 4H5"/><path d="M9 21h10"/></svg><span>로드맵</span></a><a href="#act" data-open="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.5" cy="17.5" r="2.8"/><circle cx="17.5" cy="17.5" r="2.8"/><path d="M8.6 15.6 18 4M15.4 15.6 6 4"/></svg><span>활동 자료</span></a></nav></div></nav>
 <main class="wrap">
-<section class="panel" id="p-web" role="tabpanel"><div class="phead"><h2>누리집</h2><span class="n">4곳</span><nav class="jump-list" aria-label="수업 화면 바로 가기"><a href="#teacher-steps">교사 화면</a><a href="#story">이야기 공방</a><a href="#bm" data-open="bm" class="phone-price">이용료</a></nav></div><div class="shelf-welcome"><div class="box site-hero"><a href="https://bookie.io.kr" target="_blank" rel="noopener" aria-label="부기 누리집 열기"><div class="shot"><video id="student-tour" muted loop playsinline preload="none" poster="sites/bookie.webp?v=20261205" aria-label="학생 화면 미리보기" width="640" height="360" src="../videos/preview/student.mp4"></video></div></a><div><span class="shelf-kicker">학생과 선생님</span><h3>부기 누리집</h3><p class="line">책을 고르고 수업을 시작하세요.</p><a class="btn" href="https://bookie.io.kr" target="_blank" rel="noopener">부기 시작하기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg></a></div></div><a class="box browse-book" data-open="book" href="#book"><div class="desk" aria-hidden="true"><div class="sample-book">
+<section class="panel" id="p-web" role="tabpanel"><section class="lab-block" aria-labelledby="lab-title">
+ <div class="lab-prompt"><h2 id="lab-title">선생님, 요즘 우리 반은 어떤가요?</h2><nav class="jump-list" aria-label="수업 화면 바로 가기"><a href="#teacher-steps">교사 화면</a><a href="#story">이야기 공방</a><a href="#bm" data-open="bm" class="phone-price">이용료</a></nav></div>
+ <div class="lab-layout"><div class="lab-list" role="group" aria-label="교실 고민 고르기"><button type="button" aria-pressed="true" aria-controls="lesson-0">책을 끝까지 읽기 어려워해요.<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" aria-pressed="false" aria-controls="lesson-1">낯선 낱말에서 자꾸 멈춰요.<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" aria-pressed="false" aria-controls="lesson-2">모둠에서 한 친구만 말해요.<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" aria-pressed="false" aria-controls="lesson-3">독후 활동을 준비할 시간이 없어요.<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" aria-pressed="false" aria-controls="lesson-4">아이들이 직접 책을 만들고 싶어요.<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="lab-combo"><select id="lab-select" aria-label="우리 반 고민 고르기"><option value="0">책을 끝까지 읽기 어려워해요.</option><option value="1">낯선 낱말에서 자꾸 멈춰요.</option><option value="2">모둠에서 한 친구만 말해요.</option><option value="3">독후 활동을 준비할 시간이 없어요.</option><option value="4">아이들이 직접 책을 만들고 싶어요.</option></select></div><div aria-live="polite"><div class="lab-detail" id="lesson-0" >
+    <div class="lab-grid"><button type="button" class="lab-scene" data-image="pilot/img/p2-together.webp" aria-label="석산초 6학년 수업 크게 보기"><img class="photo" loading="lazy" src="pilot/img/p2-together.webp" alt="석산초 6학년 수업"><span>석산초 6학년 수업<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span></button>
+    <div><h3>한 장면을 읽고 멈춰 보세요</h3><p>곰이 친구의 귀에 코를 댄 장면에서 잠깐 멈춥니다. “곰이 뭐라고 했을까?” 아이들 대답을 듣고 다음 쪽을 열어 보세요.</p><div class="lab-next"><a href="experience/story.html">곰과 두 친구 읽기</a><a href="#book" data-open="book">소개 책자</a></div></div></div>
+    <div class="lab-proof"><strong>“아침 시간에 함께 읽을 책 한 권을 골라 화면에 띄워 놓고 같이 읽었습니다.”</strong><a href="#pilot" data-open="pilot">석산초 6학년 교사 후기</a></div></div><div class="lab-detail" id="lesson-1" hidden>
+    <div class="lab-grid"><button type="button" class="lab-scene" data-image="pilot/img/p4-grade1.webp" aria-label="내동초 1학년 수업 크게 보기"><img class="photo" loading="lazy" src="pilot/img/p4-grade1.webp" alt="내동초 1학년 수업"><span>내동초 1학년 수업<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span></button>
+    <div><h3>문장 속에서 낱말 뜻을 찾아요</h3><p>“나무가 우거져 앞이 잘 보이지 않았지요.”에서 ‘우거져’를 눌러 봅니다. 뜻을 읽은 뒤 그림에서 길이 잘 보이지 않는 곳을 짚어 보세요.</p><div class="lab-next"><a href="experience/story.html">낱말 눌러 보기</a><a href="#teacher-steps" data-shelf-jump>교사 화면</a></div></div></div>
+    <div class="lab-proof"><strong>“읽기 속도 차이에서 오는 수업 격차를 조금 줄일 수 있었습니다.”</strong><a href="#pilot" data-open="pilot">내동초 1학년 교사 후기</a></div></div><div class="lab-detail" id="lesson-2" hidden>
+    <div class="lab-grid"><button type="button" class="lab-scene" data-image="feat/concern-books.webp" aria-label="부기가 추천한 책 3권 크게 보기"><img class="app" loading="lazy" src="feat/concern-books.webp" alt="부기가 추천한 책 3권"><span>부기가 추천한 책 3권<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span></button>
+    <div><h3>말을 못 했던 신하의 짝이 되어 봐요</h3><p>『벌거벗은 임금님』에서 신하는 왜 옷이 보이지 않는다고 말하지 못했을까요? 한 아이는 신하가 되고 짝은 신하가 안심할 수 있게 대답합니다.</p><div class="lab-next"><a href="class.html">책별 질문과 활동지 보기</a><a href="#lab-lesson" data-shelf-jump>수업 설계 화면</a></div></div></div>
+    <div class="lab-proof"><strong>『사자와 멧돼지』, 『벌거벗은 임금님』, 『고양이 목에 방울 달기』 중 한 권을 골라 보세요.</strong></div></div><div class="lab-detail" id="lesson-3" hidden>
+    <div class="lab-grid"><button type="button" class="lab-scene" data-image="feat/lesson-plan.webp" aria-label="수업 과정안과 성취기준 크게 보기"><img class="app" loading="lazy" src="feat/lesson-plan.webp" alt="수업 과정안과 성취기준"><span>수업 과정안과 성취기준<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span></button>
+    <div><h3>첫 질문과 활동지를 함께 골라요</h3><p>수업할 책을 정하면 아이들과 나눌 질문과 활동지를 확인할 수 있어요. 수업 예시에서 책을 골라 활동지 한 장을 인쇄해 보세요.</p><div class="lab-next"><a href="class.html">활동지 골라 보기</a><a href="#lab-plan" data-shelf-jump>수업 자료 화면</a></div></div></div>
+    <div class="lab-proof"><strong>책을 고르면 첫 질문과 짝 활동이 바뀝니다. ‘활동지 한 장 인쇄하기’를 눌러 수업에 쓸 활동지를 뽑아 보세요.</strong></div></div><div class="lab-detail" id="lesson-4" hidden>
+    <div class="lab-grid"><button type="button" class="lab-scene" data-image="feat/story-pic.webp" aria-label="이야기 공방의 그림책 크게 보기"><img class="app" loading="lazy" src="feat/story-pic.webp" alt="이야기 공방의 그림책"><span>이야기 공방의 그림책<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span></button>
+    <div><h3>내가 바꾼 결말로 책을 만들어요</h3><p>두 친구가 다시 만난 날을 상상해 보세요. 아이가 쓴 뒷이야기를 그림과 함께 엮고, 표지에 작가 이름을 넣어 PDF로 저장할 수 있어요.</p><div class="lab-next"><a href="experience/story.html">뒷이야기 쓰기 체험</a><a href="#story" data-shelf-jump>이야기 공방</a></div></div></div>
+    <div class="lab-proof"><strong>이야기 공방에서는 표지와 본문에 직접 그린 그림도 넣을 수 있어요.</strong></div></div></div></div>
+ <p class="lab-trial-note"><a href="apply/#trial">한 학급 6개월 무료 체험</a>에서는 독후 활동 3종을 내줄 수 있어요. AI 캐릭터 대화와 독후 활동 11종은 <a data-open="bm" href="#bm">학교 계약</a>에 포함됩니다.</p></section><div class="phead"><h2>누리집</h2><span class="n">4곳</span></div><div class="shelf-welcome"><div class="box site-hero"><a href="https://bookie.io.kr" target="_blank" rel="noopener" aria-label="부기 누리집 열기"><div class="shot"><video id="student-tour" muted loop playsinline preload="none" poster="sites/bookie.webp?v=20261205" aria-label="학생 화면 미리보기" width="640" height="360" src="../videos/preview/student.mp4"></video></div></a><div><span class="shelf-kicker">학생과 선생님</span><h3>부기 누리집</h3><p class="line">책을 고르고 수업을 시작하세요.</p><a class="btn" href="https://bookie.io.kr" target="_blank" rel="noopener">부기 누리집 열기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg></a></div></div><a class="box browse-book" data-open="book" href="#book"><div class="desk" aria-hidden="true"><div class="sample-book">
 <img src="book/t14.webp" alt=""><img src="book/t17.webp" alt=""><span class="sample-turn"><img src="book/t15.webp" alt=""><img src="book/t16.webp" alt=""></span>
 </div></div><div><span class="shelf-kicker">미리 보기 · 42쪽</span><h3>소개 책자</h3><p class="line">독서 수업 장면을 책으로 만나세요.</p><span class="btn">책 펼치기</span></div></a></div><nav class="bk-paths" aria-label="체험 신청과 참여 문의">
 <a href="https://edzip.kr/product-detail/6adee27c0f7be2cb69017ba2" target="_blank" rel="noopener"><img alt="" src="apply/edzip.png" width="100" height="100"><span><strong>에듀집에서 학급 체험 신청</strong><small>에듀집에 로그인한 뒤 부기 소개 페이지에서 ‘체험 신청’을 누르세요. 체험 기간은 학급별로 협의합니다.</small></span></a>
 <a href="apply/" target="_blank" rel="noopener"><img alt="" src="apply/teacher.png" width="100" height="100"><span><strong>선도교사단 참여 문의</strong><small>모집 일정과 참여 방법을 부기 운영팀에 문의하세요.</small></span></a>
-</nav><div class="site-grid"><div class="box site-card"><a href="intro/?v=261214b" target="_blank" rel="noopener" aria-label="부기 한눈에 보기 열기"><div class="shot"><img src="sites/intro.webp?v=20261205" alt="부기 한눈에 보기 첫 화면" width="1200" height="750" loading="lazy"></div></a><div class="row"><h3>부기 한눈에 보기</h3><span class="date">2026. 12. 5.</span></div><div class="url">웹 체험 안내</div><p class="line">독서 수업 사례와 온라인·인쇄용 활동지 활용법</p><a class="btn" href="intro/?v=261214b" target="_blank" rel="noopener">열기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg></a></div><div class="box site-card"><a href="https://legoschool.github.io/msecm/bookie/" target="_blank" rel="noopener" aria-label="MSECM의 부기 소개 열기"><div class="shot"><img src="sites/msecm.webp?v=20261205" alt="MSECM의 부기 소개 첫 화면" width="1200" height="750" loading="lazy"></div></a><div class="row"><h3>MSECM의 부기 소개</h3><span class="date">2026. 10. 11.</span></div><div class="url">legoschool.github.io/msecm/bookie</div><p class="line">MSECM이 소개하는 부기 독서 수업</p><a class="btn" href="https://legoschool.github.io/msecm/bookie/" target="_blank" rel="noopener">열기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg></a></div><div class="box site-card"><a href="https://edzip.kr/product-detail/6adee27c0f7be2cb69017ba2" target="_blank" rel="noopener" aria-label="에듀집 부기 소개 열기"><div class="shot"><img src="sites/edzip.webp?v=20261205" alt="에듀집 부기 소개 첫 화면" width="1200" height="750" loading="lazy"></div></a><div class="row"><h3>에듀집 부기 소개</h3><span class="date">2026. 11. 2.</span></div><div class="url">edzip.kr</div><p class="line">교육부 에듀테크 플랫폼 에듀집에서 주요 기능과 교사 후기를 보고 체험을 신청할 수 있습니다.</p><a class="btn" href="https://edzip.kr/product-detail/6adee27c0f7be2cb69017ba2" target="_blank" rel="noopener">열기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg></a></div></div><div class="feat-head" id="teacher-steps"><h3>선생님의 수업 준비와 학급 관리</h3><span class="date">2026. 12. 5. 앱 화면</span><button type="button" class="dl zipbtn" data-zip="[data-zoom=feat]" data-zipname="부기 선생님의 수업 준비와 학급 관리"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>원본 모아 받기 <em>ZIP 12장</em></button></div><div class="feat-grid"><div class="box feat-card"><h3><i>1</i><span>반 전체 퀴즈</span></h3><p>책을 읽고 다 함께 퀴즈를 풉니다. 정답을 확인하면 흐릿했던 그림이 선명해지고, 책에서 <mark>답을 찾을 수 있는 문장</mark>이 나타납니다.</p><div class="feat-shots"><button type="button" data-zoom="feat" data-src="feat/quiz-q.webp" data-cap="반 전체 퀴즈 · 반 전체가 함께 푸는 퀴즈" aria-label="반 전체가 함께 푸는 퀴즈 크게 보기"><img src="feat/t-quiz-q.webp" alt="교실 화면에 띄운 반 전체 퀴즈" loading="lazy" width="776" height="334"><span>반 전체가 함께 푸는 퀴즈</span></button><button type="button" data-zoom="feat" data-src="feat/quiz-a.webp" data-cap="반 전체 퀴즈 · 정답과 함께 나타난 장면" aria-label="정답과 함께 나타난 장면 크게 보기"><img src="feat/t-quiz-a.webp" alt="정답과 함께 밝아지는 장면" loading="lazy" width="776" height="334"><span>정답과 함께 나타난 장면</span></button></div></div><div class="box feat-card"><h3><i>2</i><span>활동 내주기와 칭찬 도장</span></h3><p><mark>독후 활동 11가지</mark> 중 하나를 고르고 학생 화면을 미리 봅니다. 여러 반에 한꺼번에 내줄 수도 있습니다. 학생이 쓴 글에는 칭찬 도장과 답글을 남깁니다.</p><div class="feat-shots"><button type="button" data-zoom="feat" data-src="feat/assign.webp" data-cap="활동 내주기와 칭찬 도장 · 활동을 고르고 미리 보기" aria-label="활동을 고르고 미리 보기 크게 보기"><img src="feat/t-assign.webp" alt="유형 고르기와 학생 화면 미리보기" loading="lazy" width="776" height="334"><span>활동을 고르고 미리 보기</span></button><button type="button" data-zoom="feat" data-src="feat/stamp.webp" data-cap="활동 내주기와 칭찬 도장 · 칭찬 도장과 답글 남기기" aria-label="칭찬 도장과 답글 남기기 크게 보기"><img src="feat/t-stamp.webp" alt="도장 선택과 답글 쓰기" loading="lazy" width="776" height="334"><span>칭찬 도장과 답글 남기기</span></button></div></div><div class="box feat-card"><h3><i>3</i><span>우리 반 어휘력 변화</span></h3><p>진단 결과에서 학급 평균과 학생별 어휘력이 어떻게 달라졌는지 비교합니다. <mark>아이들이 어려워한 낱말</mark>은 책을 읽기 전에 함께 짚어 봅니다.</p><div class="feat-shots"><button type="button" data-zoom="feat" data-src="feat/vocab-growth.webp" data-cap="우리 반 어휘력 변화 · 진단 시기별 학급 평균" aria-label="진단 시기별 학급 평균 크게 보기"><img src="feat/t-vocab-growth.webp" alt="진단 시기별 학급 평균" loading="lazy" width="776" height="334"><span>진단 시기별 학급 평균</span></button><button type="button" data-zoom="feat" data-src="feat/vocab-words.webp" data-cap="우리 반 어휘력 변화 · 아이들이 어려워한 낱말" aria-label="아이들이 어려워한 낱말 크게 보기"><img src="feat/t-vocab-words.webp" alt="읽기 전에 학생들이 어려워한 낱말" loading="lazy" width="776" height="334"><span>아이들이 어려워한 낱말</span></button></div></div><div class="box feat-card"><h3><i>4</i><span>차시별 수업 자료</span></h3><p>함께 읽을 책을 고르면 차시마다 쓸 <mark>발표 자료와 활동지</mark>가 나옵니다. 활동지는 PDF와 한글 파일로 받습니다. 교수·학습 과정안에는 성취기준도 실려 있습니다.</p><div class="feat-shots"><button type="button" data-zoom="feat" data-src="feat/lesson-ppt.webp" data-cap="차시별 수업 자료 · 차시별 발표 자료" aria-label="차시별 발표 자료 크게 보기"><img src="feat/t-lesson-ppt.webp" alt="차시별 수업 PPT" loading="lazy" width="776" height="334"><span>차시별 발표 자료</span></button><button type="button" data-zoom="feat" data-src="feat/lesson-plan.webp" data-cap="차시별 수업 자료 · 교수·학습 과정안과 성취기준" aria-label="교수·학습 과정안과 성취기준 크게 보기"><img src="feat/t-lesson-plan.webp" alt="교수·학습 과정안과 성취기준" loading="lazy" width="776" height="334"><span>교수·학습 과정안과 성취기준</span></button></div></div><div class="box feat-card"><h3><i>5</i><span>고민으로 수업 짜기</span></h3><p>우리 반에서 겪은 일을 학생 이름 없이 적습니다. AI가 <mark>함께 읽을 책 3권</mark>과 수업에서 나눌 질문을 제안합니다. 차시별 과정안에는 성취기준도 나옵니다.</p><div class="feat-shots"><button type="button" data-zoom="feat" data-src="feat/concern-input.webp" data-cap="고민으로 수업 짜기 · 우리 반 고민 적기" aria-label="우리 반 고민 적기 크게 보기"><img src="feat/t-concern-input.webp" alt="우리 반 모습 적기" loading="lazy" width="776" height="334"><span>우리 반 고민 적기</span></button><button type="button" data-zoom="feat" data-src="feat/concern-books.webp" data-cap="고민으로 수업 짜기 · AI가 추천한 책 3권" aria-label="AI가 추천한 책 3권 크게 보기"><img src="feat/t-concern-books.webp" alt="함께 읽을 책 3권 제안" loading="lazy" width="776" height="334"><span>AI가 추천한 책 3권</span></button></div></div><div class="box feat-card"><h3><i>6</i><span>쉬운 진단과 번역문 함께 보기</span></h3><p>한국어가 낯선 학생에게는 ‘쉬운 진단’과 ‘쉬운 점검’을 켜 줍니다. 1~4학년 책은 <mark>한국어 본문 옆에 번역문</mark>을 띄울 수 있습니다. 영어, 베트남어, 러시아어 중에서 고릅니다.</p><div class="feat-shots"><button type="button" data-zoom="feat" data-src="feat/easy-mode.webp" data-cap="쉬운 진단과 번역문 함께 보기 · 학생별 진단과 점검 설정" aria-label="학생별 진단과 점검 설정 크게 보기"><img src="feat/t-easy-mode.webp" alt="학생별 쉬운 진단·쉬운 점검" loading="lazy" width="776" height="334"><span>학생별 진단과 점검 설정</span></button><button type="button" data-zoom="feat" data-src="feat/side-by-side.webp" data-cap="쉬운 진단과 번역문 함께 보기 · 한국어와 베트남어로 읽기" aria-label="한국어와 베트남어로 읽기 크게 보기"><img src="feat/t-side-by-side.webp" alt="한국어와 베트남어 함께 보기(학생 화면)" loading="lazy" width="776" height="334"><span>한국어와 베트남어로 읽기</span></button></div></div></div><p class="feat-note">화면에 나온 숫자는 시험용 계정의 예시입니다.</p><div class="feat-head" id="story"><h3>이야기 공방, 학생이 만드는 책</h3><span class="date">2026. 12. 10. 앱 화면</span><button type="button" class="dl zipbtn" data-zip="[data-zoom=story]" data-zipname="부기 이야기 공방, 학생이 만드는 책"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>원본 모아 받기 <em>ZIP 12장</em></button></div><div class="feat-grid"><div class="box feat-card"><h3><i>1</i><span>새 작품 쓰기</span></h3><p>이야기 공방에서 <mark>새 작품 쓰기</mark>를 누릅니다. 1학년은 그림책과 글책 중 하나를 고릅니다. 책 제목과 원작, 작가 소개를 적고 이야기를 시작합니다.</p><div class="feat-shots" style="--ar:776 / 499"><button type="button" data-zoom="story" data-src="feat/story-type.webp" data-cap="새 작품 쓰기 · 그림책과 글책 고르기" aria-label="그림책과 글책 고르기 크게 보기"><img src="feat/t-story-type.webp" alt="1학년 책 종류 선택" loading="lazy" width="776" height="499"><span>그림책과 글책 고르기</span></button><button type="button" data-zoom="story" data-src="feat/story-info.webp" data-cap="새 작품 쓰기 · 작품 정보와 공개 범위" aria-label="작품 정보와 공개 범위 크게 보기"><img src="feat/t-story-info.webp" alt="작품 정보와 공개 범위" loading="lazy" width="776" height="499"><span>작품 정보와 공개 범위</span></button></div></div><div class="box feat-card"><h3><i>2</i><span>펼친 책에서 글쓰기</span></h3><p>문단을 눌러 글을 고칩니다. 긴 글은 다음 쪽으로 이어집니다. 그림책은 <mark>글 상자 하나에 150자</mark>까지 쓸 수 있고, 상자를 원하는 곳으로 옮길 수 있습니다.</p><div class="feat-shots" style="--ar:776 / 499"><button type="button" data-zoom="story" data-src="feat/story-para.webp" data-cap="펼친 책에서 글쓰기 · 문단을 눌러 글 고치기" aria-label="문단을 눌러 글 고치기 크게 보기"><img src="feat/t-story-para.webp" alt="문단을 눌러 글 고치기" loading="lazy" width="776" height="499"><span>문단을 눌러 글 고치기</span></button><button type="button" data-zoom="story" data-src="feat/story-box.webp" data-cap="펼친 책에서 글쓰기 · 그림책에 글 상자 넣기" aria-label="그림책에 글 상자 넣기 크게 보기"><img src="feat/t-story-box.webp" alt="그림책 글 상자(150자)" loading="lazy" width="776" height="499"><span>그림책에 글 상자 넣기</span></button></div></div><div class="box feat-card"><h3><i>3</i><span>본문과 표지에 그림 넣기</span></h3><p>‘그림 넣기’를 누르면 그림이 들어갈 자리에 점선이 생깁니다. <mark>크레용, 색연필, 수채화</mark> 중 하나를 골라 그립니다. 표지는 가로와 세로가 3대 4인 그림판에서 그립니다.</p><div class="feat-shots" style="--ar:776 / 499"><button type="button" data-zoom="story" data-src="feat/story-paint.webp" data-cap="본문과 표지에 그림 넣기 · 그림판에서 색칠하기" aria-label="그림판에서 색칠하기 크게 보기"><img src="feat/t-story-paint.webp" alt="그림판" loading="lazy" width="776" height="499"><span>그림판에서 색칠하기</span></button><button type="button" data-zoom="story" data-src="feat/story-pic.webp" data-cap="본문과 표지에 그림 넣기 · 각 장의 첫머리에 그림 넣기" aria-label="각 장의 첫머리에 그림 넣기 크게 보기"><img src="feat/t-story-pic.webp" alt="각 장의 첫머리에 그림 넣기" loading="lazy" width="776" height="499"><span>각 장의 첫머리에 그림 넣기</span></button></div></div><div class="box feat-card"><h3><i>4</i><span>어려운 낱말에 뜻 달기</span></h3><p>글쓴이가 낱말을 눌러 뜻을 달면 밑줄이 생깁니다. 뜻풀이는 오른쪽 ‘낱말 뜻’에 모입니다. 책을 읽는 친구는 <mark>밑줄 친 낱말</mark>을 눌러 뜻을 확인합니다.</p><div class="feat-shots" style="--ar:776 / 499"><button type="button" data-zoom="story" data-src="feat/story-word.webp" data-cap="어려운 낱말에 뜻 달기 · 글쓴이가 낱말 뜻 달기" aria-label="글쓴이가 낱말 뜻 달기 크게 보기"><img src="feat/t-story-word.webp" alt="낱말 뜻 달기 창" loading="lazy" width="776" height="499"><span>글쓴이가 낱말 뜻 달기</span></button><button type="button" data-zoom="story" data-src="feat/story-read.webp" data-cap="어려운 낱말에 뜻 달기 · 친구가 읽는 화면의 뜻풀이" aria-label="친구가 읽는 화면의 뜻풀이 크게 보기"><img src="feat/t-story-read.webp" alt="읽기 화면의 낱말 풀이" loading="lazy" width="776" height="499"><span>친구가 읽는 화면의 뜻풀이</span></button></div></div><div class="box feat-card"><h3><i>5</i><span>작품 공개와 우리 반 대회</span></h3><p>내 책을 우리 반에 보여 줄지, 학교 친구들과도 나눌지 정합니다. ‘둘러보기’에서 친구의 책을 읽습니다. 우리 반 대회에서는 <mark>하트로 투표</mark>해 1등부터 3등까지 뽑습니다.</p><div class="feat-shots" style="--ar:776 / 499"><button type="button" data-zoom="story" data-src="feat/story-page.webp" data-cap="작품 공개와 우리 반 대회 · 책 표지와 작가 소개" aria-label="책 표지와 작가 소개 크게 보기"><img src="feat/t-story-page.webp" alt="작품 페이지(표지, 작가 소개)" loading="lazy" width="776" height="499"><span>책 표지와 작가 소개</span></button><button type="button" data-zoom="story" data-src="feat/story-browse.webp" data-cap="작품 공개와 우리 반 대회 · 우리 반 친구들의 책" aria-label="우리 반 친구들의 책 크게 보기"><img src="feat/t-story-browse.webp" alt="둘러보기의 우리 반 작품" loading="lazy" width="776" height="499"><span>우리 반 친구들의 책</span></button></div></div><div class="box feat-card"><h3><i>6</i><span>작품과 대회 관리</span></h3><p>선생님은 <mark>작품 공개 신청</mark>을 살펴보고 문제가 있는 작품만 내립니다. 댓글은 선생님이 승인한 뒤에 보입니다. 우리 반 대회 기간과 하트 수는 선생님이 정하고, 학년별 대회는 학교 관리자가 엽니다.</p><div class="feat-shots" style="--ar:776 / 499"><button type="button" data-zoom="story" data-src="feat/story-check.webp" data-cap="작품과 대회 관리 · 우리 반 학생 작품 확인" aria-label="우리 반 학생 작품 확인 크게 보기"><img src="feat/t-story-check.webp" alt="우리 반 학생 작품 확인" loading="lazy" width="776" height="499"><span>우리 반 학생 작품 확인</span></button><button type="button" data-zoom="story" data-src="feat/story-contest.webp" data-cap="작품과 대회 관리 · 우리 반 대회 열기" aria-label="우리 반 대회 열기 크게 보기"><img src="feat/t-story-contest.webp" alt="우리 반 대회 열기" loading="lazy" width="776" height="499"><span>우리 반 대회 열기</span></button></div></div></div><p class="feat-note">시험용 계정으로 찍은 화면입니다. 작품과 이름은 예시입니다. 영상 탭에서 「이야기 공방 사용법」을 볼 수 있습니다.</p></section>
-<section class="panel" id="p-video" role="tabpanel" hidden><div class="phead"><h2>영상</h2><span class="n">41편 · Full HD</span><button type="button" data-loop-start id="videoLoop" aria-controls="loopPlayer" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h13m-4-4 4 4-4 4m4 3v2a3 3 0 0 1-3 3H4m4 4-4-4 4-4"/></svg><span>연속 재생하기</span></button><span class="seven"><a href="../videos/classroom/Bookie_Seven.mp4?v=261213page" target="_blank" rel="noopener" class="seven-watch" aria-label="대표 영상 7편 이어 보기, 새 탭">
+</nav><div class="site-grid"><div class="box site-card"><a href="intro/?v=261214b" target="_blank" rel="noopener" aria-label="부기 한눈에 보기 열기"><div class="shot"><img src="sites/intro.webp?v=20261205" alt="부기 한눈에 보기 첫 화면" width="1200" height="750" loading="lazy"></div></a><div class="row"><h3>부기 한눈에 보기</h3><span class="date">2026. 12. 5.</span></div><div class="url">웹 체험 안내</div><p class="line">독서 수업 사례와 온라인·인쇄용 활동지 활용법</p><a class="btn" href="intro/?v=261214b" target="_blank" rel="noopener">열기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg></a></div><div class="box site-card"><a href="https://legoschool.github.io/msecm/bookie/" target="_blank" rel="noopener" aria-label="MSECM의 부기 소개 열기"><div class="shot"><img src="sites/msecm.webp?v=20261205" alt="MSECM의 부기 소개 첫 화면" width="1200" height="750" loading="lazy"></div></a><div class="row"><h3>MSECM의 부기 소개</h3><span class="date">2026. 10. 11.</span></div><div class="url">legoschool.github.io/msecm/bookie</div><p class="line">MSECM이 소개하는 부기 독서 수업</p><a class="btn" href="https://legoschool.github.io/msecm/bookie/" target="_blank" rel="noopener">열기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg></a></div><div class="box site-card"><a href="https://edzip.kr/product-detail/6adee27c0f7be2cb69017ba2" target="_blank" rel="noopener" aria-label="에듀집 부기 소개 열기"><div class="shot"><img src="sites/edzip.webp?v=20261205" alt="에듀집 부기 소개 첫 화면" width="1200" height="750" loading="lazy"></div></a><div class="row"><h3>에듀집 부기 소개</h3><span class="date">2026. 11. 2.</span></div><div class="url">edzip.kr</div><p class="line">교육부 에듀테크 플랫폼 에듀집에서 주요 기능과 교사 후기를 보고 체험을 신청할 수 있습니다.</p><a class="btn" href="https://edzip.kr/product-detail/6adee27c0f7be2cb69017ba2" target="_blank" rel="noopener">열기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg></a></div></div><div class="feat-head" id="teacher-steps"><h3>선생님의 수업 준비와 학급 관리</h3><span class="date">2026. 12. 5. 앱 화면</span><button type="button" class="dl zipbtn" data-zip="[data-zoom=feat]" data-zipname="부기 선생님의 수업 준비와 학급 관리"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>원본 모아 받기 <em>ZIP 12장</em></button></div><div class="feat-grid"><div class="box feat-card"><h3><i>1</i><span>반 전체 퀴즈</span></h3><p>책을 읽고 다 함께 퀴즈를 풉니다. 정답을 확인하면 흐릿했던 그림이 선명해지고, 책에서 <mark>답을 찾을 수 있는 문장</mark>이 나타납니다.</p><div class="feat-shots"><button type="button" data-zoom="feat" data-src="feat/quiz-q.webp" data-cap="반 전체 퀴즈 · 반 전체가 함께 푸는 퀴즈" aria-label="반 전체가 함께 푸는 퀴즈 크게 보기"><img src="feat/t-quiz-q.webp" alt="교실 화면에 띄운 반 전체 퀴즈" loading="lazy" width="776" height="334"><span>반 전체가 함께 푸는 퀴즈</span></button><button type="button" data-zoom="feat" data-src="feat/quiz-a.webp" data-cap="반 전체 퀴즈 · 정답과 함께 나타난 장면" aria-label="정답과 함께 나타난 장면 크게 보기"><img src="feat/t-quiz-a.webp" alt="정답과 함께 밝아지는 장면" loading="lazy" width="776" height="334"><span>정답과 함께 나타난 장면</span></button></div></div><div class="box feat-card"><h3><i>2</i><span>활동 내주기와 칭찬 도장</span></h3><p><mark>독후 활동 11가지</mark> 중 하나를 고르고 학생 화면을 미리 봅니다. 여러 반에 한꺼번에 내줄 수도 있습니다. 학생이 쓴 글에는 칭찬 도장과 답글을 남깁니다.</p><div class="feat-shots"><button type="button" data-zoom="feat" data-src="feat/assign.webp" data-cap="활동 내주기와 칭찬 도장 · 활동을 고르고 미리 보기" aria-label="활동을 고르고 미리 보기 크게 보기"><img src="feat/t-assign.webp" alt="유형 고르기와 학생 화면 미리보기" loading="lazy" width="776" height="334"><span>활동을 고르고 미리 보기</span></button><button type="button" data-zoom="feat" data-src="feat/stamp.webp" data-cap="활동 내주기와 칭찬 도장 · 칭찬 도장과 답글 남기기" aria-label="칭찬 도장과 답글 남기기 크게 보기"><img src="feat/t-stamp.webp" alt="도장 선택과 답글 쓰기" loading="lazy" width="776" height="334"><span>칭찬 도장과 답글 남기기</span></button></div></div><div class="box feat-card"><h3><i>3</i><span>우리 반 어휘력 변화</span></h3><p>진단 결과에서 학급 평균과 학생별 어휘력이 어떻게 달라졌는지 비교합니다. <mark>아이들이 어려워한 낱말</mark>은 책을 읽기 전에 함께 짚어 봅니다.</p><div class="feat-shots"><button type="button" data-zoom="feat" data-src="feat/vocab-growth.webp" data-cap="우리 반 어휘력 변화 · 진단 시기별 학급 평균" aria-label="진단 시기별 학급 평균 크게 보기"><img src="feat/t-vocab-growth.webp" alt="진단 시기별 학급 평균" loading="lazy" width="776" height="334"><span>진단 시기별 학급 평균</span></button><button type="button" data-zoom="feat" data-src="feat/vocab-words.webp" data-cap="우리 반 어휘력 변화 · 아이들이 어려워한 낱말" aria-label="아이들이 어려워한 낱말 크게 보기"><img src="feat/t-vocab-words.webp" alt="읽기 전에 학생들이 어려워한 낱말" loading="lazy" width="776" height="334"><span>아이들이 어려워한 낱말</span></button></div></div><div class="box feat-card" id="lab-plan" style="scroll-margin-top:88px"><h3><i>4</i><span>차시별 수업 자료</span></h3><p>함께 읽을 책을 고르면 차시마다 쓸 <mark>발표 자료와 활동지</mark>가 나옵니다. 활동지는 PDF와 한글 파일로 받습니다. 교수·학습 과정안에는 성취기준도 실려 있습니다.</p><div class="feat-shots"><button type="button" data-zoom="feat" data-src="feat/lesson-ppt.webp" data-cap="차시별 수업 자료 · 차시별 발표 자료" aria-label="차시별 발표 자료 크게 보기"><img src="feat/t-lesson-ppt.webp" alt="차시별 수업 PPT" loading="lazy" width="776" height="334"><span>차시별 발표 자료</span></button><button type="button" data-zoom="feat" data-src="feat/lesson-plan.webp" data-cap="차시별 수업 자료 · 교수·학습 과정안과 성취기준" aria-label="교수·학습 과정안과 성취기준 크게 보기"><img src="feat/t-lesson-plan.webp" alt="교수·학습 과정안과 성취기준" loading="lazy" width="776" height="334"><span>교수·학습 과정안과 성취기준</span></button></div></div><div class="box feat-card" id="lab-lesson" style="scroll-margin-top:88px"><h3><i>5</i><span>고민으로 수업 짜기</span></h3><p>우리 반에서 겪은 일을 학생 이름 없이 적습니다. AI가 <mark>함께 읽을 책 3권</mark>과 수업에서 나눌 질문을 제안합니다. 차시별 과정안에는 성취기준도 나옵니다.</p><div class="feat-shots"><button type="button" data-zoom="feat" data-src="feat/concern-input.webp" data-cap="고민으로 수업 짜기 · 우리 반 고민 적기" aria-label="우리 반 고민 적기 크게 보기"><img src="feat/t-concern-input.webp" alt="우리 반 모습 적기" loading="lazy" width="776" height="334"><span>우리 반 고민 적기</span></button><button type="button" data-zoom="feat" data-src="feat/concern-books.webp" data-cap="고민으로 수업 짜기 · AI가 추천한 책 3권" aria-label="AI가 추천한 책 3권 크게 보기"><img src="feat/t-concern-books.webp" alt="함께 읽을 책 3권 제안" loading="lazy" width="776" height="334"><span>AI가 추천한 책 3권</span></button></div></div><div class="box feat-card"><h3><i>6</i><span>쉬운 진단과 번역문 함께 보기</span></h3><p>한국어가 낯선 학생에게는 ‘쉬운 진단’과 ‘쉬운 점검’을 켜 줍니다. 1~4학년 책은 <mark>한국어 본문 옆에 번역문</mark>을 띄울 수 있습니다. 영어, 베트남어, 러시아어 중에서 고릅니다.</p><div class="feat-shots"><button type="button" data-zoom="feat" data-src="feat/easy-mode.webp" data-cap="쉬운 진단과 번역문 함께 보기 · 학생별 진단과 점검 설정" aria-label="학생별 진단과 점검 설정 크게 보기"><img src="feat/t-easy-mode.webp" alt="학생별 쉬운 진단·쉬운 점검" loading="lazy" width="776" height="334"><span>학생별 진단과 점검 설정</span></button><button type="button" data-zoom="feat" data-src="feat/side-by-side.webp" data-cap="쉬운 진단과 번역문 함께 보기 · 한국어와 베트남어로 읽기" aria-label="한국어와 베트남어로 읽기 크게 보기"><img src="feat/t-side-by-side.webp" alt="한국어와 베트남어 함께 보기(학생 화면)" loading="lazy" width="776" height="334"><span>한국어와 베트남어로 읽기</span></button></div></div></div><p class="feat-note">화면에 나온 숫자는 시험용 계정의 예시입니다.</p><div class="feat-head" id="story"><h3>이야기 공방, 학생이 만드는 책</h3><span class="date">2026. 12. 10. 앱 화면</span><button type="button" class="dl zipbtn" data-zip="[data-zoom=story]" data-zipname="부기 이야기 공방, 학생이 만드는 책"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>원본 모아 받기 <em>ZIP 12장</em></button></div><div class="feat-grid"><div class="box feat-card"><h3><i>1</i><span>새 작품 쓰기</span></h3><p>이야기 공방에서 <mark>새 작품 쓰기</mark>를 누릅니다. 1학년은 그림책과 글책 중 하나를 고릅니다. 책 제목과 원작, 작가 소개를 적고 이야기를 시작합니다.</p><div class="feat-shots" style="--ar:776 / 499"><button type="button" data-zoom="story" data-src="feat/story-type.webp" data-cap="새 작품 쓰기 · 그림책과 글책 고르기" aria-label="그림책과 글책 고르기 크게 보기"><img src="feat/t-story-type.webp" alt="1학년 책 종류 선택" loading="lazy" width="776" height="499"><span>그림책과 글책 고르기</span></button><button type="button" data-zoom="story" data-src="feat/story-info.webp" data-cap="새 작품 쓰기 · 작품 정보와 공개 범위" aria-label="작품 정보와 공개 범위 크게 보기"><img src="feat/t-story-info.webp" alt="작품 정보와 공개 범위" loading="lazy" width="776" height="499"><span>작품 정보와 공개 범위</span></button></div></div><div class="box feat-card"><h3><i>2</i><span>펼친 책에서 글쓰기</span></h3><p>문단을 눌러 글을 고칩니다. 긴 글은 다음 쪽으로 이어집니다. 그림책은 <mark>글 상자 하나에 150자</mark>까지 쓸 수 있고, 상자를 원하는 곳으로 옮길 수 있습니다.</p><div class="feat-shots" style="--ar:776 / 499"><button type="button" data-zoom="story" data-src="feat/story-para.webp" data-cap="펼친 책에서 글쓰기 · 문단을 눌러 글 고치기" aria-label="문단을 눌러 글 고치기 크게 보기"><img src="feat/t-story-para.webp" alt="문단을 눌러 글 고치기" loading="lazy" width="776" height="499"><span>문단을 눌러 글 고치기</span></button><button type="button" data-zoom="story" data-src="feat/story-box.webp" data-cap="펼친 책에서 글쓰기 · 그림책에 글 상자 넣기" aria-label="그림책에 글 상자 넣기 크게 보기"><img src="feat/t-story-box.webp" alt="그림책 글 상자(150자)" loading="lazy" width="776" height="499"><span>그림책에 글 상자 넣기</span></button></div></div><div class="box feat-card"><h3><i>3</i><span>본문과 표지에 그림 넣기</span></h3><p>‘그림 넣기’를 누르면 그림이 들어갈 자리에 점선이 생깁니다. <mark>크레용, 색연필, 수채화</mark> 중 하나를 골라 그립니다. 표지는 가로와 세로가 3대 4인 그림판에서 그립니다.</p><div class="feat-shots" style="--ar:776 / 499"><button type="button" data-zoom="story" data-src="feat/story-paint.webp" data-cap="본문과 표지에 그림 넣기 · 그림판에서 색칠하기" aria-label="그림판에서 색칠하기 크게 보기"><img src="feat/t-story-paint.webp" alt="그림판" loading="lazy" width="776" height="499"><span>그림판에서 색칠하기</span></button><button type="button" data-zoom="story" data-src="feat/story-pic.webp" data-cap="본문과 표지에 그림 넣기 · 각 장의 첫머리에 그림 넣기" aria-label="각 장의 첫머리에 그림 넣기 크게 보기"><img src="feat/t-story-pic.webp" alt="각 장의 첫머리에 그림 넣기" loading="lazy" width="776" height="499"><span>각 장의 첫머리에 그림 넣기</span></button></div></div><div class="box feat-card"><h3><i>4</i><span>어려운 낱말에 뜻 달기</span></h3><p>글쓴이가 낱말을 눌러 뜻을 달면 밑줄이 생깁니다. 뜻풀이는 오른쪽 ‘낱말 뜻’에 모입니다. 책을 읽는 친구는 <mark>밑줄 친 낱말</mark>을 눌러 뜻을 확인합니다.</p><div class="feat-shots" style="--ar:776 / 499"><button type="button" data-zoom="story" data-src="feat/story-word.webp" data-cap="어려운 낱말에 뜻 달기 · 글쓴이가 낱말 뜻 달기" aria-label="글쓴이가 낱말 뜻 달기 크게 보기"><img src="feat/t-story-word.webp" alt="낱말 뜻 달기 창" loading="lazy" width="776" height="499"><span>글쓴이가 낱말 뜻 달기</span></button><button type="button" data-zoom="story" data-src="feat/story-read.webp" data-cap="어려운 낱말에 뜻 달기 · 친구가 읽는 화면의 뜻풀이" aria-label="친구가 읽는 화면의 뜻풀이 크게 보기"><img src="feat/t-story-read.webp" alt="읽기 화면의 낱말 풀이" loading="lazy" width="776" height="499"><span>친구가 읽는 화면의 뜻풀이</span></button></div></div><div class="box feat-card"><h3><i>5</i><span>작품 공개와 우리 반 대회</span></h3><p>내 책을 우리 반에 보여 줄지, 학교 친구들과도 나눌지 정합니다. ‘둘러보기’에서 친구의 책을 읽습니다. 우리 반 대회에서는 <mark>하트로 투표</mark>해 1등부터 3등까지 뽑습니다.</p><div class="feat-shots" style="--ar:776 / 499"><button type="button" data-zoom="story" data-src="feat/story-page.webp" data-cap="작품 공개와 우리 반 대회 · 책 표지와 작가 소개" aria-label="책 표지와 작가 소개 크게 보기"><img src="feat/t-story-page.webp" alt="작품 페이지(표지, 작가 소개)" loading="lazy" width="776" height="499"><span>책 표지와 작가 소개</span></button><button type="button" data-zoom="story" data-src="feat/story-browse.webp" data-cap="작품 공개와 우리 반 대회 · 우리 반 친구들의 책" aria-label="우리 반 친구들의 책 크게 보기"><img src="feat/t-story-browse.webp" alt="둘러보기의 우리 반 작품" loading="lazy" width="776" height="499"><span>우리 반 친구들의 책</span></button></div></div><div class="box feat-card"><h3><i>6</i><span>작품과 대회 관리</span></h3><p>선생님은 <mark>작품 공개 신청</mark>을 살펴보고 문제가 있는 작품만 내립니다. 댓글은 선생님이 승인한 뒤에 보입니다. 우리 반 대회 기간과 하트 수는 선생님이 정하고, 학년별 대회는 학교 관리자가 엽니다.</p><div class="feat-shots" style="--ar:776 / 499"><button type="button" data-zoom="story" data-src="feat/story-check.webp" data-cap="작품과 대회 관리 · 우리 반 학생 작품 확인" aria-label="우리 반 학생 작품 확인 크게 보기"><img src="feat/t-story-check.webp" alt="우리 반 학생 작품 확인" loading="lazy" width="776" height="499"><span>우리 반 학생 작품 확인</span></button><button type="button" data-zoom="story" data-src="feat/story-contest.webp" data-cap="작품과 대회 관리 · 우리 반 대회 열기" aria-label="우리 반 대회 열기 크게 보기"><img src="feat/t-story-contest.webp" alt="우리 반 대회 열기" loading="lazy" width="776" height="499"><span>우리 반 대회 열기</span></button></div></div></div><p class="feat-note">시험용 계정으로 찍은 화면입니다. 작품과 이름은 예시입니다. 영상 탭에서 「이야기 공방 사용법」을 볼 수 있습니다.</p></section>
+<section class="panel" id="p-video" role="tabpanel" hidden><div class="phead"><h2>영상</h2><span class="n">상영관 41편 · 추가 7편</span><button type="button" data-loop-start id="videoLoop" aria-controls="loopPlayer" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h13m-4-4 4 4-4 4m4 3v2a3 3 0 0 1-3 3H4m4 4-4-4 4-4"/></svg><span>48편 연속 재생</span></button><span class="seven"><a href="../videos/classroom/Bookie_Seven.mp4?v=261213page" target="_blank" rel="noopener" class="seven-watch" aria-label="대표 영상 7편 이어 보기, 새 탭">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3v18l15-9z"/></svg>대표 7편 이어 보기</a>
 <a href="../videos/classroom/Bookie_Seven.mp4?v=261213page" class="seven-save" download="부기_대표영상_7편.mp4">7편 모음 저장</a></span></div><div class="film-jumps"><button type="button" id="new-five" aria-controls="read-aloud">한 장면 독서 5편 <span aria-hidden="true">↓</span></button><button type="button" aria-controls="short-films" id="show-shorts">부기 숏폼 4편 <span aria-hidden="true">↓</span></button></div><nav class="tutorials" aria-label="부기 사용법"><strong>사용법</strong><button type="button" data-v="mentor" aria-pressed="false">교사용 종합 안내</button><button type="button" data-v="teacher" aria-pressed="false">활동 내주기</button><button type="button" data-v="student" aria-pressed="false">학생 로그인</button><button type="button" data-v="litguide" aria-pressed="false">책 읽기</button><button type="button" data-v="workshop" aria-pressed="false">이야기 공방</button><button type="button" data-v="admin" aria-pressed="false">학교 관리</button><a href="../videos/?v=261213shelf#w=howto-teacher&amp;c=2">PIN 안내 ↗</a></nav><div class="box vhero"><div class="vstage"><video id="vp" loop controls playsinline preload="none"></video>
 <button id="vpSound" type="button" aria-controls="vp" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg>소리 켜기</button></div><div class="vh-txt"><div class="g" id="vGroup"></div><h3 id="vTitle" aria-live="polite"></h3><div class="vh-for" id="vFor"></div><blockquote id="vQuote" hidden></blockquote><div class="vh-dl"><button type="button" id="repeatInline" aria-pressed="true" aria-controls="vp">한 편 반복 켜짐</button><b>영상 저장</b><div class="dls" id="vDl"></div><p>상영관에서 대사를 누르면 해당 장면부터 볼 수 있습니다.</p></div></div></div><section class="older" aria-labelledby="olderTitle"><div class="older-title">
-<h3 id="olderTitle">더 보고 싶다면<small>사용법 안내 4편과 짧은 이야기 3편</small></h3>
+<h3 id="olderTitle">추가 영상 7편<small>사용법 안내 4편과 짧은 이야기 3편</small></h3>
 <div class="older-nav" hidden>
 <button id="olderPrev" type="button" aria-label="이전 영상 목록" aria-controls="olderList"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
 <button id="olderNext" type="button" aria-label="다음 영상 목록" aria-controls="olderList"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
@@ -1551,10 +1593,12 @@ details:not([open]) > summary .pl-fold::after { transform: translateY(-2px) rota
       <label>전체 학급 수 <input type="number" inputmode="numeric" id="fee-classes" min="1" step="1" value="12"></label>
       <label>신청 학급 수 <input type="number" inputmode="numeric" id="fee-count" min="1" step="1" value="12"></label>
     </div>
-    <p id="fee-rule"></p>
-    <details id="fee-manual"><summary>학급당 평균 학생 수를 이미 안다면</summary>
+    <p id="fee-rule" role="status"></p>
+    <details id="fee-manual"><summary>학교 규모를 모를 때 구간 선택</summary>
+      <p id="fee-help">모르는 항목은 비워 두세요. 전교생 수와 전체 학급 수를 모두 입력하면 학교 규모에 맞는 구간을 자동으로 적용합니다.</p>
+      <button type="button" id="fee-clear">전교생 수와 전체 학급 수 비우기</button>
       <label for="fee-band">적용할 구간</label>
-      <select id="fee-band">
+      <select id="fee-band" aria-describedby="fee-help">
         <option value="">학교 규모로 계산</option>
         <option value="500000">10명 이하 또는 전교생 60명 이하</option>
         <option value="600000">11~20명</option>
@@ -1565,17 +1609,29 @@ details:not([open]) > summary .pl-fold::after { transform: translateY(-2px) rota
   <div class="fee-result">
     <h3><span id="fee-sample">예시</span> 예상 결제 금액 <small>부가세 10% 포함</small></h3>
     <output for="fee-students fee-classes fee-count fee-band" id="fee-total" aria-live="polite"></output>
+    <div class="fee-files">
+      <button type="button" id="fee-copy">견적 요청문 복사</button>
+      <button type="button" id="fee-save">요청문 저장 <small>TXT</small></button>
+    </div>
+    <p id="fee-status" role="status"></p>
+    <textarea id="fee-text" aria-label="견적 요청문" rows="6" readonly hidden></textarea>
     <div class="fee-actions"><a id="fee-mail" href="mailto:msecm@msecm.co.kr">견적 문의하기</a><a href="tel:0557158854">055-715-8854</a></div>
   </div>
 </section>
-<div class="buy-strip"><div><strong>학교장터(S2B) 구매 문의</strong><p>필요한 학급 수와 이용 기간을 운영팀에 알려 주세요. 견적과 학교장터 구매 절차를 안내합니다.</p></div><a href="https://www.s2b.kr/" target="_blank" rel="noopener">학교장터 열기 ↗</a><a href="apply/#trial">무료 체험 문의</a></div>
+<aside class="fee-trial" aria-label="무료 학급 체험과 학교 계약 비교">
+  <div><strong>한 학급 6개월 무료 체험</strong>
+    <p>담임 교사 한 분이 독후 활동 3종을 내줄 수 있습니다. AI 수업 설계와 수정은 합쳐서 하루 3회까지 가능합니다.</p>
+    <p><b>학교 계약</b>에서는 독후 활동 11종과 AI 캐릭터 대화도 이용할 수 있습니다.</p></div>
+  <a href="apply/#trial">학급 체험 문의</a>
+</aside>
+<div class="buy-strip"><div><strong>학교장터(S2B) 구매 문의</strong><p>필요한 학급 수와 이용 기간을 운영팀에 알려 주세요. 견적과 학교장터 구매 절차를 안내합니다.</p></div><a href="https://www.s2b.kr/" target="_blank" rel="noopener">학교장터 첫 화면 ↗</a></div>
 <h3 class="ps-h"><i>1</i>이용 대상과 혜택</h3><div class="pcs">
 <div class="pc pc-free"><h3>개인 독서</h3>
 <div class="pc-price">무료</div><div class="pc-unit">로그인 없이 이용, 기간 제한 없음</div>
-<ul><li>명작 300권, 새 책 계속 추가</li><li>낱말 뜻과 읽어 주기</li><li>영어, 베트남어, 러시아어 번역</li></ul></div>
+<ul><li>학년별 명작 읽기</li><li>낱말 뜻과 읽어 주기</li><li>영어, 베트남어, 러시아어 번역</li></ul></div>
 <div class="pc pc-trial"><h3>학급 체험</h3>
 <div class="pc-price">6개월 무료</div><div class="pc-unit">담임 교사 1명과 담당 학급 1개</div>
-<ul><li>AI 수업 설계와 수정 합쳐서 하루 3회</li><li>독후 활동 3종과 교사용 자료 3종</li><li>어휘력 진단 1회와 학급 전시장</li></ul></div>
+<ul><li>AI 수업 설계와 수정 합쳐서 하루 3회</li><li>독후 활동 3종과 교사용 자료 3종</li><li>어휘력 진단 1회와 학급 전시장</li><li>AI 캐릭터 대화는 체험에서 제외</li></ul></div>
 <div class="pc pc-paid"><h3>학교 계약</h3>
 <div class="pc-price">연 50만~70만 원</div><div class="pc-unit">학급당 6개월 25만~35만 원 · 부가세 별도</div>
 <ul><li>AI 수업 설계 일일 횟수 제한 없음</li><li>AI 캐릭터 대화</li><li>독후 활동 11종과 교사용 자료 5종</li><li>어휘력 변화 비교와 학생별 보고서</li><li>교원 연수(6개월 1회, 12개월 2회)와 이용 문의 지원</li></ul></div>
@@ -1588,7 +1644,7 @@ details:not([open]) > summary .pl-fold::after { transform: translateY(-2px) rota
 <table class="pq class-fees" aria-label="학교별 학급당 6개월 25만~35만 원 · 부가세 별도"><thead>
 <tr><th scope="col">학급당 평균 학생 수</th><th scope="col">12개월</th><th scope="col">6개월</th></tr>
 </thead><tbody>
-<tr><th scope="row">10명 이하</th><td>500,000원</td><td>250,000원</td></tr>
+<tr><th scope="row">10명 이하<br>또는 전교생 60명 이하</th><td>500,000원</td><td>250,000원</td></tr>
 <tr><th scope="row">11~20명</th><td>600,000원</td><td>300,000원</td></tr>
 <tr><th scope="row">21명 이상(정가)</th><td>700,000원</td><td>350,000원</td></tr>
 </tbody></table>
@@ -1736,7 +1792,7 @@ details:not([open]) > summary .pl-fold::after { transform: translateY(-2px) rota
 </div>
 </section>
 </main>
-<footer class="library-footer"><div class="shelf-end"><div class="shelf-endrow"><a href="./" class="shelf-brand"><img src="img/logo-light.png" width="52" height="45" alt="부기"> 홍보 자료실</a><div><a href="apply/#trial">학급 체험 문의</a><a href="tel:0557158854">055-715-8854</a><a href="mailto:msecm@msecm.co.kr">msecm@msecm.co.kr</a></div></div><nav class="shelf-map" aria-label="자료실 하단 메뉴"><a href="#web" data-open="web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>누리집</span></a><a href="#book" data-open="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg><span>소개 책자</span></a><a href="#video" data-open="video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg><span>영상</span></a><a href="#prop" data-open="prop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 9h3"/></svg><span>제안서</span></a><a href="#press" data-open="press"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg><span>보도자료</span></a><a href="#pilot" data-open="pilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4h14v12H10l-4 4v-4H5z"/><path d="M9 8.5h6M9 11.5h4"/></svg><span>시범 활용</span></a><a href="#bm" data-open="bm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5a7.5 7.5 0 1 1-6.9 4.6"/><path d="M4.6 4.8v4.6h4.6"/><path d="M9 13.5h6M12 10.5v6"/></svg><span>이용료</span></a><a href="#road" data-open="road"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21V4"/><path d="M5 4.5h11l-2.2 4 2.2 4H5"/><path d="M9 21h10"/></svg><span>로드맵</span></a><a href="#act" data-open="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.5" cy="17.5" r="2.8"/><circle cx="17.5" cy="17.5" r="2.8"/><path d="M8.6 15.6 18 4M15.4 15.6 6 4"/></svg><span>활동 자료</span></a></nav></div><div class="wrap"><details><summary>저작권과 제작 정보</summary><p class="fnote">수록 작품의 원작은 모두 저작권 보호 기간이 끝난 작품이거나 작자 미상으로 전해 내려온 옛이야기입니다. 2026년 기준, 1955년까지 세상을 떠난 작가의 작품만 골랐습니다. 원작 원문을 바탕으로 AI가 초고를 생성하고, 전문 편집자와 교사가 원작과 대조하며 문장을 다듬어 완성한 ‘AI 보조 저작물’입니다. 표지와 삽화, 읽어 주기 목소리, 번역(영어, 베트남어, 러시아어)은 생성형 AI로 만들었으며, 번역은 현재 검수 중입니다.</p><p class="fnote">부기가 각색하고 다듬은 글과 낱말 풀이, 수업 자료의 권리는 <span style="white-space:nowrap">(주)엠에스이씨엠</span>에 있습니다. 허락 없이 복제, 배포, 자동 수집하거나 AI 학습에 사용할 수 없습니다.</p></details></div></footer>
+<footer class="library-footer"><div class="shelf-end"><div class="shelf-endrow"><a href="./index.html" class="shelf-brand"><img src="img/logo-light.png" width="52" height="45" alt="부기"> 홍보 자료실</a><div><a href="apply/#trial">학급 체험 문의</a><a href="tel:0557158854">055-715-8854</a><a href="mailto:msecm@msecm.co.kr">msecm@msecm.co.kr</a></div></div><nav class="shelf-map" aria-label="자료실 하단 메뉴"><a href="#web" data-open="web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>누리집</span></a><a href="#book" data-open="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg><span>소개 책자</span></a><a href="#video" data-open="video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg><span>영상</span></a><a href="#prop" data-open="prop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 9h3"/></svg><span>제안서</span></a><a href="#press" data-open="press"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg><span>보도자료</span></a><a href="#pilot" data-open="pilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4h14v12H10l-4 4v-4H5z"/><path d="M9 8.5h6M9 11.5h4"/></svg><span>시범 활용</span></a><a href="#bm" data-open="bm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5a7.5 7.5 0 1 1-6.9 4.6"/><path d="M4.6 4.8v4.6h4.6"/><path d="M9 13.5h6M12 10.5v6"/></svg><span>이용료</span></a><a href="#road" data-open="road"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21V4"/><path d="M5 4.5h11l-2.2 4 2.2 4H5"/><path d="M9 21h10"/></svg><span>로드맵</span></a><a href="#act" data-open="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.5" cy="17.5" r="2.8"/><circle cx="17.5" cy="17.5" r="2.8"/><path d="M8.6 15.6 18 4M15.4 15.6 6 4"/></svg><span>활동 자료</span></a></nav></div><div class="wrap"><details><summary>저작권과 제작 정보</summary><p class="fnote">수록 작품의 원작은 모두 저작권 보호 기간이 끝난 작품이거나 작자 미상으로 전해 내려온 옛이야기입니다. 2026년 기준, 1955년까지 세상을 떠난 작가의 작품만 골랐습니다. 원작 원문을 바탕으로 AI가 초고를 생성하고, 전문 편집자와 교사가 원작과 대조하며 문장을 다듬어 완성한 ‘AI 보조 저작물’입니다. 표지와 삽화, 읽어 주기 목소리, 번역(영어, 베트남어, 러시아어)은 생성형 AI로 만들었으며, 번역은 현재 검수 중입니다.</p><p class="fnote">부기가 각색하고 다듬은 글과 낱말 풀이, 수업 자료의 권리는 <span style="white-space:nowrap">(주)엠에스이씨엠</span>에 있습니다. 허락 없이 복제, 배포, 자동 수집하거나 AI 학습에 사용할 수 없습니다.</p></details></div></footer>
 
 <dialog class="fr" id="fr" aria-label="자료 보기">
   <div class="fr-in"><div class="fr-bar"><b id="frTitle"></b><button type="button" id="frClose">닫기</button></div><iframe id="frFrame" title="자료 보기" allow="fullscreen"></iframe></div>
@@ -1765,10 +1821,11 @@ function toContent(instant) {
 }
 function showTab(id, push) {
   if (!document.getElementById('p-' + id)) id = TABS[0].dataset.tab;
+  if (push) shelfHistory.push(id);
   TABS.forEach(t => t.setAttribute('aria-selected', t.dataset.tab === id ? 'true' : 'false'));
   $$('.panel').forEach(p => p.hidden = p.id !== 'p-' + id);
   if (id !== 'video') $$('#p-video video').forEach(v => { if (!v.paused) v.pause(); });
-  if (push) { try { history.replaceState(null, '', '#' + id); } catch (e) {} toContent(); }
+  if (push) toContent();
   if (id === 'book') book.fit();
 }
 TABS.forEach(t => t.addEventListener('click', () => showTab(t.dataset.tab, true)));
@@ -1783,14 +1840,15 @@ $$('#p-bm .bm-th').forEach(b => b.addEventListener('click', () => {
 
 
 /* 갈래 안 작은 탭(제안서, 활동 자료, 보도자료 판) */
+function selectShelfSub(group,c) {
+  $$('[data-sub]',group).forEach(x => x.setAttribute('aria-selected',x===c?'true':'false'));
+  $$(group.dataset.subs).forEach(s => s.hidden=s.dataset.id!==c.dataset.sub);
+}
 $$('[data-subs]').forEach(group => {
-  const chips = $$('[data-sub]', group);
-  chips.forEach(c => c.addEventListener('click', () => {
-    chips.forEach(x => x.setAttribute('aria-selected', x === c ? 'true' : 'false'));
-    $$(group.dataset.subs).forEach(s => s.hidden = s.dataset.id !== c.dataset.sub);
-    if (group.closest('#p-book')) {
-      try { history.replaceState(null, '', c.dataset.sub === 'bro' ? '#brochure' : '#book'); } catch (e) {}
-    }
+  $$('[data-sub]',group).forEach(c => c.addEventListener('click', () => {
+    if (group.closest('#p-book') && !$('#p-book').hidden)
+      shelfHistory.push(c.dataset.sub === 'bro' ? 'brochure' : 'book');
+    selectShelfSub(group,c);
   }));
 });
 
@@ -2205,7 +2263,7 @@ leafReader=(()=>{
  new MutationObserver(fullChanged).observe(root,{attributes:true,attributeFilter:['class']});
  const sync=()=>{
    if(!ready())stopTurn();
-   if(enabled()&&!wasOpen){
+   if(enabled()&&!wasOpen&&!shelfHistory.restoring){
      requestAnimationFrame(()=>{
        if(!enabled()||document.fullscreenElement||root.classList.contains('full-fallback'))return;
        const r=root.getBoundingClientRect(),nh=$('.tabs')?.getBoundingClientRect().height||0;
@@ -2353,27 +2411,90 @@ $$('.copy').forEach(b => b.addEventListener('click', async () => {
   const old = b.textContent; b.textContent = ok ? '복사했습니다' : '복사가 막혀 있어 본문을 직접 고르세요'; setTimeout(() => b.textContent = old, 2200);
 }));
 
-function openHash() {
-  const hash = (location.hash || '').slice(1);
-  if (hash==='teacher-steps'||hash==='story') {
-    showTab('web',false);
-    requestAnimationFrame(()=>document.getElementById(hash)?.scrollIntoView({block:'start',behavior:'instant'}));
-    return;
+// Remember positions before a shorter panel can clamp the previous scroll offset.
+// One key per visit lets Back and Forward reach different points on the same tab.
+const shelfHistory = (() => {
+  const positions = new Map();
+  let current, frame = 0, restoring = false;
+  const key = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
+  try { history.scrollRestoration = 'manual'; } catch {}
+  function record(entry) {
+    try { history.replaceState({...history.state, shelf:entry}, ''); } catch {}
   }
-  showTab(hash === 'brochure' ? 'book' : hash, false);
-  if (hash && hash !== TABS[0].dataset.tab && document.getElementById('p-' + (hash === 'brochure' ? 'book' : hash))) toContent(true);
-  if (hash === 'brochure') $('#p-book [data-sub="bro"]').click();
-}
-openHash();
-window.addEventListener('hashchange', openHash);
+  function remember() {
+    if (!current || restoring) return;
+    positions.set(current.id, scrollY);
+    if (current.id === history.state?.shelf?.id) record({...current, y:scrollY});
+  }
+  function push(name) {
+    const hash = name ? '#'+name : '';
+    if (location.hash === hash) return;
+    remember();
+    cancelAnimationFrame(frame);
+    restoring = false;
+    const next = {id:key(), hash};
+    try {
+      history.pushState({shelf:next}, '', location.pathname+location.search+hash);
+      current = next;
+    } catch { location.hash = name; }
+  }
+  function restore() {
+    cancelAnimationFrame(frame);
+    const {hash} = location, name = hash.slice(1);
+    const saved = history.state?.shelf;
+    if (saved?.hash === hash) current = saved;
+    else { current = {id:key(), hash}; record(current); }
+    const y = positions.get(current.id) ?? current.y;
+    const target = name && document.getElementById(name);
+    const panel = target && target.closest('.panel');
+    const tab = panel ? panel.id.slice(2) : name === 'brochure' ? 'book' : name;
+    restoring = Number.isFinite(y);
+    if (tab === 'book') {
+      const chip = $('#p-book [data-sub="'+(name==='brochure'?'bro':'booklet')+'"]');
+      selectShelfSub(chip.closest('[data-subs]'),chip);
+    }
+    showTab(tab,false);
+    if (restoring) {
+      // Let the new panel take its dimensions before restoring a deep position.
+      const move = () => window.scrollTo({top:y,behavior:'instant'});
+      move();
+      frame = requestAnimationFrame(() => { move(); restoring=false; });
+    } else if (panel) {
+      frame = requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));
+    } else if (tab && tab !== 'web' && document.getElementById('p-'+tab)) {
+      toContent(true);
+    } else if (!name || name === 'top' || name === 'web') {
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+  }
+  function jump(target) {
+    push(target.id);
+    const panel = target.closest('.panel');
+    if (panel?.hidden) showTab(panel.id.slice(2),false);
+    target.setAttribute('tabindex','-1');
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+  }
+  window.addEventListener('popstate', () => { remember(); restore(); });
+  window.addEventListener('hashchange', () => { if (current?.hash !== location.hash) restore(); });
+  window.addEventListener('pagehide',remember);
+  window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
+  // Keep the position on normal links as well, even if this document is evicted.
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');
+    if(a && !a.getAttribute('href').startsWith('#') && !a.hasAttribute('download') && !a.target) remember();
+  },true);
+  return {push,restore,jump,get restoring(){return restoring}};
+})();
+shelfHistory.restore();
 
 /* 12. 11. 첫 화면: 부기 마크를 누르면 첫 갈래와 맨 위로. 머리가 화면 밖이면 탭 띠에 부기 마크가 나타남 */
 function goHome(ev) {
-  ev.preventDefault(); showTab(TABS[0].dataset.tab, false);
-  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+  ev.preventDefault(); shelfHistory.push(''); showTab(TABS[0].dataset.tab, false);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-$$('.home, .navhome').forEach(a => a.addEventListener('click', goHome));
+$$('.home, .navhome, .shelf-brand').forEach(a => a.addEventListener('click', goHome));
 (() => {
   const h = $('.hero'), nav = $('.tabs'); if (!h || !nav || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(([en]) => { nav.classList.toggle('stuck', !en.isIntersecting); const a = $('.navhome'); if (a) a.tabIndex=0; }, { threshold: 0, rootMargin: '-8px 0px 0px 0px' }).observe(h);
@@ -2403,8 +2524,9 @@ if (heroBook) heroBook.addEventListener('click', () => {
     setTimeout(() => $('.vhero').scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   });
   $('#popFeat').addEventListener('click', () => {
-    close(); showTab('web', true);
-    const a = document.getElementById(pop.dataset.anchor); if (a) setTimeout(() => a.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    close();
+    const a = document.getElementById(pop.dataset.anchor);
+    if (a) shelfHistory.jump(a); else showTab('web',true);
   });
   const pill = $('#popOpen'); if (pill) pill.addEventListener('click', open);
   // The feature announcement opens only from the visible announcement button.
@@ -2418,23 +2540,46 @@ if (heroBook) heroBook.addEventListener('click', () => {
  const whole=n=>Number.isSafeInteger(n)&&n>0&&n<=9999999;
  const examples=document.querySelectorAll('#fee-examples tbody tr');
  const mail='mailto:msecm@msecm.co.kr?subject='+encodeURIComponent('부기 학교 이용권 견적 문의');
+ const copy=at('copy'), save=at('save'), status=at('status'), text=at('text');
+ let request='';
  function update(sample=false) {
    const n=count.valueAsNumber, a=students.valueAsNumber, b=classes.valueAsNumber;
-   const manual=!!band.value;
-   const avg=Math.floor(a/b);
-   const err=!manual&&(!whole(a)||!whole(b))?'전교생 수와 전체 학급 수를 1 이상의 정수로 입력하세요.':
+   const small=whole(a)&&a<=60, complete=whole(a)&&whole(b);
+   const avg=complete?Math.floor(a/b):null;
+   const priceBySize=small?500000:!complete?null:avg<=10?500000:avg<21?600000:700000;
+   const invalidInput=el=>el.validity.badInput || (el.value!==''&&!whole(el.valueAsNumber));
+   const err=invalidInput(students)||invalidInput(classes)?'전교생 수와 전체 학급 수는 1 이상의 정수로 입력하세요.':
      !whole(n)?'신청 학급 수를 1 이상의 정수로 입력하세요.':
-     !manual&&n>b?'신청 학급 수가 전체 학급 수를 넘습니다.':'';
-   const price=manual?Number(band.value):a<=60||avg<=10?500000:avg<21?600000:700000;
+     whole(b)&&n>b?'신청 학급 수가 전체 학급 수를 넘습니다.':
+     !complete&&!band.value?'학교 규모를 입력하거나 아래에서 학급당 평균 학생 수 구간을 선택하세요.':'';
+   // A manual band fills missing data only. It can never override a known rate or bypass the cap.
+   const conflict=!!priceBySize && !!band.value && priceBySize!==Number(band.value);
+   if(priceBySize && band.value)band.value=complete?'':String(priceBySize);
+   const price=priceBySize||Number(band.value);
    const bill=Math.min(n,25), yearly=bill*price;
-   const rule=manual?'직접 선택한 구간 · '+band.selectedOptions[0].textContent:
-     '학급당 평균 '+avg+'명'+(a<=60?' · 전교생 60명 이하 특례':'');
+   const source=complete?'학급당 평균 '+avg+'명'+(small?' · 전교생 60명 이하 특례':''):
+     small?'전교생 60명 이하 특례':'직접 선택한 구간 · '+band.selectedOptions[0].textContent;
+   const rule=source+' · '+bill+'학급 적용'+(n>25?' (25학급 상한)':'');
    at('sample').hidden=!sample;
-   at('rule').textContent=err||rule+' · '+bill+'학급 적용'+(n>25?' (25학급 상한)':'');
+   at('rule').textContent=err||((conflict?'입력한 학교 규모를 우선 적용했습니다. ':'')+rule);
    at('rule').classList.toggle('invalid',!!err);
    const item=(months,cost)=>'<span class="fee-sum"><span>'+months+'개월</span><strong>'+money(cost+cost/10)+'</strong><small>공급가액 '+money(cost)+' · 부가세 '+money(cost/10)+'</small></span>';
    at('total').innerHTML=err?'입력한 수를 확인해 주세요.':item(6,yearly/2)+item(12,yearly);
-   at('mail').href=mail+(err?'':'&body='+encodeURIComponent('안녕하세요. 부기 학교 이용권 견적을 요청드립니다.\n\n학교명\n'+ (manual?rule:'전교생 '+a+'명, 전체 '+b+'학급')+'\n신청 '+n+'학급\n희망 이용 기간\n담당자 연락처\n'));
+   const input=whole(a)?'전교생 '+a+'명':'전교생 수 미입력';
+   const total=whole(b)?'전체 '+b+'학급':'전체 학급 수 미입력';
+   request=err?'':[
+     '부기 학교 이용권 견적 요청서'+(sample?' (예시)':''),'',
+     '안녕하세요. 아래 조건으로 부기 학교 이용권 견적을 요청드립니다.','',
+     '학교명  ____________________',input+' · '+total,'신청 '+n+'학급',
+     '희망 이용 기간  □ 6개월    □ 12개월','담당자 연락처  ____________________','',
+     '자료실 예상 금액 (부가세 10% 포함)',rule,
+     '6개월   '+money(yearly/2+yearly/20),'12개월  '+money(yearly+yearly/10),'',
+     '학교 이용료 안내 기준 예상액입니다. 최종 금액은 부기 운영팀에 확인해 주세요.',
+     '부기 운영팀  055-715-8854   msecm@msecm.co.kr'
+   ].join('\r\n');
+   status.textContent='';text.hidden=true;text.value='';
+   copy.disabled=save.disabled=!!err;
+   at('mail').href=mail+(request?'&body='+encodeURIComponent(request):'');
    at('example-title').textContent=err?'입력값을 확인하면 예시 금액이 표시됩니다.':'학급당 12개월 '+money(price)+' 기준 · 부가세 별도';
    examples.forEach(row=>{
       const value=price*Math.min(parseInt(row.cells[0].textContent),25);
@@ -2444,17 +2589,44 @@ if (heroBook) heroBook.addEventListener('click', () => {
    document.querySelectorAll('.class-fees tbody tr').forEach((row,i)=>row.classList.toggle('fee-selected',!err&&price===[500000,600000,700000][i]));
  }
  let lastClasses=classes.value;
- for (const box of [students,classes,count]) box.addEventListener('input',()=>{
-   if(box!==count)band.value='';
+ for(const box of [students,classes,count])box.addEventListener('input',()=>{
    if(box===classes){
-     if(count.value===lastClasses)count.value=classes.value;
-     lastClasses=classes.value;
+     if(classes.value && count.value===lastClasses)count.value=classes.value;
+     if(classes.value)lastClasses=classes.value;
    }
    update();
  });
  band.addEventListener('change',()=>update());
- at('reset').onclick=()=>{for(const el of [students,classes,count])el.value=el.defaultValue;
-   band.value='';lastClasses=classes.value;at('manual').open=false;update(true)};
+ at('clear').onclick=()=>{
+   if(!at('sample').hidden)count.value='1';
+   students.value=classes.value=lastClasses=band.value='';
+   update();band.focus();
+ };
+ at('reset').onclick=()=>{
+   for(const el of [students,classes,count])el.value=el.defaultValue;
+   band.value='';lastClasses=classes.value;at('manual').open=false;update(true);
+ };
+ copy.onclick=async()=>{
+   const current=request;
+   if(!current)return;
+   try{
+     await navigator.clipboard.writeText(current);
+     if(current===request){text.hidden=true;status.textContent='견적 요청문을 복사했습니다.'}
+   }catch{
+     if(current!==request)return;
+     status.textContent='아래 요청문을 선택해 복사하거나 파일로 저장하세요.';
+     text.value=current;text.hidden=false;text.focus();text.select();
+   }
+ };
+ save.onclick=()=>{
+   if(!request)return;
+   const blob=new Blob(['\ufeff',request],{type:'text/plain;charset=utf-8'});
+   const a=document.createElement('a'), url=URL.createObjectURL(blob);
+   a.href=url;a.download='부기_학교_견적_요청서'+(at('sample').hidden?'':'_예시')+'.txt';
+   document.body.append(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),30000);
+   status.textContent='요청문에서 학교명, 희망 이용 기간, 연락처를 채워 주세요.';
+ };
  at('example').hidden=false;update(true);
 })();
 </script>
@@ -2497,8 +2669,9 @@ document.addEventListener('pointermove',ev=>{
 })();
 </script><script>
  document.querySelectorAll('.film-jumps button').forEach(btn=>btn.addEventListener('click',()=>{
- document.querySelector('#p-video .vfilter [data-aud=""]').click();
  const group=document.getElementById(btn.getAttribute('aria-controls'));
+ shelfHistory.push(group.id);
+ document.querySelector('#p-video .vfilter [data-aud=""]').click();
  group.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
  group.querySelector('button').focus({preventScroll:true});
  }));
@@ -2809,5 +2982,5 @@ document.addEventListener('pointermove',ev=>{
   const main=document.getElementById('vp');main.loop=!main.loop;
   this.setAttribute('aria-pressed',String(main.loop));this.textContent='한 편 반복 '+(main.loop?'켜짐':'꺼짐');
  };
- </script></body>
+ </script><a hidden class="lab-floating" href="apply/#trial"><strong>6개월 무료</strong>학급 체험 문의</a></body>
 </html>
