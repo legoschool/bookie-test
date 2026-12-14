@@ -1,7 +1,7 @@
 (()=>{
 const $=s=>document.querySelector(s), all=window.REELS, idx=Object.fromEntries(all.map(f=>[f.key,f]));
 const time=t=>Math.floor(Math.round(t)/60)+':'+String(Math.round(t)%60).padStart(2,'0');
-const groups=[...new Set(all.map(x=>x.group))], escapes=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const groups=['부기 숏폼',...new Set(all.map(x=>x.group).filter(g=>g!=='부기 숏폼'))], escapes=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const alias={'howto-teacher':'mentor','guide-teacher':'mentor','book-prince':'prince','book-anne':'anne','book-tokki':'tokki','short-motion':'motion','short-word':'shortword','short-heart':'heart','short-clay':'clay','howto-student':'student','guide-student':'student','guide-admin':'admin','guide-story':'workshop'};
 const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>';
 let group='',last='',menu='';
@@ -11,9 +11,9 @@ function draw(){
  const q=$('#find').value.trim().toLowerCase();
  let n=0;
  $('#sections').innerHTML=groups.map((g,i)=>{
- const list=all.filter(x=>x.group===g&&(!group||group===g)&&(!q||[x.title,x.topic,x.group,x.blurb,...x.script.map(l=>l[1])].join(' ').toLowerCase().includes(q)));
+ const list=all.filter(x=>x.group===g&&(!group||group===g)&&(!q||[x.title,x.topic,x.group,x.feature,x.style,x.blurb,...x.script.map(l=>l[1])].join(' ').toLowerCase().includes(q)));
  n+=list.length;
- return !list.length?'':'<section class="sec" id="part'+i+'"><div class="wrap"><h2>'+g+' <small>'+list.length+'편</small></h2><div class="grid">'+list.map(x=>'<button type="button" class="card" data-w="'+x.key+'"><div class="shot"><img src="'+x.cover+'" alt="" loading="lazy"><span class="play">'+icon+'</span><span class="dur">'+time(x.dur)+'</span></div><h3>'+x.title+'</h3><p>'+x.topic+'</p></button>').join('')+'</div></div></section>';
+ return !list.length?'':'<section class="sec" id="part'+i+'"><div class="wrap"><h2>'+g+' <small>'+list.length+'편</small></h2><div class="grid">'+list.map(x=>'<button type="button" '+(BookieShorts.has(x.key)?'class="card '+(x.portrait?'sf-tall':'sf-classic')+'" data-short':'class="card" data-w')+'="'+x.key+'"><div class="shot"><img src="'+x.cover+'" alt="" loading="lazy"><span class="play">'+icon+'</span><span class="dur">'+time(x.dur)+'</span></div><h3>'+x.title+'</h3><p>'+x.topic+'</p></button>').join('')+'</div></div></section>';
  }).join('');
  if(!n)$('#sections').innerHTML='<p class="wrap empty">검색 결과가 없습니다. 다른 낱말을 입력하거나 전체를 선택해 보세요.</p>';
  $('#count').textContent=n+'편';
@@ -25,11 +25,13 @@ $('#filters').onclick=e=>{
  if(!i)$('#find').value='';
  for(const el of $('#filters').children)el.setAttribute('aria-pressed',String(el===b));draw();
 };
+document.querySelector('#filters [data-filter="1"]').setAttribute('data-sf','');
 draw();
 const series = new URLSearchParams(location.search).get('series');
 if (series==='read'||series==='short') {
  const num=categories.indexOf(series==='read'?'한 장면 독서':'부기 숏폼');
  if(num>0)document.querySelector('#filters [data-filter="'+num+'"]').click();
+ if(series==='short'&&!location.hash)requestAnimationFrame(()=>document.getElementById('library').scrollIntoView({behavior:'instant'}));
 }
 const player=$('#player'),jury=$('#jury');
 const cuts=['전체 안내','가입과 PIN','이미 가입','처음 가입'];
@@ -50,6 +52,7 @@ function chapters(x,ci){
 }
 function play(key,ci=0){
  key=Object.hasOwn(alias,key)?alias[key]:key;if(!Object.hasOwn(idx,key))return;const x=idx[key];
+ if(BookieShorts.has(key)){BookieShorts.open(key);return}
  const isT=key==='mentor';ci=isT&&cuts[ci]?ci:0;
  const hash='#w='+(isT?'howto-teacher':key)+(ci?'&c='+ci:'');
  history.replaceState(null,'',hash);
@@ -113,10 +116,12 @@ player.addEventListener('click',e=>{if(e.target===player)player.close()});
 player.onclose=()=>{if(player.open)return;
  const v=$('#plStage video'),first=$('#frontFilm');
  if(first?.readyState>=1 && v?.readyState>=1 && v.src.includes('/mainfilm.mp4'))first.currentTime=v.currentTime;
- $('#plStage').replaceChildren();if(location.hash.startsWith('#w='))history.replaceState(null,'',location.pathname+location.search)};
+ $('#plStage').replaceChildren();if(!document.getElementById('shortPlayer').open&&location.hash.startsWith('#w='))history.replaceState(null,'',location.pathname+location.search)};
 function fromHash(){
  const q=new URLSearchParams(location.hash.slice(1));
- if(q.get('w'))play(q.get('w'),+q.get('c')||0);
+ if(BookieShorts.has(q.get('w')))BookieShorts.open(q.get('w'),true);
+ else if(q.get('w')){BookieShorts.close(false);play(q.get('w'),+q.get('c')||0)}
+ else if(document.getElementById('shortPlayer').open)BookieShorts.close(false);
  else if(player.open)player.close();
 }
 window.addEventListener('hashchange',fromHash);
