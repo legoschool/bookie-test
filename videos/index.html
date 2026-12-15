@@ -1,163 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>부기 상영관 · 함께 읽는 교실</title>
-<meta name="description" content="부기 독서수업 플랫폼(BOOKIE). 한 권을 함께 읽는 교실 이야기와 교사·학생 사용법, 독서 애니메이션을 만나요.">
-<link rel="icon" href="assets/icon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
-<meta name="theme-color" content="#1d3a2a">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="부기 독서수업 플랫폼">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="부기 상영관 · 함께 읽는 교실">
-<meta property="og:description" content="부기 독서수업 플랫폼(BOOKIE). 한 권을 함께 읽는 교실 이야기와 교사·학생 사용법, 독서 애니메이션을 만나요.">
-<meta property="og:url" content="https://legoschool.github.io/bookie-test/videos/">
-<meta property="og:image" content="https://legoschool.github.io/bookie-test/videos/classroom/mainfilm.jpg?v=261213shelf">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=class35">
-<style>
-/* 대표 그림은 중앙을 자르지 않고 한 장으로 보여 준다. */
-.hero-in{grid-template-columns:minmax(0,41fr) minmax(0,59fr);gap:clamp(22px,3vw,46px)}
-.hero-art{position:relative;inset:auto;width:100%;min-width:0;overflow:hidden;aspect-ratio:16/9;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
-.hero-art img{mask-image:none;object-fit:contain;background:#122f2b}
-.hero-art:focus-visible{outline:3px solid #ffda89;outline-offset:4px}
-.hero h1{font-size:clamp(33px,3.8vw,49px);line-height:1.25}
-.hero-cta{flex-wrap:wrap;gap:12px 18px}
-.hero-tx{padding:38px 0}
-.ft-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-@media(max-width:800px){
- .hero-in{gap:0;padding:18px 18px 0}
- .hero-art{width:100%;max-height:none}
- .hero-tx{padding:20px 4px 30px;margin:0}
- .hero h1{font-size:clamp(27px,7vw,36px)}
- .hero h1 br{display:none}
- .hero h1 em::before{content:' '}
- .hero .intro{font-size:15px}
-}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1916">
+<title>부기 상영관 | 한 권에서 시작한 우리 반 이야기</title>
+<meta name="description" content="부기 독서수업을 숏폼, 동화, 수업 시연으로 만나세요. 원하는 영상의 원본과 홍보용 영상, 표지, 자막을 저장할 수 있습니다.">
 
-.seven { display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px 14px; }
-.seven a { display:inline-flex; align-items:center; gap:5px; font-size:14px; line-height:1.5; font-weight:700;
- white-space:nowrap; text-decoration:underline; text-underline-offset:4px; padding:7px 0; }
-.seven a:first-child { color:#fffdf5; background:#1f573e; border-radius:24px; padding:9px 16px; text-decoration:none; }
-.seven a:hover { text-decoration:underline; }
-.seven svg { width:16px; height:16px; }
-.explore .seven { margin:16px 0 0; }
-@media(max-width:460px){.seven a{font-size:13px}.seven a:first-child{padding:8px 12px}}
-</style>
-<link rel="stylesheet" href="../promo/book-light.css?v=booklight1">
-<script src="../promo/book-light.js?v=261214story" defer></script>
-<link rel="stylesheet" href="preview.css?v=261214a">
-<script src="preview.js?v=261214story" defer></script>
-<link rel="stylesheet" href="../promo/library.css?v=261214b">
-<script defer src="../promo/library.js?v=261214story"></script>
-<link rel="stylesheet" href="../promo/front.css?v=261214story">
-<script defer src="../promo/front.js?v=261215room"></script>
-<link rel="stylesheet" href="shorts.css?v=b8b82cfcbafc"></head>
-<body class="bookie-theater">
-
-<header class="hd shelf-theater">
-  <div class="hd-in">
-    <a class="mark" href="#top" aria-label="맨 위로"><img src="assets/pair.png" alt=""><span class="nm">부기</span><span class="sub">상영관</span></a>
-    <nav id="nav"><a href="../promo/#video">홍보 자료실</a><a href="#library">영상 찾기</a><a href="?v=261213shelf#w=howto-teacher">교사 사용법</a><a href="?v=261213shelf#w=student">학생 사용법</a><a href="?v=261213shelf#w=trial">숲속 법정</a></nav>
-    <a class="hd-go" id="goLink" href="https://bookie.io.kr/?intro=skip" target="_blank" rel="noopener">부기 바로가기</a>
-  </div>
+<link rel="stylesheet" href="cinema.css">
+<script defer src="cinema-data.js"></script><script defer src="cinema.js"></script>
+</head>
+<body>
+<header id="top">
+<a class="brand" href="#home" aria-label="부기 상영관 처음으로"><img src="../promo/img/logo-light.png" alt="부기"><b>상영관</b></a>
+<nav aria-label="상영관 보기 방식">
+<a href="#home" data-view="home">둘러보기</a>
+<a href="#shorts" data-view="shorts"><i data-i="short"></i>숏폼</a>
+<a href="#all" data-view="all"><i data-i="grid"></i>모아보기</a>
+</nav>
+<button id="find" aria-label="영상 검색" aria-keyshortcuts="/" title="영상 검색 (/)"><i data-i="find"></i></button>
+<a class="exit" href="../promo/index.html#video">홍보 자료실<i data-i="out"></i></a>
 </header>
-
-<main id="top">
-  <section class="hero">
-    <div class="wrap hero-in">
-      <div class="hero-tx">
-        <p class="label">부기 대표 영상　 /　 4분 55초<button class="story-toggle" type="button" aria-label="첫 화면 움직임 멈추기" hidden><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path class="show-pause" d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/><path class="show-play" d="M6 3l11 7-11 7z"/></svg></button></p>
-        <h1>한 권에서 시작한<br><em>우리 반 이야기</em></h1>
-        <p class="intro">“곰이 진짜 말을 했을까?”<br>같은 책을 읽은 두 아이가 뒷이야기를 쓰기 시작했습니다.</p>
-        <div class="hero-cta">
-          <button type="button" class="btn" id="heroPlay" data-w="mainfilm">▶　대표 영상 보기</button>
-          <button type="button" class="ghost" data-w="mentor">교사 가입 · PIN 안내 →</button>
-        </div>
-      </div>
-      <section class="front-cinema" aria-label="대표 영상 자동 반복 재생">
- <div class="front-ribbon"><span>대표 영상</span><strong>한 권에서 시작한 우리 반 이야기</strong><span class="front-repeat"><svg fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h13l-3-3m3 3-3 3M20 13v2a3 3 0 0 1-3 3H4l3 3m-3-3 3-3"/></svg>반복</span></div>
- <div class="front-frame"><div class="front-canvas"><div class="hero-art" data-story-art="poster" aria-hidden="true"><img src="classroom/mainfilm.jpg?v=261213shelf" fetchpriority="high" alt="부기 독서수업, 한 권에서 시작한 우리 반 이야기"><svg class="book-gleam" aria-hidden="true" viewBox="0 0 1920 1080"><path transform="translate(953 110) scale(1.175)" pathLength="100" d="M295 316 Q296 310 302 310 L463 304 Q473 304 473 315 L476 586 Q476 592 466 592 L304 597 Q295 597 295 588 Z"/></svg></div><video id="frontFilm" muted playsinline loop preload="none" poster="classroom/mainfilm.jpg?v=261213shelf" data-film="classroom/mainfilm.mp4?v=261213shelf" aria-label="한 권에서 시작한 우리 반 이야기" width="1920" height="1080"></video></div>
- <button type="button" id="frontCover" aria-label="대표 영상 재생" hidden><svg fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7Z"/></svg><span>재생</span></button></div>
- <div class="front-tools">
- <button type="button" id="frontPlay" aria-controls="frontFilm" aria-label="대표 영상 재생"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="when-stopped" d="M7 4l13 8-13 8z"/><path class="when-playing" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
- <div class="front-time"><span id="frontElapsed">0:00</span> / 4:55</div>
- <input id="frontSeek" type="range" aria-label="대표 영상 재생 위치" min="0" max="1000" value="0">
- <button type="button" id="frontSound" aria-controls="frontFilm"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke-width="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="when-muted" d="M16 10l5 5m0-5-5 5"/><path class="when-audible" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg><span>소리 켜기</span></button>
- <button type="button" id="frontExpand" aria-label="대표 영상 크게 보기" title="대표 영상 크게 보기"><svg fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></svg></button>
- </div>
- </section>
-    </div>
-  </section>
-  <nav class="shelf-map shelf-mainmap" aria-label="자료실 상단 메뉴"><a href="../promo/#web" data-open="web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>누리집</span></a><a href="../promo/#book" data-open="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg><span>소개 책자</span></a><a href="../promo/#video" data-open="video" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg><span>영상</span></a><a href="../promo/#prop" data-open="prop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 9h3"/></svg><span>제안서</span></a><a href="../promo/#press" data-open="press"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg><span>보도자료</span></a><a href="../promo/#pilot" data-open="pilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4h14v12H10l-4 4v-4H5z"/><path d="M9 8.5h6M9 11.5h4"/></svg><span>시범 활용</span></a><a href="../promo/#bm" data-open="bm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5a7.5 7.5 0 1 1-6.9 4.6"/><path d="M4.6 4.8v4.6h4.6"/><path d="M9 13.5h6M12 10.5v6"/></svg><span>이용료</span></a><a href="../promo/#road" data-open="road"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21V4"/><path d="M5 4.5h11l-2.2 4 2.2 4H5"/><path d="M9 21h10"/></svg><span>로드맵</span></a><a href="../promo/#act" data-open="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.5" cy="17.5" r="2.8"/><circle cx="17.5" cy="17.5" r="2.8"/><path d="M8.6 15.6 18 4M15.4 15.6 6 4"/></svg><span>활동 자료</span></a></nav><div id="library" class="wrap explore"><div class="bar"><h2>부기 상영관　<span id="count">53편</span></h2><input id="find" type="search" aria-label="제목, 기능, 영상 형식 또는 대사 검색" placeholder="제목, 기능, 형식, 대사 검색"></div><p style="font-size:15px;line-height:1.7;word-break:keep-all;margin:10px 0 14px;color:#455f50">상영관 53편에 사용법 4편과 짧은 이야기 3편을 더해 <a href="../promo/#video" style="font-weight:700;text-decoration:underline;text-underline-offset:4px;color:#194a36">홍보 자료실에서 60편을 이어 보세요.</a></p><div id="filters" aria-label="갈래 고르기"></div>
-  <span class="seven"><a href="classroom/Bookie_Seven.mp4?v=261213page" target="_blank" rel="noopener" class="seven-watch" aria-label="대표 영상 7편 이어 보기, 새 탭">
-<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3v18l15-9z"/></svg>대표 7편 이어 보기</a>
-<a href="classroom/Bookie_Seven.mp4?v=261213page" class="seven-save" download="부기_대표영상_7편.mp4">7편 모음 저장</a></span><div class="quick"><span>바로 보기</span><button type="button" class="theater-shorts" data-short="tinyguest"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M8 5 19 12 8 19Z"/></svg>숏폼 16편 이어 보기</button><button data-w="trial">배심원으로 참여하기</button><button data-w="student">학생 로그인</button><button data-w="prepare">첫 수업 준비</button></div></div>
-  <div id="sections"></div>
+<main id="home">
+<section id="feature" aria-label="추천 영상" aria-roledescription="회전 슬라이드">
+<div class="vista" id="vista"></div><div class="shade"></div>
+<div class="heroIn">
+<div id="pitch"></div>
+<div class="actions"><button class="gold" id="see"><i data-i="play"></i>영상 보기</button><button class="light" id="saveHero"><i data-i="save"></i>내려받기</button></div>
+</div>
+<div class="switch"><button id="rew" aria-label="이전 추천 영상"><i data-i="prev"></i></button><div id="dots"></div><button id="fwd" aria-label="다음 추천 영상"><i data-i="next"></i></button><button id="halt" aria-label="추천 멈추기"><i data-i="pause"></i></button></div>
+</section>
+<div id="sections"></div>
 </main>
-
-<div class="shelf-end"><div class="shelf-endrow"><a href="../promo/" class="shelf-brand"><img src="../promo/img/logo-light.png" width="52" height="45" alt="부기"> 홍보 자료실</a><div><a href="../promo/apply/#trial">학급 체험 문의</a><a href="tel:0557158854">055-715-8854</a><a href="mailto:msecm@msecm.co.kr">msecm@msecm.co.kr</a></div></div><nav class="shelf-map" aria-label="자료실 하단 메뉴"><a href="../promo/#web" data-open="web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>누리집</span></a><a href="../promo/#book" data-open="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg><span>소개 책자</span></a><a href="../promo/#video" data-open="video" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg><span>영상</span></a><a href="../promo/#prop" data-open="prop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 9h3"/></svg><span>제안서</span></a><a href="../promo/#press" data-open="press"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg><span>보도자료</span></a><a href="../promo/#pilot" data-open="pilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4h14v12H10l-4 4v-4H5z"/><path d="M9 8.5h6M9 11.5h4"/></svg><span>시범 활용</span></a><a href="../promo/#bm" data-open="bm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5a7.5 7.5 0 1 1-6.9 4.6"/><path d="M4.6 4.8v4.6h4.6"/><path d="M9 13.5h6M12 10.5v6"/></svg><span>이용료</span></a><a href="../promo/#road" data-open="road"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21V4"/><path d="M5 4.5h11l-2.2 4 2.2 4H5"/><path d="M9 21h10"/></svg><span>로드맵</span></a><a href="../promo/#act" data-open="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.5" cy="17.5" r="2.8"/><circle cx="17.5" cy="17.5" r="2.8"/><path d="M8.6 15.6 18 4M15.4 15.6 6 4"/></svg><span>활동 자료</span></a></nav></div><footer class="ft">
-  <div class="wrap ft-in">
-    <p><strong>부기</strong> · <a href="https://bookie.io.kr/?intro=skip" target="_blank" rel="noopener">bookie.io.kr</a></p>
-    <a href="../promo/#video">홍보 자료실</a>
-  </div>
-</footer>
-
-<dialog class="pl" id="player" aria-labelledby="plTitle">
-  <div class="pl-box">
-    <div class="pl-top">
-      <div>
-        <h2 id="plTitle"></h2>
-      </div>
-      <button class="pl-x" type="button" id="plClose" aria-label="닫기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-    </div>
-    <div class="pl-stage" id="plStage"></div>
-    <div id="jury" aria-live="polite" hidden></div><div class="pl-opts" id="plOpts"></div>
-    <div class="pl-acts">
-      <a class="act read" id="read" target="_blank" rel="noopener"></a><button type="button" class="act" id="copy">링크 복사</button><a class="act" id="plDown" target="_blank" rel="noopener">내려받기</a>
-    </div>
-  </div>
+<main id="all" hidden>
+<div class="collection">
+<div class="line"><h1>모아보기 <small id="count"></small></h1><label class="search"><i data-i="find"></i><input id="query" type="search" placeholder="제목, 기능, 형식, 대사 검색" aria-label="제목, 기능, 형식, 대사 검색" autocomplete="off"></label></div>
+<div class="toolbar">
+<div id="chips" role="group" aria-label="영상 종류"></div>
+<div class="sorts">
+<select id="medium" aria-label="광고 형식"><option value="">모든 형식</option></select>
+<select id="who" aria-label="대상"><option value="">모든 대상</option><option value="teacher">선생님</option><option value="student">학생</option><option value="parent">학부모</option><option value="admin">관리자</option></select>
+<select id="order" aria-label="정렬"><option value="">추천 순</option><option value="short">짧은 순</option><option value="long">긴 순</option><option value="name">가나다순</option></select>
+</div>
+</div>
+<div class="line" id="results"><span id="found" aria-live="polite"></span><button id="multi" class="gold"><i data-i="loop"></i>연속 재생</button></div>
+<div id="tiles"></div>
+<div id="nohits" hidden><h2>일치하는 영상이 없습니다.</h2><button class="light" id="reset">모든 영상 보기</button></div>
+</div>
+</main>
+<footer><img src="../promo/img/logo-light.png" alt="부기"><a href="../promo/index.html#video">홍보 자료실</a><a href="../promo/experience/index.html">체험관</a><a href="#home" id="up">맨 위로 <i data-i="up"></i></a></footer>
+<dialog id="player" aria-label="영상 재생">
+<div class="box">
+<div class="playtop"><button class="back" id="back"><i data-i="back"></i><span>둘러보기</span></button><span class="pos"></span><button id="close" aria-label="닫기"><i data-i="close"></i></button></div>
+<div id="stage"><div id="reel"><video id="movie" playsinline webkit-playsinline preload="metadata" controls></video><div id="signal" aria-hidden="true"></div></div>
+<div id="arrows"><button id="previous" aria-label="이전 영상" title="이전 영상 (↑)"><i data-i="up"></i></button><button id="next" aria-label="다음 영상" title="다음 영상 (↓)"><i data-i="down"></i></button></div>
+<div class="error" hidden><p>재생이 멈췄습니다.</p><button class="gold" id="retry">다시 재생</button></div></div>
+<aside id="details">
+<div class="topline"><span id="kind"></span><span id="length"></span></div>
+<h2 id="name"></h2><p id="about"></p>
+<div id="mobileNav"><button id="last" aria-label="이전 영상"><i data-i="prev"></i></button><span class="pos"></span><button id="more" aria-label="다음 영상"><i data-i="next"></i></button></div>
+<div class="transport"><button id="repeat"></button><button id="mute"></button><button id="expand" aria-label="전체 화면" title="전체 화면"><i data-i="expand"></i></button></div>
+<div class="spaced"><a class="gold" id="original" download><i data-i="save"></i>원본 MP4</a><button id="save" class="light"><i data-i="files"></i>파일 선택</button></div>
+<div id="extra"><div id="guides"></div><div id="chapters"></div><details id="transcript"><summary>대사 보기</summary><div id="lines"></div></details>
+<div class="spaced"><button id="copy"><i data-i="share"></i>링크 복사</button><a href="../promo/experience/index.html" id="try">부기 체험관<i data-i="out"></i></a></div>
+</div>
+</aside></div>
 </dialog>
-
-<dialog id="shortPlayer" aria-labelledby="shortName" aria-describedby="shortTopic">
-  <div class="sf-shell">
-    <header class="sf-head">
-      <button type="button" class="sf-close" id="shortClose" aria-label="닫고 목록으로 돌아가기" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg>목록</button>
-      <strong>부기 숏폼</strong><button type="button" hidden id="shortSound">소리 켜기</button><span id="shortCount"></span>
-      <button type="button" id="shortInfo" aria-expanded="false" aria-controls="shortSide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M4 5h16v12H9l-5 4Zm4 4h8m-8 4h5"/></svg>대사</button>
-    </header>
-    <div class="sf-screen">
-      <video id="shortMedia" playsinline preload="none" controls controlslist="noremoteplayback"></video>
-      <button id="shortRetry" type="button" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M8 5 19 12 8 19Z"/></svg><span>재생</span></button>
-    </div>
-    <div id="shortSide">
-      <div class="sf-text">
-        <p id="shortLabel"></p>
-        <h2 id="shortName" aria-live="polite"></h2>
-        <p id="shortTopic"></p>
-      </div>
-      <div class="sf-cue" id="shortCue" aria-label="대사를 누르면 해당 장면으로 이동합니다"></div>
-      <div class="sf-actions">
-        <button id="shortCopy" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M9 8H5v13h14V8h-4m-3 6V2m-4 4 4-4 4 4"/></svg><span>링크 복사</span></button>
-        <a download id="shortSave"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>MP4 저장</a>
-      </div>
-      <a id="shortTry" href="../promo/experience/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M12 6C8 3 5 3 2 4v15c3-1 6-1 10 1 4-2 7-2 10-1V4c-4-1-7-1-10 2v14"/></svg>부기 체험하기<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-    </div>
-    <footer class="sf-foot">
-      <button type="button" id="shortPrev" aria-label="이전 숏폼"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>이전</button>
-      <button type="button" id="shortToggle" aria-label="일시 정지"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" aria-hidden="true"><path d="M8 6v12m8-12v12"/></svg></button>
-      <button type="button" id="shortNext" aria-label="다음 숏폼">다음<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-      <button type="button" id="shortLoop" aria-pressed="false" title="한 편만 반복하기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h13m-4-4 4 4-4 4m4 3v2a3 3 0 0 1-3 3H4m4 4-4-4 4-4"/></svg><span>이어 보기</span></button>
-    </footer>
-  </div>
-</dialog>
-
-<script src="shorts.js?v=b8b82cfcbafc"></script>
-<script src="classroom/catalog.js?v=b8b82cfcbafc"></script>
-<script src="app.js?v=b8b82cfcbafc"></script>
+<dialog id="download" aria-labelledby="downloadTitle"><form method="dialog"><h2 id="downloadTitle">내려받기</h2><button aria-label="닫기" autofocus><i data-i="close"></i></button></form><div id="dlContent"></div></dialog>
+<div id="toast" role="status" hidden></div>
 </body></html>
