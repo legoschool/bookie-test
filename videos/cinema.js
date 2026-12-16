@@ -200,8 +200,8 @@ function download(m){
   const a=document.createElement('a');a.innerHTML=icon(k)+'<span>'+esc(role)+'<small>'+esc(info)+'</small></span><i>'+icon('save')+'</i>'
   a.dataset.file=slug;saveAs(a,m,role,url,ext);area.append(a)
  }
- add('원본 MP4','검색 안내를 붙이기 전'+(m.originalSize?' · '+bytes(m.originalSize):''),m.original,'mp4','movie','original')
- add('홍보용 MP4','마지막에 ‘부기독서’ 검색 안내 포함'+(m.bytes?' · '+bytes(m.bytes):''),m.src,'mp4','play','promo')
+ add('원본 MP4',(m.short?'길 안내와 검색 안내를 붙이기 전':'검색 안내를 붙이기 전')+(m.originalSize?' · '+bytes(m.originalSize):''),m.original,'mp4','movie','original')
+ add('홍보용 MP4',(m.short?'마지막에 길 안내와 ‘부기독서’ 검색 안내 포함':'마지막에 ‘부기독서’ 검색 안내 포함')+(m.bytes?' · '+bytes(m.bytes):''),m.src,'mp4','play','promo')
  if(!m.part)add('표지 이미지','JPG',m.cover,'jpg','image','poster')
  add(m.part||m.archive?'검색 안내 자막':'홍보용 자막','한국어 · SRT',m.sub,'srt','cc','sub')
  dl.showModal()
