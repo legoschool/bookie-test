@@ -21,7 +21,8 @@ const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(['play','pau
 const text=(el,k,t)=>el.innerHTML=icon(k)+esc(t)
 $$('[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i))
 if(location.protocol==='file:')document.addEventListener('click',e=>{const a=e.target.closest('a[download]');if(a){a.target='_blank';a.rel='noopener'}},true)
-const reduce=matchMedia('(prefers-reduced-motion:reduce)'),noPreview=reduce.matches||navigator.connection?.saveData
+// 윈도우 「애니메이션 효과」 설정과 관계없이 움직임을 켠다. 추천 멈추기 단추로 멈춘다.
+const reduce={matches:false},noPreview=!!navigator.connection?.saveData
 const sec=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'),len=n=>sec(Math.round(n))
 const safe=t=>t.replace(/[\\?*:|"<>/]/g,'').trim()
 const bytes=n=>(n/1048576).toFixed(1)+' MB'

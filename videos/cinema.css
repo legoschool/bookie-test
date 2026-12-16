@@ -141,7 +141,6 @@ dialog::backdrop{background:#020a08ee;backdrop-filter:blur(18px)}
 @media(max-width:540px){.rail{--number:1.66}.rail.tall{--number:2.38}#tiles,#tiles.tall{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:355px){nav{gap:15px}nav a{font-size:15px}#top{gap:0 5px}.exit{font-size:13px}.tile .note{font-size:12px}.kicker{font-size:12px}.line h2{font-size:18px}.switch{right:9px}.brand b{font-size:17px}footer{gap:10px}.transport button{font-size:13px}}
 @media(max-height:520px) and (orientation:landscape){#player .box{display:grid;grid-template-columns:minmax(0,1fr) 250px;height:100dvh;width:100%;grid-template-rows:46px 1fr;min-height:0;padding:0}.playtop{padding-top:0}#player #stage:not(:fullscreen){aspect-ratio:auto;height:auto;min-height:0}#stage #movie{max-height:calc(100dvh - 46px)}#player .vert #stage #reel{max-height:100%;height:100%;width:auto}#details{padding:12px}#name{font-size:17px}#mobileNav{top:9px}.spaced>a,.spaced>button,.transport button{font-size:12px;gap:3px;padding:6px}.playtop button{height:38px}}
-@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 
 /* Preserve cover text and the aspect ratio of each master. */
