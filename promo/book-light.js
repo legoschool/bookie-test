@@ -89,7 +89,8 @@
   }
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let choice, enabled = !reduce.matches;
+  const always = hero.dataset.motion === 'on';
+  let choice, enabled = always || !reduce.matches;
   let ready=false, visible=true, running=false, lids=[];
   const modal = () => document.querySelector('#loopPlayer:not([hidden]),dialog[open]');
   const timers = [0,0], frames = [0,0];
@@ -140,7 +141,7 @@
     hero.classList.toggle('story-chosen',enabled);
     sync();
   });
-  reduce.addEventListener?.('change',()=>{enabled=!reduce.matches && choice!=='off';sync()});
+  reduce.addEventListener?.('change',()=>{enabled=(always || !reduce.matches) && choice!=='off';sync()});
   document.addEventListener('visibilitychange',sync);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(host);

@@ -7,7 +7,7 @@
   const play=$('#frontPlay'), cover=$('#frontCover'), volume=$('#frontSound');
   const time=$('#frontElapsed'), seek=$('#frontSeek'), expand=$('#frontExpand');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  const restricted=()=>reduce.matches||!!navigator.connection?.saveData;
+  const restricted=()=>(reduce.matches&&hero.dataset.motion!=='on')||!!navigator.connection?.saveData;
   const modal=()=>!!document.querySelector('dialog[open],#loopPlayer:not([hidden])');
   const hidden=()=>document.hidden||modal();
   let inView=false, stopped=false, denied=false, requested=false, retrying=false, drag=false;

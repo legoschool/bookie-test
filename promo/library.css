@@ -172,7 +172,7 @@ main.wrap .btn:hover{background:#275f47}
  .buy-strip a,.fee-actions a:first-child{padding:9px}
  .fee-ask .fee-top{gap:4px}
 }
-@media(prefers-reduced-motion:reduce){.sample-turn,.panel:not([hidden]){animation:none!important}.shelf-map a{transition:none}}
+@media(prefers-reduced-motion:reduce){.shelf-welcome:not(.is-reading) .sample-turn,.panel:not([hidden]){animation:none!important}.shelf-map a{transition:none}}
 
 
 .phone-price{display:none}

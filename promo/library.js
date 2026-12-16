@@ -61,7 +61,7 @@
  if(!deck || !film || !window.IntersectionObserver)return;
  let seen=false;
  const sync=()=>{
-   const active=seen&&!document.hidden&&!reduce.matches&&!hero.classList.contains('story-still')&&
+   const active=seen&&!document.hidden&&(!reduce.matches||hero.dataset.motion==='on')&&!hero.classList.contains('story-still')&&
      !$('#p-web').hidden&&!$('dialog[open],#loopPlayer:not([hidden])')&&!navigator.connection?.saveData;
    deck.classList.toggle('is-reading',active);
    if(active && !hero.hasAttribute('data-feature-active')){film.muted=true;film.play().catch(()=>{});}
