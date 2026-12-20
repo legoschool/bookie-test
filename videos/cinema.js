@@ -153,12 +153,11 @@ const filmText=new Map(films.map(m=>{
 }))
 function list(){
  off()
- const raw=searchText(query.value),related=raw==='단문화',val=related?'다문화':raw
- $('#related').hidden=!related
+ const val=searchText(query.value).replaceAll('단문화','다문화')
  const style=styles.find(x=>x[0]===medium.value)
  matches=sets.get(category).filter(m=>(!medium.value||m.format===medium.value||style?.[2].test(m.format))&&(!who.value||m.to==='all'||m.to.split(' ').includes(who.value))&&(!val||filmText.get(m.key).includes(val)))
  if(val&&!order.value){
-  const first={'어휘력진단':'words','어휘진단':'words','어려운단어':'read-word','모르는단어':'read-word','어려운낱말':'read-word','낱말뜻풀이':'read-word','다문화':'bridge','다문화읽기':'bridge','다국어':'languages','글쓰기공방':'workshop','이야기공방':'workshop','수업커스텀':'prepare','교사수업커스텀':'prepare','선생님수업커스텀':'prepare','교사맞춤수업':'prepare','맞춤수업':'prepare','수업편집':'prepare','수업설계':'prepare','수업설정':'prepare','수업맞춤설정':'prepare','활동지수정':'prepare'}
+  const first={'어휘력진단':'words','어휘진단':'words','어려운단어':'read-word','모르는단어':'read-word','어려운낱말':'read-word','낱말뜻풀이':'read-word','다문화':'bridge','다문화읽기':'bridge','다국어':'bridge','나란히보기':'bridge','다국어읽기':'bridge','다문화친구들':'bridge','베트남어':'bridge','다문화수업':'bridge','한국어배우기':'bridge','글쓰기공방':'workshop','이야기공방':'workshop','수업커스텀':'prepare','교사수업커스텀':'prepare','선생님수업커스텀':'prepare','교사맞춤수업':'prepare','맞춤수업':'prepare','수업편집':'prepare','수업설계':'prepare','수업설정':'prepare','수업맞춤설정':'prepare','활동지수정':'prepare'}
   const n=matches.findIndex(m=>m.key===first[val])
   if(n>0)matches.unshift(...matches.splice(n,1))
  }
@@ -232,7 +231,7 @@ function chapters(x,ci){
  'read-word':[[3,'밑줄 누르기'],[4,'시합의 뜻']],
  quiet:[[2,'낱말 뜻풀이'],[6,'어휘력 진단'],[8,'책 속 낱말']],
  languages:[[1,'언어 선택'],[3,'나란히 보기'],[7,'낱말 뜻풀이']],
- student:[[1,'로그인'],[6,'나의 책상'],[9,'활동 제출'],[13,'다시 쓰기']],workshop:[[1,'작품 시작'],[5,'첫 문장 쓰기'],[7,'그림 넣기'],[8,'낱말 풀이'],[10,'공개 범위'],[13,'교사 승인']],admin:[[1,'권한'],[4,'학교 현황'],[8,'우리 반'],[10,'교육청']],prepare:[[1,'책 정하기'],[3,'수업 만들기'],[4,'수업 구성'],[6,'활동지 수정'],[8,'학급에 적용'],[9,'학생에게 배포']],trace:[[1,'기록'],[4,'한마디'],[7,'고친 답']],words:[[1,'일반 진단'],[2,'쉬운 진단'],[4,'결과 확인'],[5,'책 속 낱말'],[7,'밑줄 누르기']],bridge:[[2,'언어 선택'],[3,'나란히 보기'],[6,'한 줄씩 읽기']]};
+ student:[[1,'로그인'],[6,'나의 책상'],[9,'활동 제출'],[13,'다시 쓰기']],workshop:[[1,'작품 시작'],[5,'첫 문장 쓰기'],[7,'그림 넣기'],[8,'낱말 풀이'],[10,'공개 범위'],[13,'교사 승인']],admin:[[1,'권한'],[4,'학교 현황'],[8,'우리 반'],[10,'교육청']],prepare:[[1,'책 정하기'],[3,'수업 만들기'],[4,'수업 구성'],[6,'활동지 수정'],[8,'학급에 적용'],[9,'학생에게 배포']],trace:[[1,'기록'],[4,'한마디'],[7,'고친 답']],words:[[1,'일반 진단'],[2,'쉬운 진단'],[4,'결과 확인'],[5,'책 속 낱말'],[7,'밑줄 누르기']],bridge:[[0,"린의 첫 수업"],[4,"선생님의 고민"],[6,"베트남어 선택"],[8,"나란히 보기"],[11,"베트남어로 읽기"],[13,"한국어로 읽기"],[15,"시합의 뜻"],[17,"쉬는 시간"]]};
  return (special[k]||[]).map(([i,s])=>[x.script[i][0],s]);
 }
 
