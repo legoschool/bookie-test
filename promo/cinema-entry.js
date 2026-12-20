@@ -85,7 +85,7 @@
     chosen.setAttribute('aria-current','true');
     if(cue.clientHeight&&cue.scrollHeight>cue.clientHeight&&!cue.matches(':hover,:focus-within')){
       const rect=chosen.getBoundingClientRect(),frame=cue.getBoundingClientRect();
-      if(rect.top<frame.top||rect.bottom>frame.bottom)cue.scrollTop+=rect.top-frame.top-24;
+      if(rect.top<frame.top||rect.bottom>frame.bottom)cue.scrollTop+=rect.top-frame.top-Math.max(0,Math.min(24,(cue.clientHeight-rect.height)/2));
     }
   }
   function setFilm(index){
@@ -252,3 +252,11 @@
   },{passive:true});
   window.BookieShorts={open,has:k=>byKey.has(k),close};
 })();
+
+document.getElementById('show-menu')?.addEventListener('click',()=>requestAnimationFrame(()=>{
+ const list=document.getElementById('shelf-list'),tabs=document.querySelector('nav.tabs');
+ if(!list || !tabs || list.hidden)return;
+ if(list.getBoundingClientRect().bottom>innerHeight-8) window.scrollBy({top:tabs.getBoundingClientRect().top,behavior:'instant'});
+ list.scrollTop=0;
+}));
+

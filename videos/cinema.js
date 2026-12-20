@@ -147,17 +147,24 @@ for(const s of [...new Set(films.map(m=>m.format))].sort((a,b)=>a.localeCompare(
 medium.append(genre,detail)
 const searchText=t=>t.normalize('NFC').toLowerCase().replace(/[\s.,·‘’“”『』「」?!'"]/g,'')
 const filmText=new Map(films.map(m=>{
- const props=[m.title,m.topic,m.feature,m.cardLabel,m.style,m.format,m.group,m.blurb].filter(Boolean).map(searchText)
+ const props=[m.title,m.topic,m.feature,m.cardLabel,m.style,m.format,m.group,m.blurb,...(m.keywords||[])].filter(Boolean).map(searchText)
  const dialogue=(m.script||[]).filter(([,s])=>!s.includes('‘부기독서’를 검색하세요')).map(([,s])=>s).join(' ')
  return [m.key,[...props,searchText(dialogue)].join('|')]
 }))
 function list(){
- off();const val=searchText(query.value)
+ off()
+ const raw=searchText(query.value),related=raw==='단문화',val=related?'다문화':raw
+ $('#related').hidden=!related
  const style=styles.find(x=>x[0]===medium.value)
  matches=sets.get(category).filter(m=>(!medium.value||m.format===medium.value||style?.[2].test(m.format))&&(!who.value||m.to==='all'||m.to.split(' ').includes(who.value))&&(!val||filmText.get(m.key).includes(val)))
+ if(val&&!order.value){
+  const first={'어휘력진단':'words','어휘진단':'words','어려운단어':'read-word','모르는단어':'read-word','어려운낱말':'read-word','낱말뜻풀이':'read-word','다문화':'bridge','다문화읽기':'bridge','다국어':'languages','글쓰기공방':'workshop','이야기공방':'workshop','수업커스텀':'prepare','교사수업커스텀':'prepare','선생님수업커스텀':'prepare','교사맞춤수업':'prepare','맞춤수업':'prepare','수업편집':'prepare','수업설계':'prepare','수업설정':'prepare','수업맞춤설정':'prepare','활동지수정':'prepare'}
+  const n=matches.findIndex(m=>m.key===first[val])
+  if(n>0)matches.unshift(...matches.splice(n,1))
+ }
  if(order.value)matches.sort((a,b)=>order.value==='name'?a.title.localeCompare(b.title,'ko'):(order.value==='short'?1:-1)*(a.dur-b.dur))
  for(let b of $$('#chips button'))b.setAttribute('aria-pressed',b.dataset.val===category)
- $('#found').textContent=matches.length+'편 · '+(Math.floor(matches.reduce((t,x)=>t+x.dur,0)/60)||'1분 미만').toString().replace(/^\d+$/,n=>n+'분')
+ $('#found').textContent=!matches.length?'0편':matches.length+'편 · '+(Math.floor(matches.reduce((t,x)=>t+x.dur,0)/60)||'1분 미만').toString().replace(/^\d+$/,n=>n+'분')
  $('#nohits').hidden=!!matches.length;$('#multi').hidden=!matches.length
  if(category==='all'&&!order.value&&!query.value){
   let a=matches.filter(m=>m.portrait&&!m.readingSeries),b=matches.filter(m=>!m.portrait),mixed=matches.filter(m=>m.readingSeries)
@@ -203,7 +210,7 @@ function download(m){
  add('원본 MP4',(m.short&&!m.readingSeries?'길 안내와 검색 안내를 붙이기 전':'검색 안내를 붙이기 전')+(m.originalSize?' · '+bytes(m.originalSize):''),m.original,'mp4','movie','original')
  add('홍보용 MP4',(m.short&&!m.readingSeries?'마지막에 길 안내와 ‘부기독서’ 검색 안내 포함':'마지막에 ‘부기독서’ 검색 안내 포함')+(m.bytes?' · '+bytes(m.bytes):''),m.src,'mp4','play','promo')
  if(!m.part)add('표지 이미지','JPG',m.cover,'jpg','image','poster')
- add(m.part||m.archive?'검색 안내 자막':'홍보용 자막','한국어 · SRT',m.sub,'srt','cc','sub')
+ add(m.part||!m.script?.length?'검색 안내 자막':'홍보용 자막','한국어 · SRT',m.sub,'srt','cc','sub')
  dl.showModal()
 }
 dl.addEventListener('close',()=>{if(resume&&dialog.open)movie.play().catch(()=>{});runClock()})
@@ -213,7 +220,7 @@ dl.onclick=e=>{if(e.target===dl&&e.target.getBoundingClientRect().x>e.clientX||e
 const alias={'howto-teacher':'mentor','guide-teacher':'mentor','book-prince':'prince','book-anne':'anne','book-tokki':'tokki','short-motion':'motion','short-word':'shortword','short-heart':'heart','short-clay':'clay','howto-student':'student','guide-student':'student','guide-admin':'admin','guide-story':'workshop'};
 function chapters(x,ci){
  const k=x.key;
- if(k==='mainfilm')return [[0,'다섯 고비'],[97.792,'학생의 독서'],[150.875,'교사의 수업'],[263.917,'시범 사용 기록']];
+ if(k==='mainfilm')return [[0,'다섯 고비'],[21.417,'학년별 추천 도서'],[26.417,'어휘력 진단'],[37.875,'낱말 뜻풀이'],[59.708,'두 언어로 읽기'],[97.792,'학생의 독서'],[123.542,'책갈피 만들기'],[150.875,'교사의 수업'],[158.708,'AI 수업 설계'],[184.958,'활동지 수정'],[226.583,'이야기 공방'],[263.917,'시범 사용 기록']];
  if(k==='mentor'){
  if(ci===2)return [[0,'설정'],[12.9,'아래로 이동'],[17.6,'PIN 입력']];
  if(ci===3)return [[0,'부기 앱'],[11.7,'회원가입'],[29.35,'PIN 입력']];
@@ -221,7 +228,11 @@ function chapters(x,ci){
  if(!ci)a.push([81.7,'구글 가입'],[106.2,'학급 관리'],[135.35,'어휘 진단'],[146.75,'수업 준비'],[177.9,'활동 시연'],[x.script[41][0],'피드백']);return a;
  }
  if(k==='trial')return [[0,'결승선'],[5.42,'재판 시작'],[23.95,'투표'],[41.2,'본문 확인'],[55.8,'생각 나누기']];
- const special={student:[[1,'로그인'],[6,'나의 책상'],[9,'활동 제출'],[13,'다시 쓰기']],workshop:[[1,'작품 시작'],[5,'글과 그림'],[10,'공개'],[13,'교사 메뉴']],admin:[[1,'권한'],[4,'학교 현황'],[8,'우리 반'],[10,'교육청']],prepare:[[1,'책 정하기'],[3,'수업 만들기'],[6,'활동지'],[8,'적용과 배포']],trace:[[1,'기록'],[4,'한마디'],[7,'고친 답']],words:[[1,'일반 진단'],[2,'쉬운 진단'],[5,'책 낱말 확인']],bridge:[[2,'언어 선택'],[4,'나란히 보기'],[6,'한 줄씩 읽기']]};
+ const special={
+ 'read-word':[[3,'밑줄 누르기'],[4,'시합의 뜻']],
+ quiet:[[2,'낱말 뜻풀이'],[6,'어휘력 진단'],[8,'책 속 낱말']],
+ languages:[[1,'언어 선택'],[3,'나란히 보기'],[7,'낱말 뜻풀이']],
+ student:[[1,'로그인'],[6,'나의 책상'],[9,'활동 제출'],[13,'다시 쓰기']],workshop:[[1,'작품 시작'],[5,'첫 문장 쓰기'],[7,'그림 넣기'],[8,'낱말 풀이'],[10,'공개 범위'],[13,'교사 승인']],admin:[[1,'권한'],[4,'학교 현황'],[8,'우리 반'],[10,'교육청']],prepare:[[1,'책 정하기'],[3,'수업 만들기'],[4,'수업 구성'],[6,'활동지 수정'],[8,'학급에 적용'],[9,'학생에게 배포']],trace:[[1,'기록'],[4,'한마디'],[7,'고친 답']],words:[[1,'일반 진단'],[2,'쉬운 진단'],[4,'결과 확인'],[5,'책 속 낱말'],[7,'밑줄 누르기']],bridge:[[2,'언어 선택'],[3,'나란히 보기'],[6,'한 줄씩 읽기']]};
  return (special[k]||[]).map(([i,s])=>[x.script[i][0],s]);
 }
 
@@ -231,7 +242,7 @@ const guideNames=['전체 안내','가입과 PIN','이미 가입한 선생님','
 const bonusPaths=['','../../bookie-films-3/bonus/howto-teacher.mp4','../../bookie-films-4/bonus/PinOnly.mp4','../../bookie-films-2/bonus/JoinOnly.mp4']
 const guidePaths=['','../promo/video/howto-teacher.mp4','theater/PinOnly.mp4','theater/JoinOnly.mp4']
 const at=(n,t)=>{let b=document.createElement('button');b.innerHTML='<time>'+sec(n)+'</time> '+esc(t)
- b.onclick=()=>{movie.currentTime=n;movie.play().catch(()=>{});$('#details').scrollTop=0};return b}
+ b.onclick=()=>{const args=new URLSearchParams(location.hash.slice(1));args.set('t',n);history.replaceState(history.state,'','#'+args);text($('#copy'),'share','링크 복사');movie.currentTime=n;movie.play().catch(()=>{});$('#details').scrollTop=0};return b}
 function controls(){
  const a=$('#repeat'),b=$('#mute')
  text(a,'loop',mode==='one'?'한 편 반복':'연속 재생')
@@ -261,8 +272,8 @@ function configure(m){
  b.onclick=()=>{guide=i;loadFilm(0,0,true)};gs.append(b)})
  }
  for(const [n,t]of chapters(m,guide))ch.append(at(n,t))
- $('#transcript').open=false;$('#transcript').hidden=!!guide||!!m.archive
- if(!guide&&!m.archive)for(const [n,t] of m.script)lines.append(at(n,t))
+ $('#transcript').open=false;$('#transcript').hidden=!!guide||!m.script?.length
+ if(!guide&&m.script?.length)for(const [n,t] of m.script)lines.append(at(n,t))
  $('#save').hidden=false
  $('#try').textContent='부기 체험관'
  if(['mentor','teacher','prepare','trace','admin','question','words','reasons','year'].includes(m.key)){

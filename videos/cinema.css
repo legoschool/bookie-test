@@ -190,3 +190,54 @@ dialog::backdrop{background:#020a08ee;backdrop-filter:blur(18px)}
 }
 
 .tile.upright[data-time-top] .frame .dur { top: 3%; bottom: auto; right: 5%; }
+
+/* 가로폰과 세로 태블릿의 숏폼 재생 영역과 탐색 단추를 분리한다. */
+@media (min-width:731px) and (max-width:900px) and (min-height:521px) {
+  #player .vert #stage:not(:fullscreen) { justify-content:center }
+  #player .vert #stage:not(:fullscreen) #reel { width:min(100% - 56px, (100dvh - 98px)*.5625); margin-right:56px }
+  #player .vert #arrows { right:4px }
+  #player .vert #arrows button { width:44px;height:44px }
+}
+@media (orientation:landscape) and (max-height:520px) {
+  #player .box { grid-template-rows:46px minmax(0,1fr);gap:0 10px }
+  #player .vert #stage:not(:fullscreen) { justify-content:center }
+  #player .vert #stage:not(:fullscreen) #reel { margin-right:0 }
+  #player .vert #arrows { right:5%;left:auto }
+  #player .vert #arrows button { width:44px;height:44px }
+  #player .vert #stage:not(:fullscreen) #movie:paused:not(:fullscreen) { object-position:50% 0;object-view-box:inset(0 0 -18% 0) }
+  #player #details { min-height:0 }
+  #download { width:min(94vw,740px);padding:12px 16px; max-height:96dvh }
+  #download form { position:sticky;top:-12px;z-index:1;background:#17352c }
+  #download form h2 { font-size:19px }
+  #dlContent { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px }
+  #dlContent>div { grid-column:1/-1;padding:5px 0;gap:10px }
+  #dlContent img { width:46px;height:40px }
+  #dlContent b { font-size:16px }
+  #dlContent a { margin:0;gap:7px;padding:9px;min-height:58px;font-size:15px }
+  #dlContent small { font-size:13px;line-height:1.37 }
+}
+@media (max-width:360px) and (orientation:portrait) {
+  #download { padding:14px }
+  #dlContent>div { gap:10px;padding:11px 0 }
+  #dlContent img { width:64px;height:57px }
+  #dlContent a { padding:10px;gap:8px }
+}
+
+/* 세로 태블릿의 가로 영상은 화면 너비를 쓰고 안내와 대사를 아래에 둔다. */
+@media (orientation:portrait) and (min-width:731px) and (max-width:1100px) {
+  #player .box:not(.vert) { width:min(98vw,1060px);height:100dvh;min-height:0;grid-template-columns:100%;grid-template-rows:54px min(55.125vw,52dvh) minmax(0,1fr);gap:6px;padding:0 0 max(8px,env(safe-area-inset-bottom)) }
+  #player .box:not(.vert) .playtop { padding:4px 10px }
+  #player .box:not(.vert) #stage:not(:fullscreen) #arrows { display:none }
+  #player .box:not(.vert) #details { position:relative;min-height:0; padding:16px 20px }
+  #player .box:not(.vert) #mobileNav { display:flex; gap:6px; position:absolute;top:18px;right:16px }
+  #player .box:not(.vert) #mobileNav button { width:46px;height:46px;background:#ffffff1b }
+  #player .box:not(.vert) #mobileNav .pos { display:none }
+  #player .box:not(.vert) :is(#name,.topline) { max-width:calc(100% - 114px) }
+  #player .box:not(.vert) #name { font-size:22px }
+  #player .box:not(.vert) #about { margin:6px 0 12px }
+  #player .box:not(.vert) #extra { margin-top:12px;padding-top:10px }
+}
+
+#related{color:var(--sun);font-size:15px;line-height:1.6;margin:14px 0 0;word-break:keep-all}
+#chapters button,#lines button{min-height:44px}
+#chapters button:focus-visible,#lines button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
