@@ -8,7 +8,7 @@
 <meta name="description" content="부기 독서수업을 숏폼, 동화, 수업 시연으로 만나세요. 원하는 영상의 원본과 홍보용 영상, 표지, 자막을 저장할 수 있습니다.">
 
 <link rel="stylesheet" href="cinema.css?v=1e336446dc1c">
-<script defer src="cinema-data.js?v=b6e33f59cf8f"></script><script defer src="cinema.js?v=be9a57813c53"></script>
+<script defer src="cinema-data.js?v=b6e33f59cf8f"></script><script defer src="cinema.js?v=5fede857c614"></script>
 <style id="classStories">.bk-picks{--bk-space:clamp(12px,1.4vw,22px);--bk-fg:#193c30;--bk-muted:#536b5e;--bk-accent:#14553c;--bk-font:Jalnan,sans-serif;margin:10px 0 26px;color:var(--bk-fg);text-align:left}
 #home .bk-picks{--bk-fg:#fff9e8;--bk-muted:#bbd0c2;--bk-accent:#ffd377;margin:0;padding:clamp(19px,2.35vw,40px) var(--gut) clamp(28px,3vw,50px);background:linear-gradient(155deg,#173d30 0%,#091915 73%)}
 .bk-picks .bk-top{display:flex;gap:12px;justify-content:space-between;align-items:center;margin:0 0 16px}
@@ -56,6 +56,8 @@
 @media(max-width:372px){.bk-picks .bk-text,.bk-picks .bk-book:nth-child(-n+2) .bk-text{font-size:14px;gap:4px}.bk-picks .bk-top h2{font-size:17px}.bk-picks .bk-all strong{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.bk-picks .bk-image img{transition:none}}
 @media(min-width:821px){.bk-picks .bk-row{grid-template-columns:repeat(2,minmax(0,.748fr)) repeat(3,minmax(0,1fr))}.bk-picks .bk-text{gap:5px}.bk-picks .bk-book:nth-child(n+3) img{object-position:15% center}} @media(min-width:821px) and (max-width:1260px){.bk-picks .bk-book:nth-child(-n+2) time{display:none}} @media(max-width:600px){.bk-picks .bk-book:nth-child(-n+2) img{object-position:50% 12%}}
+@media(max-width:372px){.bk-picks .bk-all strong{font-size:13px;letter-spacing:-.04em}}
+.bk-picks .bk-all strong{word-break:keep-all;text-wrap:balance}
 </style></head>
 <body>
 <header id="top">
@@ -68,7 +70,7 @@
 <button id="find" aria-label="영상 검색" aria-keyshortcuts="/" title="영상 검색 (/)"><i data-i="find"></i></button>
 <a class="exit" href="../promo/index.html#video">홍보 자료실<i data-i="out"></i></a>
 </header>
-<main id="home"><section class="bk-picks" aria-labelledby="pickHeading"><div class="bk-top"><h2 id="pickHeading">우리 반 독서 이야기</h2><a class="bk-more" href="#all">전체 보기</a></div><div class="bk-row"><button class="bk-book" type="button" data-pick="read-first" aria-label="1편 읽고 쌓는 배경지식, 쓰기 전에, 한 쪽부터 재생" aria-haspopup="dialog" title="쓰기 전에, 한 쪽부터"><span class="bk-image"><img src="cinema/posters/read-first.jpg" alt="" decoding="async"></span><span class="bk-text"><b>01</b>읽고 쌓는 배경지식<time>0:39</time></span></button><button class="bk-book" type="button" data-pick="read-together" aria-label="2편 함께 읽는 우리 반, 우리 반에서는, 제비처럼 재생" aria-haspopup="dialog" title="우리 반에서는, 제비처럼"><span class="bk-image"><img src="cinema/posters/read-together.jpg" alt="" decoding="async"></span><span class="bk-text"><b>02</b>함께 읽는 우리 반<time>0:35</time></span></button><button class="bk-book" type="button" data-pick="words" aria-label="3편 어휘력 진단, 이 책, 바꿔도 돼요? 재생" aria-haspopup="dialog" title="이 책, 바꿔도 돼요?"><span class="bk-image"><img src="cinema/posters/words-shelf.jpg?v=ff87d91dea21" alt="" decoding="async"></span><span class="bk-text"><b>03</b>어휘력 진단<time>1:02</time></span></button><button class="bk-book" type="button" data-pick="quiet" aria-label="4편 어려운 낱말, 곰이 귓속말을 한다고? 재생" aria-haspopup="dialog" title="곰이 귓속말을 한다고?"><span class="bk-image"><img src="classroom/quiet.jpg?v=6579eeccedaa" alt="" decoding="async"></span><span class="bk-text"><b>04</b>어려운 낱말<time>0:58</time></span></button><button class="bk-book" type="button" data-pick="bridge" aria-label="5편 다문화 읽기, 우리도 달리기 시합할래? 재생" aria-haspopup="dialog" title="우리도 달리기 시합할래?"><span class="bk-image"><img src="classroom/bridge.jpg?v=4a03d96675f4" alt="" decoding="async"></span><span class="bk-text"><b>05</b>다문화 읽기<time>1:16</time></span></button><button class="bk-book" type="button" data-pick="workshop" aria-label="6편 글쓰기 공방, 재밌었다. 끝? 재생" aria-haspopup="dialog" title="재밌었다. 끝?"><span class="bk-image"><img src="classroom/workshop.jpg?v=674ed7dd3252" alt="" decoding="async"></span><span class="bk-text"><b>06</b>글쓰기 공방<time>1:00</time></span></button><button class="bk-book" type="button" data-pick="prepare" aria-label="7편 수업 맞춤 설정, 어제 내 질문이잖아요! 재생" aria-haspopup="dialog" title="어제 내 질문이잖아요!"><span class="bk-image"><img src="classroom/prepare.jpg?v=fd06b88fa98e" alt="" decoding="async"></span><span class="bk-text"><b>07</b>수업 맞춤 설정<time>1:06</time></span></button><button type="button" class="bk-all" aria-haspopup="dialog" data-pick="all"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 7q-3-2-3 2v30q0 4 3 2l24-15q3-2 0-4z"/><rect x="39" y="7" width="4" height="34" rx="2"/></svg><strong>7편 이어 보기</strong><small>처음부터 연속 재생</small></button></div></section>
+<main id="home"><section class="bk-picks" aria-labelledby="pickHeading"><div class="bk-top"><h2 id="pickHeading">우리 반 독서 이야기</h2><a class="bk-more" href="#all">전체 보기</a></div><div class="bk-row"><button class="bk-book" type="button" data-pick="read-first" aria-label="읽고 쌓는 배경지식, 쓰기 전에, 한 쪽부터 재생" aria-haspopup="dialog" title="쓰기 전에, 한 쪽부터"><span class="bk-image"><img src="cinema/posters/read-first.jpg" alt="" decoding="async"></span><span class="bk-text">읽고 쌓는 배경지식<time>0:39</time></span></button><button class="bk-book" type="button" data-pick="read-together" aria-label="함께 읽는 우리 반, 우리 반에서는, 제비처럼 재생" aria-haspopup="dialog" title="우리 반에서는, 제비처럼"><span class="bk-image"><img src="cinema/posters/read-together.jpg" alt="" decoding="async"></span><span class="bk-text">함께 읽는 우리 반<time>0:35</time></span></button><button class="bk-book" type="button" data-pick="words" aria-label="어휘력 진단, 이 책, 바꿔도 돼요? 재생" aria-haspopup="dialog" title="이 책, 바꿔도 돼요?"><span class="bk-image"><img src="cinema/posters/words-shelf.jpg?v=ff87d91dea21" alt="" decoding="async"></span><span class="bk-text">어휘력 진단<time>1:02</time></span></button><button class="bk-book" type="button" data-pick="quiet" aria-label="어려운 낱말, 곰이 귓속말을 한다고? 재생" aria-haspopup="dialog" title="곰이 귓속말을 한다고?"><span class="bk-image"><img src="classroom/quiet.jpg?v=6579eeccedaa" alt="" decoding="async"></span><span class="bk-text">어려운 낱말<time>0:58</time></span></button><button class="bk-book" type="button" data-pick="bridge" aria-label="다문화 읽기, 우리도 달리기 시합할래? 재생" aria-haspopup="dialog" title="우리도 달리기 시합할래?"><span class="bk-image"><img src="classroom/bridge.jpg?v=4a03d96675f4" alt="" decoding="async"></span><span class="bk-text">다문화 읽기<time>1:16</time></span></button><button class="bk-book" type="button" data-pick="workshop" aria-label="글쓰기 공방, 재밌었다. 끝? 재생" aria-haspopup="dialog" title="재밌었다. 끝?"><span class="bk-image"><img src="classroom/workshop.jpg?v=674ed7dd3252" alt="" decoding="async"></span><span class="bk-text">글쓰기 공방<time>1:00</time></span></button><button class="bk-book" type="button" data-pick="prepare" aria-label="수업 맞춤 설정, 어제 내 질문이잖아요! 재생" aria-haspopup="dialog" title="어제 내 질문이잖아요!"><span class="bk-image"><img src="classroom/prepare.jpg?v=fd06b88fa98e" alt="" decoding="async"></span><span class="bk-text">수업 맞춤 설정<time>1:06</time></span></button><button type="button" class="bk-all" title="우리 반 독서 이야기 처음부터 이어 보기" aria-haspopup="dialog" data-pick="all"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 7q-3-2-3 2v30q0 4 3 2l24-15q3-2 0-4z"/><rect x="39" y="7" width="4" height="34" rx="2"/></svg><strong>이야기 이어 보기</strong></button></div></section>
 <section id="feature" aria-label="추천 영상" aria-roledescription="회전 슬라이드">
 <div class="vista" id="vista"></div><div class="shade"></div>
 <div class="heroIn">
@@ -81,7 +83,7 @@
 </main>
 <main id="all" hidden>
 <div class="collection">
-<div class="line"><h1>모아보기 <small id="count"></small></h1><label class="search"><i data-i="find"></i><input id="query" type="search" placeholder="제목, 기능, 형식, 대사 검색" aria-label="제목, 기능, 형식, 대사 검색" autocomplete="off"></label></div>
+<div class="line"><h1>모아보기</h1><label class="search"><i data-i="find"></i><input id="query" type="search" placeholder="제목, 기능, 형식, 대사 검색" aria-label="제목, 기능, 형식, 대사 검색" autocomplete="off"></label></div>
 <div class="toolbar">
 <div id="chips" role="group" aria-label="영상 종류"></div>
 <div class="sorts">
@@ -98,14 +100,14 @@
 <footer><img src="../promo/img/logo-light.png" alt="부기"><a href="../promo/index.html#video">홍보 자료실</a><a href="../promo/experience/index.html">체험관</a><a href="#home" id="up">맨 위로 <i data-i="up"></i></a></footer>
 <dialog id="player" aria-label="영상 재생">
 <div class="box">
-<div class="playtop"><button class="back" id="back"><i data-i="back"></i><span>둘러보기</span></button><span class="pos"></span><button id="close" aria-label="닫기"><i data-i="close"></i></button></div>
+<div class="playtop"><button class="back" id="back"><i data-i="back"></i><span>둘러보기</span></button><button id="close" aria-label="닫기"><i data-i="close"></i></button></div>
 <div id="stage"><div id="reel"><video id="movie" playsinline webkit-playsinline preload="metadata" controls></video><div id="signal" aria-hidden="true"></div></div>
 <div id="arrows"><button id="previous" aria-label="이전 영상" title="이전 영상 (↑)"><i data-i="up"></i></button><button id="next" aria-label="다음 영상" title="다음 영상 (↓)"><i data-i="down"></i></button></div>
 <div class="error" hidden><p>재생이 멈췄습니다.</p><button class="gold" id="retry">다시 재생</button></div></div>
 <aside id="details">
 <div class="topline"><span id="kind"></span><span id="length"></span></div>
 <h2 id="name"></h2><p id="about"></p>
-<div id="mobileNav"><button id="last" aria-label="이전 영상"><i data-i="prev"></i></button><span class="pos"></span><button id="more" aria-label="다음 영상"><i data-i="next"></i></button></div>
+<div id="mobileNav"><button id="last" aria-label="이전 영상"><i data-i="prev"></i></button><button id="more" aria-label="다음 영상"><i data-i="next"></i></button></div>
 <div class="transport"><button id="repeat"></button><button id="mute"></button><button id="expand" aria-label="전체 화면" title="전체 화면"><i data-i="expand"></i></button></div>
 <div class="spaced"><a class="gold" id="original" download><i data-i="save"></i>원본 MP4</a><button id="save" class="light"><i data-i="files"></i>파일 선택</button></div>
 <div id="extra"><div id="guides"></div><div id="chapters"></div><details id="transcript"><summary>대사 보기</summary><div id="lines"></div></details>

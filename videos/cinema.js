@@ -122,7 +122,6 @@ for(let [id,title,sym,ls] of theme){
 }
 const query=$('#query'),order=$('#order'),medium=$('#medium'),who=$('#who'),tiles=$('#tiles')
 let category='all',matches=films
-$('#count').textContent=films.length+'편'
 for(const [id,txt] of [['all','전체'],['short','숏폼'],['story','독서 극장'],['guide','사용법'],['moment','한 장면'],['why','부기 소개'],['class','교실'],['family','가족'],['archive','이전 영상']]){
  const b=document.createElement('button');b.textContent=txt;b.dataset.val=id
  b.onclick=()=>{category=id;list();b.scrollIntoView({block:'nearest',inline:'nearest'})}
@@ -142,10 +141,9 @@ sections.firstChild.after(tray)
 const genre=document.createElement('optgroup'),detail=document.createElement('optgroup')
 genre.label='비슷한 형식 모아 보기';detail.label='세부 형식'
 for(let [key,name,pattern,d] of styles){
- const count=films.filter(x=>pattern.test(x.format)).length
- if(!count)continue
+ if(!films.some(x=>pattern.test(x.format)))continue
  const btn=document.createElement('button')
- svgPaths[key]=d;btn.innerHTML=icon(key)+'<span>'+name+'<small>'+count+'편</small></span>'
+ svgPaths[key]=d;btn.innerHTML=icon(key)+'<span>'+name+'</span>'
  btn.dataset.genre=key;btn.onclick=()=>{toSet('all');medium.value=key;list()}
  tray.append(btn);genre.append(new Option(name,key))
 }
@@ -169,7 +167,7 @@ function list(){
  }
  if(order.value)matches.sort((a,b)=>order.value==='name'?a.title.localeCompare(b.title,'ko'):(order.value==='short'?1:-1)*(a.dur-b.dur))
  for(let b of $$('#chips button'))b.setAttribute('aria-pressed',b.dataset.val===category)
- $('#found').textContent=!matches.length?'0편':matches.length+'편 · '+(Math.floor(matches.reduce((t,x)=>t+x.dur,0)/60)||'1분 미만').toString().replace(/^\d+$/,n=>n+'분')
+ $('#found').textContent=matches.length && query.value.trim()?'검색 결과':''
  $('#nohits').hidden=!!matches.length;$('#multi').hidden=!matches.length
  if(category==='all'&&!order.value&&!query.value){
   const mixed=matches.filter(m=>opening.includes(m)||m.readingSeries),rest=matches.filter(m=>!mixed.includes(m))
@@ -251,8 +249,8 @@ const at=(n,t)=>{let b=document.createElement('button');b.innerHTML='<time>'+sec
  b.onclick=()=>{const args=new URLSearchParams(location.hash.slice(1));args.set('t',n);history.replaceState(history.state,'','#'+args);text($('#copy'),'share','링크 복사');movie.currentTime=n;movie.play().catch(()=>{});$('#details').scrollTop=0};return b}
 function controls(){
  const a=$('#repeat'),b=$('#mute')
- text(a,'loop',mode==='one'?'한 편 반복':'연속 재생')
- a.setAttribute('aria-pressed',mode==='one');a.title=mode==='one'?'누르면 연속 재생':'누르면 한 편 반복'
+ text(a,'loop',mode==='one'?'현재 영상 반복':'연속 재생')
+ a.setAttribute('aria-pressed',mode==='one');a.title=mode==='one'?'누르면 연속 재생':'누르면 현재 영상 반복'
  movie.loop=mode==='one'
  text(b,movie.muted?'mute':'sound',movie.muted?'소리 켜기':'소리 끄기')
  b.setAttribute('aria-pressed',!movie.muted)
@@ -301,7 +299,6 @@ function loadFilm(dir=0,t=0,update=true){
  $('#kind').textContent=fmt;$('#length').textContent=guide?'':len(m.dur)
  $('#about').textContent=m.feature||m.topic
  $('#details').scrollTop=0
- $$('.pos').forEach(e=>e.textContent=(step+1)+' / '+queue.length)
  for(let id of ['#last','#more','#previous','#next'])$(id).disabled=queue.length<=1
  text($('#copy'),'share','링크 복사')
  saveAs($('#original'),m,'원본',guide?guidePaths[guide]:m.original,'mp4')

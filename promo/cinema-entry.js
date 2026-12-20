@@ -103,7 +103,6 @@
     const prefix=film.feature+' · ';
     $('Topic').textContent=film.end||(film.topic.startsWith(prefix)?film.topic.slice(prefix.length):film.topic);
     $('Topic').hidden=$('Topic').textContent===$('Label').textContent;
-    $('Count').textContent=(pos+1)+' / '+order.length;
     $('Copy').querySelector('span').textContent='링크 복사';
     const title=film.title.replace(/[<>:"/\\|?*\x00-\x1f]/g,'').trim();
     const original=$('Save'), promoDownload=$('Ad'), theater=$('Cinema');
@@ -164,7 +163,7 @@
       reopening=false;
       signal($('Loop'),false);
       $('Loop').querySelector('span').textContent='이어 보기';
-      $('Loop').title='한 편만 반복하기';
+      $('Loop').title='현재 영상 반복';
     }
     setFilm(order.indexOf(key));
   }
@@ -220,8 +219,8 @@
   $('Loop').onclick=()=>{
     video.loop=!video.loop;
     signal($('Loop'),video.loop);
-    $('Loop').querySelector('span').textContent=video.loop?'한 편 반복':'이어 보기';
-    $('Loop').title=video.loop?'다음 숏폼으로 이어 보기':'한 편만 반복하기';
+    $('Loop').querySelector('span').textContent=video.loop?'현재 영상 반복':'이어 보기';
+    $('Loop').title=video.loop?'다음 숏폼으로 이어 보기':'현재 영상 반복';
   };
   info.onclick=()=>transcript(!box.classList.contains('sf-read'));
   $('Copy').onclick=async()=>{
