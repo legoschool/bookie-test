@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s))
-const films=window.BOOKIE_FILMS, idx=new Map(films.map(m=>[m.key,m])), shorts=films.filter(m=>m.short)
+const films=window.BOOKIE_FILMS, idx=new Map(films.map(m=>[m.key,m])), shorts=films.filter(m=>m.short),reading=shorts.filter(m=>m.readingSeries)
 const svgPaths={
 play:'M6.5 4q0-1 1-.5l13 8q1 .5 0 1l-13 8q-1 .5-1-.5Z',pause:'M6 4h4v16H6zM14 4h4v16h-4z',
 save:'M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4',
@@ -160,7 +160,7 @@ function list(){
  $('#found').textContent=matches.length+'편 · '+(Math.floor(matches.reduce((t,x)=>t+x.dur,0)/60)||'1분 미만').toString().replace(/^\d+$/,n=>n+'분')
  $('#nohits').hidden=!!matches.length;$('#multi').hidden=!matches.length
  if(category==='all'&&!order.value&&!query.value){
-  let a=matches.filter(m=>m.portrait),b=matches.filter(m=>!m.portrait),mixed=[]
+  let a=matches.filter(m=>m.portrait&&!m.readingSeries),b=matches.filter(m=>!m.portrait),mixed=matches.filter(m=>m.readingSeries)
   while(a.length||b.length){mixed.push(...a.splice(0,1),...b.splice(0,2))}
   matches=mixed
  }
@@ -200,8 +200,8 @@ function download(m){
   const a=document.createElement('a');a.innerHTML=icon(k)+'<span>'+esc(role)+'<small>'+esc(info)+'</small></span><i>'+icon('save')+'</i>'
   a.dataset.file=slug;saveAs(a,m,role,url,ext);area.append(a)
  }
- add('원본 MP4',(m.short?'길 안내와 검색 안내를 붙이기 전':'검색 안내를 붙이기 전')+(m.originalSize?' · '+bytes(m.originalSize):''),m.original,'mp4','movie','original')
- add('홍보용 MP4',(m.short?'마지막에 길 안내와 ‘부기독서’ 검색 안내 포함':'마지막에 ‘부기독서’ 검색 안내 포함')+(m.bytes?' · '+bytes(m.bytes):''),m.src,'mp4','play','promo')
+ add('원본 MP4',(m.short&&!m.readingSeries?'길 안내와 검색 안내를 붙이기 전':'검색 안내를 붙이기 전')+(m.originalSize?' · '+bytes(m.originalSize):''),m.original,'mp4','movie','original')
+ add('홍보용 MP4',(m.short&&!m.readingSeries?'마지막에 길 안내와 ‘부기독서’ 검색 안내 포함':'마지막에 ‘부기독서’ 검색 안내 포함')+(m.bytes?' · '+bytes(m.bytes):''),m.src,'mp4','play','promo')
  if(!m.part)add('표지 이미지','JPG',m.cover,'jpg','image','poster')
  add(m.part||m.archive?'검색 안내 자막':'홍보용 자막','한국어 · SRT',m.sub,'srt','cc','sub')
  dl.showModal()
@@ -276,7 +276,7 @@ function loadFilm(dir=0,t=0,update=true){
  const m=live=queue[step],id=++serial
  if(!m){end();return}
  const src=guide?bonusPaths[guide]:m.src,fmt=guide?guideNames[guide]:m.format
- if(update)history.replaceState(history.state,'','#play='+m.key+(guide?'&c='+guide:''))
+ if(update)history.replaceState(history.state,'','#play='+m.key+(queue===reading?'&series=reading':'')+(guide?'&c='+guide:''))
  active(m.short?'shorts':here)
  box.classList.toggle('vert',!!m.portrait)
  $('#back span').textContent=here==='all'?'모아보기':'둘러보기'
@@ -374,12 +374,13 @@ document.addEventListener('keydown',e=>{
 function route(){
  const h=location.hash.slice(1),p=new URLSearchParams(h),name=p.get('play')||p.get('w')
  if(dl.open)dl.close()
+ if(h==='reading'&&reading.length){openFilm(reading[0],reading,true,false,true);return}
  if(h==='shorts'||name){
  const k=h==='shorts'?shorts[0].key:p.has('play')&&idx.has(name)?name:Object.hasOwn(alias,name)?alias[name]:name
  const m=idx.get(k)
  if(m){
  const fromNav=h==='shorts'
- openFilm(m,m.short?shorts:films,m.short,false,true,Number(p.get('c'))||0,Number(p.get('t'))||0)
+ openFilm(m,p.get('series')==='reading'&&m.readingSeries?reading:m.short?shorts:films,m.short,false,true,Number(p.get('c'))||0,Number(p.get('t'))||0)
  if(fromNav)history.replaceState(history.state,'','#play='+m.key)
  return
  }
