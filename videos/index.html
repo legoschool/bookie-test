@@ -8,8 +8,55 @@
 <meta name="description" content="부기 독서수업을 숏폼, 동화, 수업 시연으로 만나세요. 원하는 영상의 원본과 홍보용 영상, 표지, 자막을 저장할 수 있습니다.">
 
 <link rel="stylesheet" href="cinema.css?v=1e336446dc1c">
-<script defer src="cinema-data.js?v=190070a3cf77"></script><script defer src="cinema.js?v=39b034bce22d"></script>
-</head>
+<script defer src="cinema-data.js?v=b6e33f59cf8f"></script><script defer src="cinema.js?v=be9a57813c53"></script>
+<style id="classStories">.bk-picks{--bk-space:clamp(12px,1.4vw,22px);--bk-fg:#193c30;--bk-muted:#536b5e;--bk-accent:#14553c;--bk-font:Jalnan,sans-serif;margin:10px 0 26px;color:var(--bk-fg);text-align:left}
+#home .bk-picks{--bk-fg:#fff9e8;--bk-muted:#bbd0c2;--bk-accent:#ffd377;margin:0;padding:clamp(19px,2.35vw,40px) var(--gut) clamp(28px,3vw,50px);background:linear-gradient(155deg,#173d30 0%,#091915 73%)}
+.bk-picks .bk-top{display:flex;gap:12px;justify-content:space-between;align-items:center;margin:0 0 16px}
+.bk-picks .bk-top h2{font:400 clamp(22px,2vw,31px)/1.4 var(--bk-font);letter-spacing:-.02em;color:inherit;margin:0;padding:0;border:0}
+.bk-picks .bk-top h2:after{display:none}
+.bk-picks .bk-top .bk-more{display:flex;align-items:center;gap:10px;margin:0;padding:9px 13px;background:none;color:var(--bk-accent);font-size:16px;line-height:1.45;font-family:inherit;font-weight:770;border:none;cursor:pointer;text-decoration:none}
+.bk-picks .bk-top .bk-more:after{content:"";width:8px;height:8px;border-right:2px solid;border-top:2px solid;transform:rotate(45deg)}
+.bk-picks .bk-top .bk-more:hover{text-decoration:underline;text-underline-offset:5px}
+.bk-picks .bk-row{display:grid;grid-template-columns:repeat(2,minmax(0,.82fr)) repeat(3,minmax(0,1fr));gap:var(--bk-space);align-items:stretch}
+.bk-picks .bk-book{position:relative;min-width:0;display:flex;flex-direction:column;text-align:left;align-items:stretch;background:none;border:0;margin:0;padding:0;font:inherit;color:inherit;cursor:pointer;gap:8px;border-radius:14px}
+.bk-picks .bk-book:nth-child(-n+2){grid-row:span 2}
+.bk-picks .bk-image{position:relative;display:block;flex-grow:1;width:100%;min-width:0;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#10392b;isolation:isolate;box-shadow:0 2px 6px #08251c14}
+.bk-picks .bk-book:nth-child(-n+2) .bk-image{aspect-ratio:9/16}
+.bk-picks .bk-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease;border-radius:0;margin:0}
+.bk-picks .bk-book:hover img,.bk-picks .bk-book:focus-visible img{transform:scale(1.035)}
+.bk-picks .bk-book:focus-visible,.bk-picks .bk-more:focus-visible,.bk-picks .bk-all:focus-visible{outline:3px solid #e59132;outline-offset:4px}
+.bk-picks .bk-text{display:flex;align-items:center;gap:7px;font-size:clamp(15px,1.16vw,20px);font-weight:790;letter-spacing:-.033em;line-height:1.4;word-break:keep-all;text-wrap:balance}
+.bk-picks .bk-text b{color:var(--bk-accent);font-size:.91em;font-weight:840;letter-spacing:0;font-variant-numeric:tabular-nums}
+.bk-picks .bk-text time{color:var(--bk-muted);font-size:.84em;letter-spacing:0;font-variant-numeric:tabular-nums;margin-left:auto;font-weight:620}
+.bk-picks .bk-all{cursor:pointer;border:0;border-radius:14px;color:#183c2c;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:0 0 calc(8px + clamp(15px,1.16vw,20px)*1.4);padding:7px;gap:5px;background:#ffe3a0;box-shadow:inset 0 0 0 1px #7145131f;font:inherit}
+.bk-picks .bk-all:hover{background:#ffcf69}
+.bk-picks .bk-all svg{height:clamp(26px,3vw,50px);width:auto;fill:currentColor;display:block}
+.bk-picks .bk-all strong{font:400 clamp(16px,1.4vw,22px)/1.4 var(--bk-font)}
+.bk-picks .bk-all small{font-size:15px;font-weight:750}
+@media(max-width:1140px){.bk-picks .bk-text time{display:none}.bk-picks .bk-text{font-size:15px;gap:5px}.bk-picks .bk-all small{display:none}}
+@media(max-width:820px){
+.bk-picks{--bk-space:14px}.bk-picks .bk-row{grid-template-columns:repeat(6,minmax(0,1fr))}
+.bk-picks .bk-book:nth-child(-n+2){grid-column:span 3;grid-row:auto;flex-direction:row;align-items:center;gap:14px;background:#93aa8d20}
+.bk-picks .bk-book:nth-child(-n+2) .bk-image{width:36%;flex-grow:0}
+.bk-picks .bk-book:nth-child(-n+2) .bk-text{flex:1;flex-direction:column;align-items:flex-start;font-size:19px;padding-right:10px}
+.bk-picks .bk-book:nth-child(n+3),.bk-picks .bk-all{grid-column:span 2}.bk-picks .bk-all{margin-bottom:29px}
+.bk-picks .bk-top h2{font-size:23px}
+}
+@media(max-width:600px){
+.bk-picks{--bk-space:12px;margin:10px 0 20px}.bk-picks .bk-top{margin-bottom:12px;gap:4px}
+.bk-picks .bk-top h2{font-size:20px;word-break:keep-all}
+.bk-picks .bk-top .bk-more{font-size:14px;white-space:nowrap;padding:10px 4px;gap:6px}
+.bk-picks .bk-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bk-picks .bk-book:nth-child(-n+2),.bk-picks .bk-book:nth-child(n+3),.bk-picks .bk-all{grid-column:span 1}
+.bk-picks .bk-book:nth-child(-n+2){flex-direction:column;align-items:stretch;gap:7px;background:none}
+.bk-picks .bk-book:nth-child(-n+2) .bk-image{width:100%;aspect-ratio:9/14}
+.bk-picks .bk-text,.bk-picks .bk-book:nth-child(-n+2) .bk-text{align-items:baseline;flex-direction:row;font-size:15px;gap:5px;padding:0}
+.bk-picks .bk-book{gap:7px}.bk-picks .bk-all{margin-bottom:28px}.bk-picks .bk-all strong{font-size:16px}.bk-picks .bk-all svg{height:23px}
+}
+@media(max-width:372px){.bk-picks .bk-text,.bk-picks .bk-book:nth-child(-n+2) .bk-text{font-size:14px;gap:4px}.bk-picks .bk-top h2{font-size:17px}.bk-picks .bk-all strong{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.bk-picks .bk-image img{transition:none}}
+@media(min-width:821px){.bk-picks .bk-row{grid-template-columns:repeat(2,minmax(0,.748fr)) repeat(3,minmax(0,1fr))}.bk-picks .bk-text{gap:5px}.bk-picks .bk-book:nth-child(n+3) img{object-position:15% center}} @media(min-width:821px) and (max-width:1260px){.bk-picks .bk-book:nth-child(-n+2) time{display:none}} @media(max-width:600px){.bk-picks .bk-book:nth-child(-n+2) img{object-position:50% 12%}}
+</style></head>
 <body>
 <header id="top">
 <a class="brand" href="#home" aria-label="부기 상영관 처음으로"><img src="../promo/img/logo-light.png" alt="부기"><b>상영관</b></a>
@@ -21,7 +68,7 @@
 <button id="find" aria-label="영상 검색" aria-keyshortcuts="/" title="영상 검색 (/)"><i data-i="find"></i></button>
 <a class="exit" href="../promo/index.html#video">홍보 자료실<i data-i="out"></i></a>
 </header>
-<main id="home">
+<main id="home"><section class="bk-picks" aria-labelledby="pickHeading"><div class="bk-top"><h2 id="pickHeading">우리 반 독서 이야기</h2><a class="bk-more" href="#all">전체 보기</a></div><div class="bk-row"><button class="bk-book" type="button" data-pick="read-first" aria-label="1편 읽고 쌓는 배경지식, 쓰기 전에, 한 쪽부터 재생" aria-haspopup="dialog" title="쓰기 전에, 한 쪽부터"><span class="bk-image"><img src="cinema/posters/read-first.jpg" alt="" decoding="async"></span><span class="bk-text"><b>01</b>읽고 쌓는 배경지식<time>0:39</time></span></button><button class="bk-book" type="button" data-pick="read-together" aria-label="2편 함께 읽는 우리 반, 우리 반에서는, 제비처럼 재생" aria-haspopup="dialog" title="우리 반에서는, 제비처럼"><span class="bk-image"><img src="cinema/posters/read-together.jpg" alt="" decoding="async"></span><span class="bk-text"><b>02</b>함께 읽는 우리 반<time>0:35</time></span></button><button class="bk-book" type="button" data-pick="words" aria-label="3편 어휘력 진단, 이 책, 바꿔도 돼요? 재생" aria-haspopup="dialog" title="이 책, 바꿔도 돼요?"><span class="bk-image"><img src="cinema/posters/words-shelf.jpg?v=ff87d91dea21" alt="" decoding="async"></span><span class="bk-text"><b>03</b>어휘력 진단<time>1:02</time></span></button><button class="bk-book" type="button" data-pick="quiet" aria-label="4편 어려운 낱말, 곰이 귓속말을 한다고? 재생" aria-haspopup="dialog" title="곰이 귓속말을 한다고?"><span class="bk-image"><img src="classroom/quiet.jpg?v=6579eeccedaa" alt="" decoding="async"></span><span class="bk-text"><b>04</b>어려운 낱말<time>0:58</time></span></button><button class="bk-book" type="button" data-pick="bridge" aria-label="5편 다문화 읽기, 우리도 달리기 시합할래? 재생" aria-haspopup="dialog" title="우리도 달리기 시합할래?"><span class="bk-image"><img src="classroom/bridge.jpg?v=4a03d96675f4" alt="" decoding="async"></span><span class="bk-text"><b>05</b>다문화 읽기<time>1:16</time></span></button><button class="bk-book" type="button" data-pick="workshop" aria-label="6편 글쓰기 공방, 재밌었다. 끝? 재생" aria-haspopup="dialog" title="재밌었다. 끝?"><span class="bk-image"><img src="classroom/workshop.jpg?v=674ed7dd3252" alt="" decoding="async"></span><span class="bk-text"><b>06</b>글쓰기 공방<time>1:00</time></span></button><button class="bk-book" type="button" data-pick="prepare" aria-label="7편 수업 맞춤 설정, 어제 내 질문이잖아요! 재생" aria-haspopup="dialog" title="어제 내 질문이잖아요!"><span class="bk-image"><img src="classroom/prepare.jpg?v=fd06b88fa98e" alt="" decoding="async"></span><span class="bk-text"><b>07</b>수업 맞춤 설정<time>1:06</time></span></button><button type="button" class="bk-all" aria-haspopup="dialog" data-pick="all"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 7q-3-2-3 2v30q0 4 3 2l24-15q3-2 0-4z"/><rect x="39" y="7" width="4" height="34" rx="2"/></svg><strong>7편 이어 보기</strong><small>처음부터 연속 재생</small></button></div></section>
 <section id="feature" aria-label="추천 영상" aria-roledescription="회전 슬라이드">
 <div class="vista" id="vista"></div><div class="shade"></div>
 <div class="heroIn">

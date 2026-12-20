@@ -27,6 +27,7 @@ const sec=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'),len=n
 const safe=t=>t.replace(/[\\?*:|"<>/]/g,'').trim()
 const bytes=n=>(n/1048576).toFixed(1)+' MB'
 const ids=x=>x.split(' ').map(k=>idx.get(k)).filter(Boolean)
+const opening=ids('read-first read-together words quiet bridge workshop prepare');
 const dialog=$('#player'),dl=$('#download'),movie=$('#movie'),stage=$('#stage'),box=$('.box')
 let here='home',live=null,queue=[],step=0,serial=0,guide=0,mode='all',wantAudio=false,returnEl,originHash='',jumpTo=0
 let teaser=null,wait,teaserNode
@@ -99,6 +100,11 @@ const theme=[
 ]
 const sets=new Map(theme.map(a=>[a[0],a[3]]));sets.set('short',shorts);sets.set('all',films)
 const sections=$('#sections')
+document.querySelector('.bk-picks').addEventListener('click',e=>{
+ const pick=e.target.closest('[data-pick]')?.dataset.pick
+ if(!pick)return
+ openFilm(pick==='all'?opening[0]:idx.get(pick),opening,true)
+})
 for(let [id,title,sym,ls] of theme){
  if(!ls.length)continue
  const tall=id==='short'
@@ -166,7 +172,8 @@ function list(){
  $('#found').textContent=!matches.length?'0편':matches.length+'편 · '+(Math.floor(matches.reduce((t,x)=>t+x.dur,0)/60)||'1분 미만').toString().replace(/^\d+$/,n=>n+'분')
  $('#nohits').hidden=!!matches.length;$('#multi').hidden=!matches.length
  if(category==='all'&&!order.value&&!query.value){
-  let a=matches.filter(m=>m.portrait&&!m.readingSeries),b=matches.filter(m=>!m.portrait),mixed=matches.filter(m=>m.readingSeries)
+  const mixed=matches.filter(m=>opening.includes(m)||m.readingSeries),rest=matches.filter(m=>!mixed.includes(m))
+  const a=rest.filter(m=>m.portrait),b=rest.filter(m=>!m.portrait)
   while(a.length||b.length){mixed.push(...a.splice(0,1),...b.splice(0,2))}
   matches=mixed
  }
@@ -286,8 +293,8 @@ function loadFilm(dir=0,t=0,update=true){
  const m=live=queue[step],id=++serial
  if(!m){end();return}
  const src=guide?bonusPaths[guide]:m.src,fmt=guide?guideNames[guide]:m.format
- if(update)history.replaceState(history.state,'','#play='+m.key+(queue===reading?'&series=reading':'')+(guide?'&c='+guide:''))
- active(m.short?'shorts':here)
+ if(update)history.replaceState(history.state,'','#play='+m.key+(queue===opening?'&series=opening':queue===reading?'&series=reading':'')+(guide?'&c='+guide:''))
+ active(queue!==opening&&m.short?'shorts':here)
  box.classList.toggle('vert',!!m.portrait)
  $('#back span').textContent=here==='all'?'모아보기':'둘러보기'
  $('#name').textContent=guide?guideNames[guide]:m.title
@@ -384,12 +391,14 @@ document.addEventListener('keydown',e=>{
 function route(){
  const h=location.hash.slice(1),p=new URLSearchParams(h),name=p.get('play')||p.get('w')
  if(dl.open)dl.close()
+ if(h==='opening'){openFilm(opening[0],opening,true,false,true);return}
  if(h==='reading'&&reading.length){openFilm(reading[0],reading,true,false,true);return}
  if(h==='shorts'||name){
  const k=h==='shorts'?shorts[0].key:p.has('play')&&idx.has(name)?name:Object.hasOwn(alias,name)?alias[name]:name
  const m=idx.get(k)
  if(m){
  const fromNav=h==='shorts'
+ if(p.get('series')==='opening'&&opening.includes(m)){openFilm(m,opening,true,false,true,0,Number(p.get('t'))||0);return}
  openFilm(m,p.get('series')==='reading'&&m.readingSeries?reading:m.short?shorts:films,m.short,false,true,Number(p.get('c'))||0,Number(p.get('t'))||0)
  if(fromNav)history.replaceState(history.state,'','#play='+m.key)
  return
